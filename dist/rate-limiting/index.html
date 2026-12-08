@@ -8,9 +8,8 @@
   <meta name="description" content="Um cliente envia uma rajada para uma API. No token bucket, cada pedido consome um token e o balde é reabastecido com o passar do tempo.">
   <title>Rate Limiting | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
-  <script src="/assets/topic.js?v=catalogo" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -24,28 +23,14 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article">
+    <article class="frame topic-article topic-article--reading">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Rate Limiting</h1>
         <p class="topic-question">O que acontece quando os tokens acabam?</p>
         <p class="topic-lead">Um cliente envia uma rajada para uma API. No token bucket, cada pedido consome um token e o balde é reabastecido com o passar do tempo.</p>
       </div>
-      <figure class="topic-figure" id="animacao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
-               poster="/assets/topics/rate-limiting.png?v=catalogo" aria-label="Animação de Rate Limiting" aria-describedby="cena-legenda">
-          <source src="/assets/topics/rate-limiting.mp4?v=catalogo" type="video/mp4">
-          <img src="/assets/topics/rate-limiting.png?v=catalogo" alt="Quadro inicial da animação de Rate Limiting">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/rate-limiting.gif?v=catalogo" download="rate-limiting.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/rate-limiting.mp4?v=catalogo" download="rate-limiting.mp4">Baixar MP4</a>
-        </div>
-        <figcaption id="cena-legenda" class="sr-only">
-          O que acontece quando os tokens acabam? As etapas estão descritas na página.
-        </figcaption>
-      </figure>
+
       <div class="topic-explanation">
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
@@ -55,31 +40,6 @@
           <h2 id="limites">O que considerar</h2>
           <p>O limite de entrada ajuda a dividir a capacidade. Em sistemas replicados, decida como coordenar a cota entre instâncias e o que acontece se o armazenamento dessa cota falhar.</p>
           <p class="topic-source"><a href="https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling">Azure Well-Architected</a></p>
-        </section>
-        <section aria-labelledby="sequencia">
-          <h2 id="sequencia">A cena por etapas</h2>
-          <ol class="topic-steps">
-          <li>
-            <h3>Balde cheio</h3>
-            <p>A política começa com capacidade para três chamadas.</p>
-            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Rajada admitida</h3>
-            <p>As três primeiras solicitações passam e esgotam o balde.</p>
-            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Cota excedida</h3>
-            <p>A próxima tentativa recebe HTTP 429.</p>
-            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Reposição</h3>
-            <p>Depois que um token é reposto, uma nova chamada pode passar.</p>
-            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
-          </li>
-          </ol>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

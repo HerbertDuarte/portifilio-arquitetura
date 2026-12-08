@@ -23,7 +23,8 @@
   letter-spacing: -.025em;
 }
 .topic-lead { max-width: 38rem; margin: 0; color: var(--muted); font-size: clamp(1.04rem, 1.7vw, 1.27rem); }
-.topic-figure { grid-area: media; width: min(100%, 27rem); margin: 0; justify-self: end; }
+.topic-figure { grid-area: media; width: min(100%, 27rem); margin: 0; justify-self: end; scroll-margin-top: 1.25rem; }
+.hero > .topic-figure { justify-self: center; }
 .topic-figure video, .topic-figure img {
   display: block;
   width: 100%;
@@ -42,22 +43,14 @@
 .topic-explanation p { margin: 0; color: var(--muted); }
 .topic-source { padding-top: .65rem; }
 .topic-source a, .topic-navigation a { color: var(--blue-hover); text-underline-offset: .17em; }
-.topic-steps { margin: .35rem 0 0; padding-left: 1.45rem; }
-.topic-steps li { padding: .55rem .1rem; }
-.topic-steps h3 { margin: 0; font-size: 1.06rem; }
-.topic-steps button {
-  padding: .3rem .55rem;
-  margin-top: .4rem;
-  color: var(--blue-hover);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: .3rem;
-  cursor: pointer;
-}
-.topic-steps button:hover { background: var(--white); border-color: var(--blue); }
 .topic-navigation { grid-area: navigation; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.5rem; border-top: 1px solid var(--line); padding-block: 1.15rem; font-weight: 700; }
 @media (max-width: 47rem) {
   .topic-article { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "explanation" "navigation"; }
   .topic-figure { justify-self: start; }
   .topic-downloads { gap: .45rem; }
+}
+.topic-article--reading {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "explanation" "navigation";
+  max-width: 56rem;
 }

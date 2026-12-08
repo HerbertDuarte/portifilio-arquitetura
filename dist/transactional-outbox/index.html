@@ -8,9 +8,8 @@
   <meta name="description" content="O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.">
   <title>Transactional Outbox | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
-  <script src="/assets/topic.js?v=catalogo" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -24,28 +23,14 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article">
+    <article class="frame topic-article topic-article--reading">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Transactional Outbox</h1>
         <p class="topic-question">O pedido foi salvo. E se o envio falhar?</p>
         <p class="topic-lead">O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.</p>
       </div>
-      <figure class="topic-figure" id="animacao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
-               poster="/assets/topics/transactional-outbox.png?v=catalogo" aria-label="Animação de Transactional Outbox" aria-describedby="cena-legenda">
-          <source src="/assets/topics/transactional-outbox.mp4?v=catalogo" type="video/mp4">
-          <img src="/assets/topics/transactional-outbox.png?v=catalogo" alt="Quadro inicial da animação de Transactional Outbox">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/transactional-outbox.gif?v=catalogo" download="transactional-outbox.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/transactional-outbox.mp4?v=catalogo" download="transactional-outbox.mp4">Baixar MP4</a>
-        </div>
-        <figcaption id="cena-legenda" class="sr-only">
-          O pedido foi salvo. E se o envio falhar? As etapas estão descritas na página.
-        </figcaption>
-      </figure>
+
       <div class="topic-explanation">
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
@@ -55,31 +40,6 @@
           <h2 id="limites">O que considerar</h2>
           <p>Se o publicador cair após enviar e antes de registrar o progresso, ele pode reenviar. Dê um identificador estável ao evento, prepare consumidores idempotentes e monitore atrasos de publicação.</p>
           <p class="topic-source"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Cloud Design Patterns</a></p>
-        </section>
-        <section aria-labelledby="sequencia">
-          <h2 id="sequencia">A cena por etapas</h2>
-          <ol class="topic-steps">
-          <li>
-            <h3>Um único commit</h3>
-            <p>O banco grava o pedido e o evento pendente na mesma transação.</p>
-            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Processo cai</h3>
-            <p>A publicação ainda não aconteceu. A linha permanece no banco.</p>
-            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Publicador retoma</h3>
-            <p>O publicador lê a outbox e envia PedidoCriado.</p>
-            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Entrega rastreável</h3>
-            <p>O broker confirma. Se houver reenvio, o ID do evento permanece igual.</p>
-            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
-          </li>
-          </ol>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

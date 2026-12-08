@@ -8,9 +8,8 @@
   <meta name="description" content="Um teste controlado coloca latência extra na dependência. O objetivo é medir se a aplicação contém o impacto e volta ao estado normal depois.">
   <title>Testes de resiliência | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
-  <script src="/assets/topic.js?v=catalogo" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -24,28 +23,14 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article">
+    <article class="frame topic-article topic-article--reading">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Testes de resiliência</h1>
         <p class="topic-question">O serviço se recupera depois de uma falha?</p>
         <p class="topic-lead">Um teste controlado coloca latência extra na dependência. O objetivo é medir se a aplicação contém o impacto e volta ao estado normal depois.</p>
       </div>
-      <figure class="topic-figure" id="animacao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
-               poster="/assets/topics/resilience-testing.png?v=catalogo" aria-label="Animação de Testes de resiliência" aria-describedby="cena-legenda">
-          <source src="/assets/topics/resilience-testing.mp4?v=catalogo" type="video/mp4">
-          <img src="/assets/topics/resilience-testing.png?v=catalogo" alt="Quadro inicial da animação de Testes de resiliência">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/resilience-testing.gif?v=catalogo" download="resilience-testing.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/resilience-testing.mp4?v=catalogo" download="resilience-testing.mp4">Baixar MP4</a>
-        </div>
-        <figcaption id="cena-legenda" class="sr-only">
-          O serviço se recupera depois de uma falha? As etapas estão descritas na página.
-        </figcaption>
-      </figure>
+
       <div class="topic-explanation">
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
@@ -55,31 +40,6 @@
           <h2 id="limites">O que considerar</h2>
           <p>Um teste de carga ou de indisponibilidade demonstra o comportamento observado nas condições do experimento. Registre a carga, a falha aplicada, as verificações e os critérios de interrupção para repetir o teste.</p>
           <p class="topic-source"><a href="https://principlesofchaos.org/">Principles of Chaos Engineering</a></p>
-        </section>
-        <section aria-labelledby="sequencia">
-          <h2 id="sequencia">A cena por etapas</h2>
-          <ol class="topic-steps">
-          <li>
-            <h3>Linha de base</h3>
-            <p>A equipe mede comportamento saudável sob carga conhecida.</p>
-            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Latência injetada</h3>
-            <p>A dependência passa a adicionar dois segundos de espera.</p>
-            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Contenção</h3>
-            <p>Time-outs liberam workers. A equipe mede o impacto no SLO.</p>
-            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
-          </li>
-          <li>
-            <h3>Recuperação medida</h3>
-            <p>A injeção é removida e o p95 volta perto da linha de base.</p>
-            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
-          </li>
-          </ol>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

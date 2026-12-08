@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
   <meta name="author" content="Herbert Duarte">
-  <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com diagramas interativos de sistemas distribuídos.">
+  <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com explicações e diagramas de sistemas distribuídos.">
   <title>Arquitetura em movimento | Herbert Duarte</title>
   <link rel="icon" href="assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=catalogo">
-  <script src="assets/pagamento.js?v=catalogo" defer></script>
-  <script src="assets/site.js?v=catalogo" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=video-continuo">
+  <link rel="stylesheet" href="assets/topic.css?v=video-continuo">
+  <script src="assets/site.js?v=video-continuo" defer></script>
+  <script src="assets/topic.js?v=video-continuo" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -38,71 +39,21 @@
         </div>
       </div>
 
-      <figure class="demo" id="demonstracao" aria-labelledby="demo-title">
-        <div class="demo-header">
-          <p class="demo-kicker">Idempotência</p>
-          <h2 id="demo-title">O pagamento foi duas vezes?</h2>
+      <!-- video:start -->
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/idempotency.png?v=video-continuo" aria-label="Comparação de idempotência" aria-describedby="cena-legenda">
+          <source src="/assets/idempotency.mp4?v=video-continuo" type="video/mp4">
+          <img src="/assets/idempotency.png?v=video-continuo" alt="O fluxo sem chave termina com duas cobranças e o fluxo com chave termina com uma.">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/idempotency.gif?v=video-continuo" download="idempotency.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/idempotency.mp4?v=video-continuo" download="idempotency.mp4">Baixar MP4</a>
         </div>
-
-        <div class="scenarios">
-          <div class="diagram" data-scenario="without" data-tone="duplicate">
-            <div class="scenario-header">
-              <h3>Sem chave</h3>
-              <p class="count"><strong data-count>02</strong> <span data-count-unit>cobranças</span></p>
-            </div>
-            <div class="actors" aria-hidden="true">
-              <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
-              <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
-              <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
-            </div>
-            <div class="signal-track" aria-hidden="true">
-              <div class="event event-right" data-event><span class="event-tip"></span></div>
-            </div>
-            <div class="event-info">
-              <code class="key-note" data-key-note>Idempotency-Key: ausente</code>
-              <span data-event-label>Nova cobrança #02</span>
-            </div>
-          </div>
-          <div class="diagram" data-scenario="with" data-tone="result">
-            <div class="scenario-header">
-              <h3>Com chave</h3>
-              <p class="count"><strong data-count>01</strong> <span data-count-unit>cobrança</span></p>
-            </div>
-            <div class="actors" aria-hidden="true">
-              <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
-              <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
-              <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
-            </div>
-            <div class="signal-track" aria-hidden="true">
-              <div class="event event-left event-return" data-event>
-                <span class="event-tip"><code class="key-token" data-key-token hidden></code></span>
-              </div>
-            </div>
-            <div class="event-info">
-              <code class="key-note" data-key-note>Idempotency-Key: pag-7f3a</code>
-              <span data-event-label>Reutiliza a cobrança #01</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-caption" aria-live="polite" aria-atomic="true" data-caption>
-          <span class="step-number" data-step-number>05 / 05</span>
-          <span data-step-copy>A mesma chave recupera a cobrança #01. Sem deduplicação, o retry cria a cobrança #02.</span>
-        </div>
-
-        <div class="demo-controls">
-          <div class="demo-downloads">
-            <a href="assets/idempotency.gif?v=catalogo" download="idempotency.gif">Baixar GIF</a>
-            <a href="assets/idempotency.mp4?v=catalogo" download="idempotency.mp4">Baixar MP4</a>
-          </div>
-          <div class="transport" aria-label="Controles da animação" data-controls hidden>
-            <button class="control-button step-back" type="button" aria-label="Etapa anterior" title="Etapa anterior" data-previous><i aria-hidden="true"></i></button>
-            <button class="control-button play-button" type="button" aria-label="Reproduzir" title="Reproduzir" data-play><i aria-hidden="true"></i></button>
-            <button class="control-button step-forward" type="button" aria-label="Próxima etapa" title="Próxima etapa" data-next><i aria-hidden="true"></i></button>
-          </div>
-        </div>
-        <figcaption class="sr-only">A mesma tentativa de pagamento em dois fluxos sincronizados. No cenário com chave, o valor pag-7f3a acompanha a seta da requisição inicial e do retry.</figcaption>
+        <figcaption id="cena-legenda" class="sr-only">Nos dois fluxos, a primeira cobrança é registrada e a resposta se perde. A segunda tentativa cria outra cobrança no fluxo sem chave. No outro fluxo, o pacote carrega a mesma chave e a API retorna a cobrança registrada.</figcaption>
       </figure>
+      <!-- video:end -->
     </section>
 
     <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
