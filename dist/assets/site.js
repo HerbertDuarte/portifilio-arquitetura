@@ -1,5 +1,5 @@
 const demo = document.querySelector('.demo');
-const { key, steps } = window.paymentScene;
+const { key, motionDuration, steps } = window.paymentScene;
 const scenarios = Array.from(demo.querySelectorAll('[data-scenario]'), (panel) => ({
   panel,
   withoutKey: panel.dataset.scenario === 'without',
@@ -8,6 +8,7 @@ const scenarios = Array.from(demo.querySelectorAll('[data-scenario]'), (panel) =
   count: panel.querySelector('[data-count]'),
   countUnit: panel.querySelector('[data-count-unit]'),
   keyNote: panel.querySelector('[data-key-note]'),
+  keyToken: panel.querySelector('[data-key-token]'),
 }));
 const previous = demo.querySelector('[data-previous]');
 const next = demo.querySelector('[data-next]');
@@ -20,6 +21,7 @@ let timer;
 
 function renderStep() {
   const step = steps[stepIndex];
+  const animate = demo.hasAttribute('data-playing') && !reducedMotion.matches;
   const stepNumber = String(stepIndex + 1).padStart(2, '0');
   demo.querySelector('[data-step-number]').textContent = `${stepNumber} / ${String(steps.length).padStart(2, '0')}`;
   demo.querySelector('[data-step-copy]').textContent = step.caption;
@@ -33,18 +35,26 @@ function renderStep() {
     scenario.eventLabel.textContent = state.label;
     scenario.keyNote.textContent = note;
     scenario.keyNote.hidden = note === '';
+    if (scenario.keyToken) {
+      scenario.keyToken.textContent = key;
+      scenario.keyToken.hidden = !state.carriesKey;
+    }
+    scenario.panel.toggleAttribute('data-carries-key', Boolean(state.carriesKey));
     scenario.event.classList.toggle('event-left', state.lane === 'left');
     scenario.event.classList.toggle('event-right', state.lane === 'right');
     scenario.event.classList.toggle('event-return', Boolean(state.returning));
 
-    if (demo.hasAttribute('data-playing') && !reducedMotion.matches) {
+    if (animate) {
       scenario.event.animate(
-        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-        { duration: 420, easing: 'ease-out' },
+        [{ '--arrow-progress': '0%' }, { '--arrow-progress': '100%' }],
+        { duration: motionDuration, easing: 'ease-in-out' },
       );
     }
   }
 
+  if (animate) {
+    caption.animate([{ opacity: .72 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+  }
   previous.disabled = stepIndex === 0;
   next.disabled = stepIndex === lastStep;
 }
@@ -56,6 +66,7 @@ function stopPlayback() {
   for (const { event } of scenarios) {
     event.getAnimations().forEach((animation) => animation.cancel());
   }
+  caption.getAnimations().forEach((animation) => animation.cancel());
   play.setAttribute('aria-label', 'Reproduzir');
   play.title = 'Reproduzir';
   caption.setAttribute('aria-live', 'polite');

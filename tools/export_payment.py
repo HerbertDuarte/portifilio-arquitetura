@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ASSETS = Path(__file__).resolve().parents[1] / "dist" / "assets"
 WIDTH, HEIGHT = 720, 900
 FPS = 24
+GIF_MOTION_FRAMES = 9
 PAPER, INK, BLUE = "#f7f8fc", "#14192b", "#284bed"
 NAVY, GRID, LINE = "#10182f", "#151f39", "#354565"
 WHITE, MUTED = "#f6f8ff", "#b5c4e5"
@@ -47,7 +48,11 @@ def description(draw, text, x, y, width, color):
     draw.text((x, y), line, font=TEXT, fill=color)
 
 
-def arrow(draw, step, y, progress):
+def signal_color(step):
+    return COLORS["result"] if step.get("carriesKey") else COLORS[step["tone"]]
+
+
+def arrow(draw, step, key, y, progress):
     lane = 0 if step["lane"] == "left" else 1
     start, end = ACTOR_X[lane], ACTOR_X[lane + 1]
     if step.get("returning"):
@@ -55,7 +60,7 @@ def arrow(draw, step, y, progress):
     current = round(start + (end - start) * progress)
     direction = 1 if end > start else -1
     tone = step["tone"]
-    color = COLORS[tone]
+    color = signal_color(step)
     if tone == "error":
         for point in range(start, current, 15 * direction):
             tip = min(point + 8, current) if direction == 1 else max(point - 8, current)
@@ -64,26 +69,32 @@ def arrow(draw, step, y, progress):
         draw.line((start, y, current, y), fill=color, width=2)
     draw.line((current - direction * 8, y - 6, current, y, current - direction * 8, y + 6), fill=color, width=2)
 
+    if step.get("carriesKey"):
+        half_width = draw.textlength(key, font=LABEL) / 2 + 9
+        draw.line((current, y + 2, current, y + 8), fill=color, width=2)
+        draw.rounded_rectangle((current - half_width, y + 8, current + half_width, y + 33), radius=6, fill="#1a393b", outline="#54a894")
+        draw.text((current, y + 20), key, font=LABEL, fill=color, anchor="mm")
+
 
 def draw_scenario(draw, step, title, key, top, progress, with_key):
-    draw.rounded_rectangle((44, top, 676, top + 216), radius=20, fill=NAVY)
+    draw.rounded_rectangle((44, top, 676, top + 220), radius=20, fill=NAVY)
     draw.text((70, top + 35), title, font=SUBHEADING, fill=WHITE, anchor="lm")
     charge_label = "cobrança" if step["charges"] == 1 else "cobranças"
-    draw.text((650, top + 35), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=COLORS[step["tone"]], anchor="rm")
-    draw.rounded_rectangle((70, top + 57, 650, top + 136), radius=10, fill=GRID, outline=LINE, width=2)
+    draw.text((650, top + 35), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=signal_color(step), anchor="rm")
+    draw.rounded_rectangle((70, top + 57, 650, top + 158), radius=10, fill=GRID, outline=LINE, width=2)
     for x, actor in zip(ACTOR_X, ("Cliente", "API", "Cobrança")):
         draw.line((x, top + 102, x, top + 120), fill=LINE, width=2)
         draw.rounded_rectangle((x - 62, top + 70, x + 62, top + 104), radius=6, fill="#253354", outline=LINE)
         draw.text((x, top + 86), actor, font=LABEL, fill=WHITE, anchor="mm")
-    arrow(draw, step, top + 120, progress)
-    draw.text((70, top + 158), step["label"], font=LABEL, fill=WHITE, anchor="lm")
+    arrow(draw, step, key, top + 120, progress)
+    draw.text((70, top + 173), step["label"], font=LABEL, fill=WHITE, anchor="lm")
 
     note = step.get("keyNote", "").format(key=key)
     if note:
         tint, background = ("#83e5ca", "#1a393b") if with_key else (MUTED, "#20304d")
         width = draw.textlength(note, font=LABEL)
-        draw.rounded_rectangle((70, top + 174, 90 + width, top + 202), radius=6, fill=background)
-        draw.text((80, top + 187), note, font=LABEL, fill=tint, anchor="lm")
+        draw.rounded_rectangle((70, top + 187, 90 + width, top + 213), radius=6, fill=background)
+        draw.text((80, top + 199), note, font=LABEL, fill=tint, anchor="lm")
 
 
 def render(step, key, progress):
@@ -99,7 +110,19 @@ def render(step, key, progress):
     return image
 
 
-def save_video(frames, durations):
+def timed_frames(scene, samples):
+    motion_duration = scene["motionDuration"]
+    for step in scene["steps"]:
+        for index in range(samples):
+            progress = index / samples
+            eased_progress = progress * progress * (3 - 2 * progress)
+            start = round(index * motion_duration / samples)
+            end = round((index + 1) * motion_duration / samples)
+            yield render(step, scene["key"], eased_progress), end - start
+        yield render(step, scene["key"], 1), step["duration"] - motion_duration
+
+
+def save_video(frames):
     pipeline = [
         "gst-launch-1.0", "-q", "fdsrc", "!", "rawvideoparse", "format=rgb",
         f"width={WIDTH}", f"height={HEIGHT}", f"framerate={FPS}/1", "!",
@@ -109,7 +132,7 @@ def save_video(frames, durations):
         "filesink", f"location={ASSETS / 'idempotency.mp4'}",
     ]
     with subprocess.Popen(pipeline, stdin=subprocess.PIPE) as encoder:
-        for frame, duration in zip(frames, durations):
+        for frame, duration in frames:
             pixels = frame.tobytes()
             for _ in range(max(1, round(duration * FPS / 1000))):
                 encoder.stdin.write(pixels)
@@ -121,15 +144,10 @@ def save_video(frames, durations):
 def main():
     source = (ASSETS / "pagamento.js").read_text()
     scene = json.loads(source.split("=", 1)[1].strip().removesuffix(";"))
-    frames = []
-    durations = []
-    for step in scene["steps"]:
-        for progress, duration in [(0.36, 120), (0.69, 120), (1, step["duration"] - 240)]:
-            frames.append(render(step, scene["key"], progress))
-            durations.append(duration)
-    palettes = [frame.quantize(colors=80) for frame in frames]
+    palettes, durations = zip(*[(frame.quantize(colors=80), duration) for frame, duration in timed_frames(scene, GIF_MOTION_FRAMES)])
     palettes[0].save(ASSETS / "idempotency.gif", save_all=True, append_images=palettes[1:], duration=durations, loop=0, optimize=True)
-    save_video(frames, durations)
+    video_samples = round(scene["motionDuration"] * FPS / 1000)
+    save_video(timed_frames(scene, video_samples))
     icon = Image.new("RGBA", (48, 48))
     draw_mark(ImageDraw.Draw(icon), 0, 0, 48)
     icon.save(ASSETS / "marca.png")

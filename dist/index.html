@@ -8,9 +8,9 @@
   <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com diagramas interativos de sistemas distribuídos.">
   <title>Arquitetura em movimento | Herbert Duarte</title>
   <link rel="icon" href="assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=comparativo">
-  <script src="assets/pagamento.js?v=comparativo" defer></script>
-  <script src="assets/site.js?v=comparativo" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=chave-em-transito">
+  <script src="assets/pagamento.js?v=chave-em-transito" defer></script>
+  <script src="assets/site.js?v=chave-em-transito" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -56,7 +56,9 @@
               <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
               <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
             </div>
-            <div class="signal-track" aria-hidden="true"><div class="event event-right" data-event></div></div>
+            <div class="signal-track" aria-hidden="true">
+              <div class="event event-right" data-event><span class="event-tip"></span></div>
+            </div>
             <div class="event-info">
               <span data-event-label>Cria a cobrança #02</span>
               <code class="key-note" data-key-note hidden></code>
@@ -72,7 +74,11 @@
               <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
               <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
             </div>
-            <div class="signal-track" aria-hidden="true"><div class="event event-left event-return" data-event></div></div>
+            <div class="signal-track" aria-hidden="true">
+              <div class="event event-left event-return" data-event>
+                <span class="event-tip"><code class="key-token" data-key-token hidden></code></span>
+              </div>
+            </div>
             <div class="event-info">
               <span data-event-label>Devolve a cobrança #01</span>
               <code class="key-note" data-key-note>Chave encontrada: pag-7f3a</code>
@@ -87,8 +93,8 @@
 
         <div class="demo-controls">
           <div class="demo-downloads">
-            <a href="assets/idempotency.gif?v=comparativo" download="idempotency.gif">Baixar GIF</a>
-            <a href="assets/idempotency.mp4?v=comparativo" download="idempotency.mp4">Baixar MP4</a>
+            <a href="assets/idempotency.gif?v=chave-em-transito" download="idempotency.gif">Baixar GIF</a>
+            <a href="assets/idempotency.mp4?v=chave-em-transito" download="idempotency.mp4">Baixar MP4</a>
           </div>
           <div class="transport" aria-label="Controles da animação" data-controls hidden>
             <button class="control-button step-back" type="button" aria-label="Etapa anterior" title="Etapa anterior" data-previous><i aria-hidden="true"></i></button>
@@ -96,7 +102,7 @@
             <button class="control-button step-forward" type="button" aria-label="Próxima etapa" title="Próxima etapa" data-next><i aria-hidden="true"></i></button>
           </div>
         </div>
-        <figcaption class="sr-only">A mesma tentativa de pagamento em dois fluxos sincronizados. No cenário com chave, a requisição inicial e o retry enviam Idempotency-Key: pag-7f3a.</figcaption>
+        <figcaption class="sr-only">A mesma tentativa de pagamento em dois fluxos sincronizados. No cenário com chave, o valor pag-7f3a acompanha a seta da requisição inicial e do retry.</figcaption>
       </figure>
     </section>
 

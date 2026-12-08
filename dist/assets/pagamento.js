@@ -1,5 +1,6 @@
 window.paymentScene = {
   "key": "pag-7f3a",
+  "motionDuration": 810,
   "steps": [
     {
       "label": "POST /pagamentos",
@@ -7,9 +8,10 @@ window.paymentScene = {
       "lane": "left",
       "caption": "O cliente envia um pedido de pagamento nos dois cenários.",
       "keyNote": "Idempotency-Key: {key}",
+      "carriesKey": true,
       "charges": 0,
       "duration": 1600,
-      "without": { "keyNote": "Idempotency-Key: ausente" }
+      "without": { "keyNote": "Idempotency-Key: ausente", "carriesKey": false }
     },
     {
       "label": "Cria a cobrança #01",
@@ -36,9 +38,10 @@ window.paymentScene = {
       "lane": "left",
       "caption": "O cliente tenta de novo. No fluxo com chave, ele reenvia o mesmo valor.",
       "keyNote": "Idempotency-Key: {key}",
+      "carriesKey": true,
       "charges": 1,
       "duration": 2100,
-      "without": { "keyNote": "Idempotency-Key: ausente" }
+      "without": { "keyNote": "Idempotency-Key: ausente", "carriesKey": false }
     },
     {
       "label": "Devolve a cobrança #01",
