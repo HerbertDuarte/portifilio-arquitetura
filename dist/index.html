@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="author" content="Herbert Duarte">
+  <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com diagramas interativos de sistemas distribuídos.">
+  <title>Arquitetura em movimento | Herbert Duarte</title>
+  <link rel="icon" href="assets/marca.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/pagamento.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="./" aria-label="Herbert Duarte, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Herbert Duarte</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a class="header-action" href="#demonstracao">Demonstração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="hero frame" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="kicker"><span aria-hidden="true"></span> Portfólio de engenharia</p>
+        <h1 id="titulo">Arquitetura de <br class="hero-break">software, <strong>em movimento.</strong></h1>
+        <p class="hero-description">Veja como sistemas distribuídos se comportam quando uma resposta se perde, uma dependência falha ou uma requisição fica lenta.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#demonstracao" data-start-demo>Simular pagamento</a>
+          <a class="button button-secondary" href="#catalogo">Explorar catálogo</a>
+        </div>
+      </div>
+
+      <figure class="demo" id="demonstracao" aria-labelledby="demo-title">
+        <div class="demo-header">
+          <div>
+            <p class="demo-kicker">Idempotência</p>
+            <h2 id="demo-title">O pagamento foi duas vezes?</h2>
+          </div>
+          <p class="count">
+            <span data-count>01</span>
+            <span data-count-unit>cobrança</span>
+          </p>
+        </div>
+
+        <div class="diagram" data-visual aria-hidden="true">
+          <div class="actors">
+            <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
+            <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
+            <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
+          </div>
+          <div class="timeline">
+            <div class="lifelines"><i></i><i></i><i></i></div>
+            <div class="event event-left" data-event="0" data-visibility="past" data-tone="request">
+              <span class="event-label">POST /pagamentos</span>
+            </div>
+            <div class="event event-right" data-event="1" data-visibility="past" data-tone="request">
+              <span class="event-label">Registra cobrança</span>
+            </div>
+            <div class="event event-left event-return" data-event="2" data-visibility="past" data-tone="error">
+              <span class="event-label">Resposta perdida</span>
+            </div>
+            <div class="event event-left" data-event="3" data-visibility="past" data-tone="request">
+              <span class="event-label">Retry · mesma chave</span>
+            </div>
+            <div class="event event-left event-return" data-event="4" data-visibility="active" data-tone="result">
+              <span class="event-label">Reutiliza resultado</span>
+            </div>
+          </div>
+        </div>
+
+        <figcaption class="demo-caption" aria-live="polite" aria-atomic="true" data-caption>
+          <span class="step-number" data-step-number>05 / 05</span>
+          <span data-step-copy>Com a mesma chave, a API devolve o resultado anterior. Uma cobrança.</span>
+        </figcaption>
+
+        <div class="demo-controls" data-controls hidden>
+          <fieldset class="comparison">
+            <legend class="sr-only">Chave de idempotência</legend>
+            <label><input type="radio" name="scenario" value="with" checked><span>Com chave</span></label>
+            <label><input type="radio" name="scenario" value="without"><span>Sem chave</span></label>
+          </fieldset>
+          <div class="transport" aria-label="Controles da animação">
+            <button class="control-button step-back" type="button" aria-label="Etapa anterior" title="Etapa anterior" data-previous><i aria-hidden="true"></i></button>
+            <button class="control-button play-button" type="button" aria-label="Reproduzir" title="Reproduzir" data-play><i aria-hidden="true"></i></button>
+            <button class="control-button step-forward" type="button" aria-label="Próxima etapa" title="Próxima etapa" data-next><i aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="demo-downloads">
+          <a href="assets/idempotency.gif" download>Baixar GIF</a>
+          <a href="assets/idempotency.mp4" download>Baixar MP4</a>
+        </div>
+      </figure>
+    </section>
+
+    <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="frame catalog-inner">
+        <div class="catalog-heading">
+          <div>
+            <h2 id="catalog-title">Catálogo de estudos</h2>
+            <p>Consistência, resiliência e observabilidade, em ordem de implementação.</p>
+          </div>
+          <p class="topic-count" data-topic-count aria-live="polite">17 temas</p>
+        </div>
+
+        <div class="filters" data-filters hidden aria-label="Filtrar temas">
+          <button type="button" aria-pressed="true" data-filter="all">Todos</button>
+          <button type="button" aria-pressed="false" data-filter="consistency">Consistência</button>
+          <button type="button" aria-pressed="false" data-filter="resilience">Resiliência</button>
+          <button type="button" aria-pressed="false" data-filter="observability">Observabilidade</button>
+        </div>
+
+        <div class="topic-list">
+          <a class="topic topic-link" data-topic="consistency" href="#demonstracao">
+            <span class="topic-index" aria-hidden="true">01</span>
+            <span class="topic-text"><strong>Idempotência</strong><span>Uma segunda tentativa pode cobrar duas vezes?</span></span>
+            <span class="topic-meta"><span class="topic-label available"><i></i>Demonstração</span><i class="topic-icon"></i></span>
+          </a>
+          <details class="topic" data-topic="resilience">
+            <summary><span class="topic-index" aria-hidden="true">02</span><span class="topic-text"><strong>Retry, timeout e backoff</strong><span>O que acontece quando todos os clientes tentam de novo juntos?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
+            <p>Falhas transitórias, prazos e backoff com jitter. O diagrama vai comparar as rajadas de tráfego com e sem jitter.</p>
+          </details>
+          <details class="topic" data-topic="resilience">
+            <summary><span class="topic-index" aria-hidden="true">03</span><span class="topic-text"><strong>Circuit Breaker</strong><span>Como isolar a falha de uma dependência instável?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
+            <p>Veja quando o circuito passa de fechado a aberto, como testa a recuperação e quando libera o tráfego novamente.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">04</span><span class="topic-text"><strong>Saga Pattern</strong><span>O pagamento falhou. Quem libera o estoque reservado?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Coordenação entre serviços com bancos próprios e compensação de etapas que já foram concluídas.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">05</span><span class="topic-text"><strong>Transactional Outbox</strong><span>O pedido foi gravado. O que acontece se o processo cair antes de publicar o evento?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>O pedido e o evento são gravados na mesma transação. Um processo separado lê a outbox e publica o evento.</p>
+          </details>
+          <details class="topic" data-topic="observability">
+            <summary><span class="topic-index" aria-hidden="true">06</span><span class="topic-text"><strong>Tracing distribuído</strong><span>Em qual serviço a compra ficou lenta?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
+            <p>Trace ID, spans e propagação de contexto ajudam a seguir uma requisição entre serviços, bancos e filas.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">07</span><span class="topic-text"><strong>Isolamento de transações</strong><span>Dois clientes tentam reservar a última unidade.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Compare níveis de isolamento e locks para evitar atualizações perdidas em operações concorrentes.</p>
+          </details>
+          <details class="topic" data-topic="resilience">
+            <summary><span class="topic-index" aria-hidden="true">08</span><span class="topic-text"><strong>Rate Limiting</strong><span>Como a API reage quando a rajada esgota os tokens?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
+            <p>Token bucket, leaky bucket e a resposta 429 quando um cliente excede sua cota.</p>
+          </details>
+          <details class="topic" data-topic="resilience">
+            <summary><span class="topic-index" aria-hidden="true">09</span><span class="topic-text"><strong>Backpressure e sobrecarga</strong><span>A fila cresce mais rápido do que os workers dão conta.</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
+            <p>Mostra como limitar a entrada de trabalho, isolar recursos e descartar carga quando necessário.</p>
+          </details>
+          <details class="topic" data-topic="observability">
+            <summary><span class="topic-index" aria-hidden="true">10</span><span class="topic-text"><strong>Observabilidade</strong><span>A latência média esconde quem está esperando mais.</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
+            <p>Investigue um incidente correlacionando logs, métricas e traces, com atenção aos percentis de latência.</p>
+          </details>
+          <details class="topic" data-topic="observability">
+            <summary><span class="topic-index" aria-hidden="true">11</span><span class="topic-text"><strong>OpenTelemetry</strong><span>Como a telemetria vai da aplicação até o destino?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
+            <p>Acompanhe a instrumentação, o protocolo OTLP e o processamento de sinais no Collector.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">12</span><span class="topic-text"><strong>Modelos de consistência</strong><span>Um dado foi atualizado, mas outra réplica ainda mostra o valor antigo.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Consistência forte e eventual, replicação, quórum e o custo de cada garantia de leitura.</p>
+          </details>
+          <details class="topic" data-topic="observability">
+            <summary><span class="topic-index" aria-hidden="true">13</span><span class="topic-text"><strong>SLO e Error Budget</strong><span>Com que velocidade o incidente consome o orçamento de erro?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
+            <p>Use indicadores de serviço, metas de confiabilidade e alertas por burn rate para orientar respostas.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">14</span><span class="topic-text"><strong>CQRS e Event Sourcing</strong><span>Como reconstruir uma projeção a partir do histórico?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Separação entre leitura e escrita, persistência por eventos e reconstrução de projeções.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">15</span><span class="topic-text"><strong>Locks distribuídos</strong><span>O worker voltou a escrever depois que seu lock expirou.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Expiração de leases, limites de locks distribuídos e fencing tokens para rejeitar escritas antigas.</p>
+          </details>
+          <details class="topic" data-topic="resilience">
+            <summary><span class="topic-index" aria-hidden="true">16</span><span class="topic-text"><strong>Testes de resiliência</strong><span>O sistema se recupera quando uma dependência fica lenta?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
+            <p>Combine injeção de falhas, carga e medições de recuperação em experimentos reproduzíveis.</p>
+          </details>
+          <details class="topic" data-topic="consistency">
+            <summary><span class="topic-index" aria-hidden="true">17</span><span class="topic-text"><strong>Ledger de partidas dobradas</strong><span>Como estornar um pagamento preservando o histórico?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
+            <p>Modele pagamentos e estornos com lançamentos balanceados e rastreáveis.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <a class="brand" href="./" aria-label="Herbert Duarte, voltar ao início">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Herbert Duarte</span>
+    </a>
+    <a href="#catalogo">Catálogo de estudos</a>
+  </footer>
+</body>
+</html>
