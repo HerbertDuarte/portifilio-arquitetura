@@ -8,8 +8,9 @@
   <meta name="description" content="O produtor envia mais trabalho do que os workers conseguem consumir. Uma fila limitada torna a saturação visível e permite sinalizar para o produtor reduzir o ritmo.">
   <title>Backpressure e sobrecarga | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Backpressure e sobrecarga</h1>
         <p class="topic-question">A fila encheu. Quem precisa desacelerar?</p>
         <p class="topic-lead">O produtor envia mais trabalho do que os workers conseguem consumir. Uma fila limitada torna a saturação visível e permite sinalizar para o produtor reduzir o ritmo.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/backpressure.png?v=comparacoes" aria-label="Comparação de Backpressure e sobrecarga" aria-describedby="cena-legenda">
+          <source src="/assets/topics/backpressure.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/backpressure.png?v=comparacoes" alt="Quadro da comparação de Backpressure e sobrecarga">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/backpressure.gif?v=comparacoes" download="backpressure.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/backpressure.mp4?v=comparacoes" download="backpressure.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>Os dois produtores têm oito trabalhos e os workers processam no mesmo ritmo. A fila sem controle acumula pendências. A fila limitada sinaliza pressão ao produtor, que segura o restante e libera novos trabalhos conforme a fila drena.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Limite o trabalho pendente e propague o sinal de saturação a montante. Defina se o produtor deve aguardar, reduzir a taxa ou rejeitar trabalho conforme sua prioridade e prazo.</p>
+          <p>Defina a capacidade da fila em função do tempo máximo de espera. Um buffer que segura dez minutos de trabalho pode ser inútil para uma requisição que vence em segundos. Monitore o tamanho e a idade da fila e propague a redução de ritmo ao produtor antes de abrir mais concorrência.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Uma fila maior absorve picos curtos, mas também aumenta a espera. Meça a idade do item mais antigo e isole recursos de fluxos críticos para evitar que um backlog derrube o restante.</p>
-          <p class="topic-source"><a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/">Amazon Builders’ Library</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/">Amazon Builders’ Library</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

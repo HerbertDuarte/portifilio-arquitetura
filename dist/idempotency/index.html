@@ -8,9 +8,9 @@
   <meta name="description" content="A API processa o pagamento, mas o cliente recebe um timeout. Repetir a operação com a mesma chave permite recuperar o resultado da primeira tentativa sem aplicar outra cobrança.">
   <title>Idempotência | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
-  <script src="/assets/topic.js?v=video-continuo" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -33,26 +33,31 @@
       </div>
       <figure class="topic-figure" id="demonstracao">
         <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/idempotency.png?v=video-continuo" aria-label="Comparação de idempotência" aria-describedby="cena-legenda">
-          <source src="/assets/idempotency.mp4?v=video-continuo" type="video/mp4">
-          <img src="/assets/idempotency.png?v=video-continuo" alt="O fluxo sem chave termina com duas cobranças e o fluxo com chave termina com uma.">
+               poster="/assets/idempotency.png?v=comparacoes" aria-label="Comparação de Idempotência" aria-describedby="cena-legenda">
+          <source src="/assets/idempotency.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/idempotency.png?v=comparacoes" alt="Quadro da comparação de Idempotência">
         </video>
         <div class="topic-downloads">
           <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/idempotency.gif?v=video-continuo" download="idempotency.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/idempotency.mp4?v=video-continuo" download="idempotency.mp4">Baixar MP4</a>
+          <a class="button button-primary" href="/assets/idempotency.gif?v=comparacoes" download="idempotency.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/idempotency.mp4?v=comparacoes" download="idempotency.mp4">Baixar MP4</a>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">Nos dois fluxos, a primeira cobrança é registrada e a resposta se perde. A segunda tentativa cria outra cobrança no fluxo sem chave. No outro fluxo, o pacote carrega a mesma chave e a API retorna a cobrança registrada.</figcaption>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
       </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A primeira cobrança acontece nos dois fluxos. A resposta se perde e os dois clientes tentam de novo. No painel com chave, pag-7f3a volta no retry. A API encontra a cobrança #01 no registro e a devolve. O contador só chega a dois no fluxo sem deduplicação.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Gere uma chave por intenção de pagamento e reutilize o valor nos retries. A API delimita o escopo da chave, verifica o payload e persiste o resultado associado. Para consumir eventos, um registro de mensagens processadas pode cumprir papel semelhante.</p>
+          <p>Uma chave costuma ser única no escopo do cliente e da operação. Uma restrição única ajuda a arbitrar tentativas concorrentes. Se a chave reaparecer com outro payload, devolva um erro explícito. Se a primeira tentativa ainda estiver em andamento, documente se o cliente deve esperar, consultar o status ou repetir mais tarde.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Trate requisições concorrentes com a mesma chave, defina por quanto tempo o resultado será retido e coordene o registro da chave com o efeito da operação. Quando a cobrança acontece em um provedor externo, use a idempotência oferecida por ele e planeje a reconciliação.</p>
-          <p class="topic-source"><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Amazon Builders’ Library</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Amazon Builders’ Library</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

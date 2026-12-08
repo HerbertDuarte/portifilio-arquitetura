@@ -8,8 +8,9 @@
   <meta name="description" content="Três clientes recebem uma falha transitória ao mesmo tempo. Veja como atrasos diferentes espalham os retries, dando à API espaço para se recuperar.">
   <title>Retry, timeout e backoff | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Retry, timeout e backoff</h1>
         <p class="topic-question">O que acontece quando todo mundo tenta de novo?</p>
         <p class="topic-lead">Três clientes recebem uma falha transitória ao mesmo tempo. Veja como atrasos diferentes espalham os retries, dando à API espaço para se recuperar.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/retry-backoff.png?v=comparacoes" aria-label="Comparação de Retry, timeout e backoff" aria-describedby="cena-legenda">
+          <source src="/assets/topics/retry-backoff.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/retry-backoff.png?v=comparacoes" alt="Quadro da comparação de Retry, timeout e backoff">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/retry-backoff.gif?v=comparacoes" download="retry-backoff.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/retry-backoff.mp4?v=comparacoes" download="retry-backoff.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>Os mesmos três clientes encontram uma API que, após uma falha, consegue atender uma solicitação por vez. No primeiro painel, os retries voltam em bloco e disputam a vaga. No segundo, o jitter separa as chegadas. O contador mostra o que foi atendido dentro da mesma janela do exemplo.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Use timeout por tentativa, um prazo total e um limite de tentativas. Aumente o intervalo com backoff exponencial e sorteie um atraso com jitter. Defina uma camada responsável pelo retry para evitar multiplicação entre serviços.</p>
+          <p>Uma política com full jitter sorteia uma espera entre zero e o teto daquela tentativa. O teto cresce exponencialmente até um limite. Antes de dormir, confira o prazo restante e, quando aplicável, respeite Retry-After. Reserve o retry para falhas conhecidas e acompanhe tentativas extras como parte da carga total.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Só repita falhas elegíveis enquanto houver tempo no prazo total. Operações com efeitos colaterais precisam de idempotência ou de outro mecanismo que torne a repetição segura.</p>
-          <p class="topic-source"><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html">AWS Well-Architected</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html">AWS Well-Architected</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

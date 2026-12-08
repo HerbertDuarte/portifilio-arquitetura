@@ -8,8 +8,9 @@
   <meta name="description" content="As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.">
   <title>Isolamento de transações | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Isolamento de transações</h1>
         <p class="topic-question">Dois clientes reservam a última unidade.</p>
         <p class="topic-lead">As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/transaction-isolation.png?v=comparacoes" aria-label="Comparação de Isolamento de transações" aria-describedby="cena-legenda">
+          <source src="/assets/topics/transaction-isolation.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/transaction-isolation.png?v=comparacoes" alt="Quadro da comparação de Isolamento de transações">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/transaction-isolation.gif?v=comparacoes" download="transaction-isolation.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/transaction-isolation.mp4?v=comparacoes" download="transaction-isolation.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>Os clientes A e B tentam reservar a última unidade. Na checagem separada, duas leituras antigas levam a duas confirmações. No fluxo condicionado, a segunda atualização chega depois que o estoque foi consumido e afeta zero linhas.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Faça a checagem e a escrita numa única operação, como UPDATE com estoque &gt; 0, e verifique quantas linhas ela afetou. Para invariantes que atravessam várias linhas, avalie locks, serialização e constraints.</p>
+          <p>Para um único item, uma operação como UPDATE estoque SET unidades = unidades - 1 WHERE id = ? AND unidades &gt; 0 combina a guarda e a escrita. Se a confirmação envolver outras tabelas, mantenha as mudanças na mesma transação e verifique se o isolamento permite o invariante escolhido. Simule concorrência real no teste.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Os níveis de isolamento e suas anomalias dependem do banco. Transações serializáveis podem abortar e exigir retry. Locks pessimistas reduzem concorrência e podem introduzir espera ou deadlock.</p>
-          <p class="topic-source"><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

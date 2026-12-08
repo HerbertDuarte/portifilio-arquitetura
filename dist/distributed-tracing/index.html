@@ -8,8 +8,9 @@
   <meta name="description" content="A compra levou 1,4 segundo. O trace liga os spans de cada serviço à operação original e revela onde a maior parte do tempo foi gasta.">
   <title>Tracing distribuído | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>Tracing distribuído</h1>
         <p class="topic-question">Em qual serviço a compra ficou lenta?</p>
         <p class="topic-lead">A compra levou 1,4 segundo. O trace liga os spans de cada serviço à operação original e revela onde a maior parte do tempo foi gasta.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/distributed-tracing.png?v=comparacoes" aria-label="Comparação de Tracing distribuído" aria-describedby="cena-legenda">
+          <source src="/assets/topics/distributed-tracing.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/distributed-tracing.png?v=comparacoes" alt="Quadro da comparação de Tracing distribuído">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/distributed-tracing.gif?v=comparacoes" download="distributed-tracing.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/distributed-tracing.mp4?v=comparacoes" download="distributed-tracing.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A duração externa é 1,4 s nos dois painéis. A primeira visualização mede só o Gateway. No trace completo, os spans compartilham o mesmo eixo de tempo, e a consulta ao banco ocupa 1,2 s dentro da requisição.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Propague o contexto entre serviços, por exemplo com traceparent em HTTP. Use um Trace ID para correlacionar a operação e um Span ID para cada trecho. Em processamento assíncrono, modele a relação causal ao transportar o contexto ou usar links entre spans.</p>
+          <p>O tempo de um span pai inclui períodos usados por seus filhos. Em chamadas paralelas, some apenas a união dos intervalos se estiver estimando tempo de espera. Para descobrir o caminho crítico, procure as dependências que realmente bloqueiam o retorno e correlacione o trace lento com o volume e a latência da mesma janela.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Uma amostra diz o que aconteceu naquela operação. Para saber a frequência do problema, compare com métricas e verifique o efeito do sampling na cobertura.</p>
-          <p class="topic-source"><a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

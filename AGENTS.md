@@ -5,12 +5,12 @@
 - Construir um portfólio pessoal em português que ensine arquitetura de software com explicações curtas, exemplos concretos e diagramas animados.
 - Exibir **Herbert Duarte** no cabeçalho, no título da página inicial e nas exportações autorais. Preservar o crédito original das referências anexadas.
 - Usar o [catálogo priorizado](CATALOGO.md) como fonte das rotas, dos conceitos abordados e da ordem de implementação.
-- A home e as páginas temáticas são HTML, CSS e JavaScript estáticos em `dist/`. As rotas e explicações vêm de `tools/topics.py`. A home e a página de idempotência mostram o mesmo vídeo piloto.
+- A home e as páginas temáticas são HTML, CSS e JavaScript estáticos em `dist/`. As rotas e explicações vêm de `tools/topics.py` e `tools/topic_notes.py`.
 
 ## Estrutura das páginas
 
 - Em `/`, apresentar o portfólio, o autor e o índice de temas.
-- Organizar a home com cabeçalho e autoria, apresentação editorial com a demonstração ao lado, e catálogo filtrável pelos três assuntos do roadmap. Permitir a leitura do catálogo mesmo sem JavaScript.
+- Organizar a home com cabeçalho e autoria, destaque estático e catálogo filtrável pelos três assuntos do roadmap. Cada card exibe um quadro do vídeo e abre a rota do tema. Nos dispositivos com mouse e movimento habilitado, a prévia pode tocar sob o cursor sem iniciar um carrossel.
 - Reproduzir o vídeo em loop quando ele entra na área visível. Oferecer reprodução e pausa. Mostrar o quadro estático como estado inicial com a preferência de movimento reduzido.
 - Criar uma página por rota do catálogo, acessível diretamente. Manter títulos, navegação e explicações em português. Desenvolver os conceitos complementares dentro da página correspondente.
 - Usar links reais e a transição nativa entre documentos onde houver suporte. Respeitar a preferência por redução de movimento.
@@ -38,13 +38,13 @@
 
 ## Plano das animações
 
-1. **Comparação.** Quando fizer sentido, colocar o mesmo cenário em dois painéis simultâneos. Usar os mesmos atores, entradas e relógio. Variar a decisão técnica que a cena explica.
+1. **Comparação.** Quando fizer sentido, colocar o mesmo cenário em dois painéis simultâneos. Empilhar os painéis ou usar colunas conforme a legibilidade. Usar os mesmos atores, entradas e relógio. Variar a decisão técnica que a cena explica.
 2. **Composição.** Manter títulos, atores e caminhos fixos. Comunicar causa e efeito pelo movimento da mensagem, pela resposta e pelo resultado mensurável. Reservar explicações e detalhes para o texto da página.
 3. **Movimento.** Usar uma linha do tempo contínua para os dois fluxos. Renderizar o MP4 a partir das posições interpoladas das mensagens e o GIF a partir da mesma cena. O player oferece reprodução e pausa.
-4. **Revisão.** Conferir o fluxo e o fim do loop no celular. Guardar o quadro estático e oferecer downloads em GIF e MP4 quando o vídeo do tema estiver pronto. Usar o piloto de idempotência como referência antes de produzir os próximos.
+4. **Revisão.** Conferir o fluxo e o fim do loop no celular. Guardar o quadro estático para o card e oferecer downloads em GIF e MP4. Usar o piloto de idempotência como referência de movimento.
 
 **Roteiro de idempotência.** Mostrar os dois fluxos lado a lado. O pacote leva `pag-7f3a` até a API na primeira tentativa e no retry do fluxo com chave. Junto à API, o registro mantém a cobrança original. Depois que a resposta se perde, acompanhar a segunda cobrança de um lado e a resposta recuperada do outro. [Amazon Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
-Para regenerar as mídias da home, executar `python3 tools/export_payment.py` na pasta do projeto. O script usa Pillow e GStreamer com o codificador x264.
+Para regenerar idempotência, executar `python3 tools/export_payment.py`. Para os demais temas, executar `python3 tools/export_comparisons.py` ou passar o slug a esse script. Os renderizadores usam Pillow e GStreamer com o codificador x264.
 
 Depois de editar as explicações, executar `python3 tools/build_topics.py` para atualizar a home e as páginas.

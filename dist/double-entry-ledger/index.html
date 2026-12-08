@@ -8,8 +8,9 @@
   <meta name="description" content="Uma plataforma mantém saldos de clientes e lojistas. Ao transferir R$ 100 entre essas duas contas de passivo, registra um débito e um crédito de mesmo valor.">
   <title>Ledger de partidas dobradas | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Ledger de partidas dobradas</h1>
         <p class="topic-question">Como estornar um pagamento sem apagar o histórico?</p>
         <p class="topic-lead">Uma plataforma mantém saldos de clientes e lojistas. Ao transferir R$ 100 entre essas duas contas de passivo, registra um débito e um crédito de mesmo valor.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/double-entry-ledger.png?v=comparacoes" aria-label="Comparação de Ledger de partidas dobradas" aria-describedby="cena-legenda">
+          <source src="/assets/topics/double-entry-ledger.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/double-entry-ledger.png?v=comparacoes" alt="Quadro da comparação de Ledger de partidas dobradas">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/double-entry-ledger.gif?v=comparacoes" download="double-entry-ledger.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/double-entry-ledger.mp4?v=comparacoes" download="double-entry-ledger.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>O pagamento transfere R$ 100 do saldo do cliente ao do lojista. No primeiro exemplo, os saldos são sobrescritos no estorno e rastro do pagamento se perde. No ledger, o estorno cria uma segunda partida com os lados inversos e referencia a primeira. O saldo final é o mesmo, mas o histórico pode ser auditado.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Grave os dois lados na mesma transação. Para estornar, grave a partida inversa e referencie a operação original. O saldo pode ser reconstituído pela sequência de lançamentos.</p>
+          <p>Valide a soma dos débitos e créditos por moeda e registre as partidas como uma unidade. Use identificadores estáveis para evitar duplicar lançamentos. Para reconciliar com um provedor de pagamento, mantenha a referência externa e compare os eventos de liquidação e estorno sem editar a partida original.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>O equilíbrio entre débitos e créditos detecta lançamentos incompletos. Outras regras, como conciliação externa, validação de moedas e garantias contra duplicidade, também são necessárias.</p>
-          <p class="topic-source"><a href="https://docs.tigerbeetle.com/coding/financial-accounting/">TigerBeetle</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.tigerbeetle.com/coding/financial-accounting/">TigerBeetle</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

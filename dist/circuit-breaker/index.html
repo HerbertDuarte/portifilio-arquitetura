@@ -8,8 +8,9 @@
   <meta name="description" content="Uma API de pagamentos começa a falhar. O circuito interrompe chamadas condenadas e autoriza um teste controlado quando há chance de recuperação.">
   <title>Circuit Breaker | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Circuit Breaker</h1>
         <p class="topic-question">Como conter a falha de uma dependência?</p>
         <p class="topic-lead">Uma API de pagamentos começa a falhar. O circuito interrompe chamadas condenadas e autoriza um teste controlado quando há chance de recuperação.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/circuit-breaker.png?v=comparacoes" aria-label="Comparação de Circuit Breaker" aria-describedby="cena-legenda">
+          <source src="/assets/topics/circuit-breaker.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/circuit-breaker.png?v=comparacoes" alt="Quadro da comparação de Circuit Breaker">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/circuit-breaker.gif?v=comparacoes" download="circuit-breaker.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/circuit-breaker.mp4?v=comparacoes" download="circuit-breaker.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>As mesmas chamadas chegam aos dois painéis. Sem circuito, todas seguem para a dependência instável. No painel inferior, após as falhas iniciais, o circuito recusa chamadas localmente. Depois da espera, uma sondagem bem-sucedida libera o tráfego. O contador mede chamadas que realmente tocaram a dependência.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Em estado fechado, meça falhas e chamadas lentas numa janela. Ao cruzar o limite, abra o circuito e falhe rapidamente ou use fallback. Em meio aberto, deixe passar poucas chamadas de teste.</p>
+          <p>Configure a janela de medição e o volume mínimo por dependência. Um circuito que abre por duas falhas em duas chamadas é sensível a ruído em serviços de baixo tráfego. Separe erros de negócio de falhas de infraestrutura e limite sondagens em meio aberto para evitar outra rajada durante a recuperação.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>O circuito protege capacidade e reduz espera em cascata. Ajuste janelas e limites por dependência, monitore aberturas e só escolha fallback quando a semântica do fluxo permitir.</p>
-          <p class="topic-source"><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Azure Architecture Center</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Azure Architecture Center</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

@@ -8,8 +8,9 @@
   <meta name="description" content="Pedidos, estoque e pagamentos usam bancos próprios. Uma saga organiza as transações locais e executa ações compensatórias quando uma etapa posterior falha.">
   <title>Saga Pattern | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Saga Pattern</h1>
         <p class="topic-question">Quem libera o estoque quando o pagamento falha?</p>
         <p class="topic-lead">Pedidos, estoque e pagamentos usam bancos próprios. Uma saga organiza as transações locais e executa ações compensatórias quando uma etapa posterior falha.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/saga-pattern.png?v=comparacoes" aria-label="Comparação de Saga Pattern" aria-describedby="cena-legenda">
+          <source src="/assets/topics/saga-pattern.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/saga-pattern.png?v=comparacoes" alt="Quadro da comparação de Saga Pattern">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/saga-pattern.gif?v=comparacoes" download="saga-pattern.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/saga-pattern.mp4?v=comparacoes" download="saga-pattern.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>Nos dois painéis, a unidade é reservada antes da cobrança. Como o pagamento é recusado, o estoque fica preso no fluxo sem compensação. A saga orquestrada envia a liberação ao estoque e devolve o contador de reservas pendentes a zero.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Em orquestração, um coordenador guarda o estado e decide o próximo comando. Em coreografia, serviços reagem aos eventos uns dos outros. O fluxo ilustrado usa um orquestrador para recuperar a reserva.</p>
+          <p>Persista a etapa da saga antes de prosseguir e associe comandos a um identificador de operação. Modele a compensação conforme a regra de negócio. Uma reserva pode ser liberada e uma cobrança já confirmada pode exigir estorno, ambos com histórico e política própria de retry.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Compensações são operações de negócio que também podem falhar. Torne-as idempotentes, persista o progresso e trate estados intermediários. Uma compensação pode cancelar uma reserva sem apagar seu histórico.</p>
-          <p class="topic-source"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html">AWS Cloud Design Patterns</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html">AWS Cloud Design Patterns</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

@@ -8,8 +8,9 @@
   <meta name="description" content="O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.">
   <title>Transactional Outbox | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Transactional Outbox</h1>
         <p class="topic-question">O pedido foi salvo. E se o envio falhar?</p>
         <p class="topic-lead">O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/transactional-outbox.png?v=comparacoes" aria-label="Comparação de Transactional Outbox" aria-describedby="cena-legenda">
+          <source src="/assets/topics/transactional-outbox.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/transactional-outbox.png?v=comparacoes" alt="Quadro da comparação de Transactional Outbox">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/transactional-outbox.gif?v=comparacoes" download="transactional-outbox.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/transactional-outbox.mp4?v=comparacoes" download="transactional-outbox.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>Nos dois painéis, o pedido é gravado. O processo cai antes da primeira publicação. No fluxo com outbox, o commit também deixou o registro do evento no banco. Após a retomada, o publicador encontra o registro pendente e o broker recebe evt-42.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Na mesma transação do banco, grave a entidade e a linha de outbox. Use um publicador que leia a outbox por polling ou CDC e envie o evento para o broker.</p>
+          <p>Num publicador por polling, escolha um mecanismo de concorrência para impedir dois workers de disputar registros e acompanhe a idade do evento pendente mais antigo. Com CDC, monitore o atraso de replicação. Use o ID do evento para absorver reenvios e preserve ordem por entidade quando o consumidor depender dela.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Se o publicador cair após enviar e antes de registrar o progresso, ele pode reenviar. Dê um identificador estável ao evento, prepare consumidores idempotentes e monitore atrasos de publicação.</p>
-          <p class="topic-source"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Cloud Design Patterns</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Cloud Design Patterns</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

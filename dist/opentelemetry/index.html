@@ -8,8 +8,9 @@
   <meta name="description" content="Um serviço gera sinais com OpenTelemetry. O Collector recebe a telemetria, aplica processamento e exporta cada sinal para o destino escolhido.">
   <title>OpenTelemetry | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>OpenTelemetry</h1>
         <p class="topic-question">Como a telemetria chega ao destino?</p>
         <p class="topic-lead">Um serviço gera sinais com OpenTelemetry. O Collector recebe a telemetria, aplica processamento e exporta cada sinal para o destino escolhido.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/opentelemetry.png?v=comparacoes" aria-label="Comparação de OpenTelemetry" aria-describedby="cena-legenda">
+          <source src="/assets/topics/opentelemetry.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/opentelemetry.png?v=comparacoes" alt="Quadro da comparação de OpenTelemetry">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/opentelemetry.gif?v=comparacoes" download="opentelemetry.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/opentelemetry.mp4?v=comparacoes" download="opentelemetry.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A aplicação produz os mesmos sinais nos dois painéis. O envio direto acopla a configuração de saída ao serviço. Com Collector, os sinais entram por OTLP, passam pelo processamento e saem para os destinos configurados. As cores acompanham os sinais nos dois caminhos.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Instrumente a aplicação manualmente ou por agente. Use OTLP para enviar sinais a um Collector e defina pipelines com receivers, processors e exporters. Propague o contexto para ligar operações entre serviços.</p>
+          <p>Em uma arquitetura com agente e gateway, use o agente para coletar próximo da aplicação e o gateway para políticas compartilhadas. Dimensione fila, memória e limites de batch a partir do volume. Tenha um plano para quando o destino ficar indisponível e monitore descartes do próprio pipeline.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>O Collector também tem limites de memória e de fila. Meça perdas e atrasos na própria telemetria. Controle atributos sensíveis e use sampling conforme as perguntas que precisa responder.</p>
-          <p class="topic-source"><a href="https://opentelemetry.io/docs/collector/">OpenTelemetry Collector</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://opentelemetry.io/docs/collector/">OpenTelemetry Collector</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

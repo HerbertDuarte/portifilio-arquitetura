@@ -8,8 +8,9 @@
   <meta name="description" content="No exemplo, os eventos formam a fonte de verdade. Uma projeção mantém um modelo simples para leitura e pode ser reconstruída repetindo o histórico.">
   <title>CQRS e Event Sourcing | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>CQRS e Event Sourcing</h1>
         <p class="topic-question">Como reconstruir a leitura a partir do histórico?</p>
         <p class="topic-lead">No exemplo, os eventos formam a fonte de verdade. Uma projeção mantém um modelo simples para leitura e pode ser reconstruída repetindo o histórico.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/cqrs-event-sourcing.png?v=comparacoes" aria-label="Comparação de CQRS e Event Sourcing" aria-describedby="cena-legenda">
+          <source src="/assets/topics/cqrs-event-sourcing.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/cqrs-event-sourcing.png?v=comparacoes" alt="Quadro da comparação de CQRS e Event Sourcing">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/cqrs-event-sourcing.gif?v=comparacoes" download="cqrs-event-sourcing.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/cqrs-event-sourcing.mp4?v=comparacoes" download="cqrs-event-sourcing.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A visão de leitura é apagada nos dois cenários. No exemplo sem histórico, o índice perdido não dá informação para recuperar o pedido. No outro, a projeção reaplica PedidoCriado e PagamentoAprovado e volta à versão Pago.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>CQRS separa os modelos de escrita e leitura. Event Sourcing guarda mudanças como eventos. A animação combina ambos ao reprojetar um pedido depois que o índice de leitura é perdido.</p>
+          <p>Planeje a reconstrução criando uma nova projeção a partir de um checkpoint e trocando a leitura quando ela alcançar o fluxo principal. Controle versões de eventos e mantenha operações de replay isoladas de efeitos externos como enviar e-mail ou cobrar novamente.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>A projeção pode ficar atrasada. Versione eventos e trate consumidores idempotentes. Avalie se a separação e a possibilidade de reconstrução justificam a operação de mais componentes.</p>
-          <p class="topic-source"><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Azure Architecture Center</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Azure Architecture Center</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

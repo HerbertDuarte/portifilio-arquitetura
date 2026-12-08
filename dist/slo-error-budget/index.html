@@ -8,8 +8,9 @@
   <meta name="description" content="Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.">
   <title>SLO e Error Budget | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>SLO e Error Budget</h1>
         <p class="topic-question">A falha está consumindo o orçamento rápido demais?</p>
         <p class="topic-lead">Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/slo-error-budget.png?v=comparacoes" aria-label="Comparação de SLO e Error Budget" aria-describedby="cena-legenda">
+          <source src="/assets/topics/slo-error-budget.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/slo-error-budget.png?v=comparacoes" alt="Quadro da comparação de SLO e Error Budget">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/slo-error-budget.gif?v=comparacoes" download="slo-error-budget.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/slo-error-budget.mp4?v=comparacoes" download="slo-error-budget.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A meta de sucesso de 99,9% é a mesma. Em um painel o erro observado é 0,1%, o ritmo permitido pelo orçamento. No outro, os erros chegam a 1%. Com volume igual nos dois fluxos, a barra avança dez vezes mais rápido no segundo.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Defina um indicador medido na perspectiva do usuário e uma janela. Com erro observado de 1% para orçamento de 0,1%, o burn rate é de 10× enquanto a taxa se mantiver.</p>
+          <p>Modele a fração de orçamento gasta como o número de falhas na janela de avaliação dividido pelo número de falhas toleradas na janela do SLO. O burn rate ajuda a decidir a urgência. Em períodos de pouca demanda, examine quantas requisições representam aquela taxa antes de acionar equipe.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>O ritmo de consumo complementa o orçamento restante. Combine janelas curtas e longas para pager e acompanhamento, e cuide dos serviços com pouco volume, nos quais poucos eventos mudam bastante a taxa.</p>
-          <p class="topic-source"><a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

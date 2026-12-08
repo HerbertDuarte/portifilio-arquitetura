@@ -8,8 +8,9 @@
   <meta name="description" content="Uma gravação chega ao líder e é replicada depois. Uma leitura feita cedo demais numa réplica pode ver o valor anterior.">
   <title>Modelos de consistência | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Modelos de consistência</h1>
         <p class="topic-question">Por que outra réplica ainda mostra o valor antigo?</p>
         <p class="topic-lead">Uma gravação chega ao líder e é replicada depois. Uma leitura feita cedo demais numa réplica pode ver o valor anterior.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/consistency-models.png?v=comparacoes" aria-label="Comparação de Modelos de consistência" aria-describedby="cena-legenda">
+          <source src="/assets/topics/consistency-models.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/consistency-models.png?v=comparacoes" alt="Quadro da comparação de Modelos de consistência">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/consistency-models.gif?v=comparacoes" download="consistency-models.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/consistency-models.mp4?v=comparacoes" download="consistency-models.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>O cliente grava v2 no líder em ambos os painéis. Antes da replicação, a leitura na réplica retorna v1. A leitura no líder retorna v2 nesse exemplo. A chegada tardia da versão nova à réplica mostra a convergência.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Escolha a garantia oferecida ao cliente. Para leitura após escrita, por exemplo, direcione a leitura ao nó que confirmou a escrita ou espere a réplica atingir a versão registrada, de acordo com o sistema.</p>
+          <p>A garantia de leitura após escrita pode ser aplicada por sessão ou por operação. Alternativas incluem ler no líder, propagar uma versão mínima ou aguardar a réplica alcançar a posição da escrita. Defina o que fazer quando essa espera exceder o prazo da requisição.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Replicação, particionamento e falhas de rede influenciam a latência e a disponibilidade. Especifique quais leituras podem ficar defasadas e quais decisões precisam de uma garantia mais forte.</p>
-          <p class="topic-source"><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels">Azure Cosmos DB</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels">Azure Cosmos DB</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

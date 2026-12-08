@@ -69,7 +69,7 @@ As três primeiras páginas usam o mesmo cenário de pagamento em pontos diferen
 
 ## Downloads para o LinkedIn
 
-- Idempotência é o vídeo piloto. Realizar a próxima animação a partir do padrão validado nesse exemplo e incluir os downloads ao publicar cada vídeo.
+- Idempotência é o vídeo piloto. A família de comparações usa movimento contínuo e oferece um quadro de prévia e downloads para cada tema.
 - Renderizar dois fluxos comparáveis numa linha do tempo contínua quando a demonstração permitir. Manter os rótulos essenciais fixos e usar o movimento e os contadores para indicar o efeito do padrão.
 - Produzir o MP4 e o GIF em 4:5 a partir da mesma cena. O MP4 de referência usa H.264 a 30 quadros por segundo. Ajustar a dimensão e a taxa de quadros do GIF para equilibrar fluidez, legibilidade e os limites da plataforma. [Formatos de mídia aceitos pelo LinkedIn](https://www.linkedin.com/help/linkedin/answer/a564109) · [Requisitos de vídeo do LinkedIn](https://www.linkedin.com/help/linkedin/answer/a7494039)
 - Na revisão de cada página, conferir o download em desktop e celular, abrir o GIF para verificar a animação completa e checar que a leitura funciona sem áudio. Incluir uma legenda textual com o resumo do fluxo junto à cena.

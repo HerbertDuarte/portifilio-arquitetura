@@ -8,8 +8,9 @@
   <meta name="description" content="Um teste controlado coloca latência extra na dependência. O objetivo é medir se a aplicação contém o impacto e volta ao estado normal depois.">
   <title>Testes de resiliência | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
         <h1>Testes de resiliência</h1>
         <p class="topic-question">O serviço se recupera depois de uma falha?</p>
         <p class="topic-lead">Um teste controlado coloca latência extra na dependência. O objetivo é medir se a aplicação contém o impacto e volta ao estado normal depois.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/resilience-testing.png?v=comparacoes" aria-label="Comparação de Testes de resiliência" aria-describedby="cena-legenda">
+          <source src="/assets/topics/resilience-testing.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/resilience-testing.png?v=comparacoes" alt="Quadro da comparação de Testes de resiliência">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/resilience-testing.gif?v=comparacoes" download="resilience-testing.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/resilience-testing.mp4?v=comparacoes" download="resilience-testing.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A dependência recebe a mesma latência extra nos dois painéis. Sem um timeout compatível com o prazo, os workers ficam presos à espera. No segundo fluxo, as requisições retornam falha mais cedo e liberam capacidade. O pico de workers ocupados é uma medida ilustrativa do experimento.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Meça uma linha de base, declare a hipótese e use falhas com escopo delimitado. Observe latência, erros e ocupação dos workers antes, durante e depois da intervenção.</p>
+          <p>Escolha uma hipótese mensurável, como voltar ao p95 de referência em um minuto após retirar a falha. Compare sob a mesma carga, registre duração e intensidade da intervenção e defina como interromper o teste se a saturação ultrapassar o limite seguro.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Um teste de carga ou de indisponibilidade demonstra o comportamento observado nas condições do experimento. Registre a carga, a falha aplicada, as verificações e os critérios de interrupção para repetir o teste.</p>
-          <p class="topic-source"><a href="https://principlesofchaos.org/">Principles of Chaos Engineering</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://principlesofchaos.org/">Principles of Chaos Engineering</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

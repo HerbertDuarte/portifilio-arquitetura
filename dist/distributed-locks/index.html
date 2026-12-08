@@ -8,8 +8,9 @@
   <meta name="description" content="Um worker pausa e seu lease expira. Outro worker assume. O recurso rejeita a escrita do primeiro quando ela chega com um fencing token antigo.">
   <title>Locks distribuídos | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Locks distribuídos</h1>
         <p class="topic-question">E se o worker voltar depois de perder o lock?</p>
         <p class="topic-lead">Um worker pausa e seu lease expira. Outro worker assume. O recurso rejeita a escrita do primeiro quando ela chega com um fencing token antigo.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/distributed-locks.png?v=comparacoes" aria-label="Comparação de Locks distribuídos" aria-describedby="cena-legenda">
+          <source src="/assets/topics/distributed-locks.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/distributed-locks.png?v=comparacoes" alt="Quadro da comparação de Locks distribuídos">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/distributed-locks.gif?v=comparacoes" download="distributed-locks.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/distributed-locks.mp4?v=comparacoes" download="distributed-locks.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A usa token 41 e pausa. B assume com token 42 e escreve. Quando A volta, a escrita atrasada substitui o valor no fluxo sem fencing. No outro, o destino já viu 42 e recusa o comando de A, que leva 41.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Associe um token crescente a cada aquisição. O recurso de destino guarda a maior versão observada e rejeita escritas com valores anteriores.</p>
+          <p>A comparação de versões precisa ocorrer atomicamente junto da escrita, por exemplo por uma condição de atualização no armazenamento. Renovações de lease ajudam na operação, mas uma pausa de processo ou atraso de rede pode ultrapassar a expiração. Teste esse atraso com escrita real no destino.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>O lease sozinho tem janelas em que um processo atrasado ainda pode agir. O fencing só funciona se o destino realmente validar os tokens e se a origem garantir a sequência crescente.</p>
-          <p class="topic-source"><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">

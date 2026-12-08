@@ -24,7 +24,6 @@
 }
 .topic-lead { max-width: 38rem; margin: 0; color: var(--muted); font-size: clamp(1.04rem, 1.7vw, 1.27rem); }
 .topic-figure { grid-area: media; width: min(100%, 27rem); margin: 0; justify-self: end; scroll-margin-top: 1.25rem; }
-.hero > .topic-figure { justify-self: center; }
 .topic-figure video, .topic-figure img {
   display: block;
   width: 100%;
@@ -41,6 +40,7 @@
 .topic-explanation section { padding-block: 1.15rem; border-top: 1px solid var(--line); }
 .topic-explanation h2 { margin: 0 0 .4rem; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -.035em; }
 .topic-explanation p { margin: 0; color: var(--muted); }
+.topic-explanation p + p { margin-top: .7rem; }
 .topic-source { padding-top: .65rem; }
 .topic-source a, .topic-navigation a { color: var(--blue-hover); text-underline-offset: .17em; }
 .topic-navigation { grid-area: navigation; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.5rem; border-top: 1px solid var(--line); padding-block: 1.15rem; font-weight: 700; }
@@ -48,9 +48,4 @@
   .topic-article { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "explanation" "navigation"; }
   .topic-figure { justify-self: start; }
   .topic-downloads { gap: .45rem; }
-}
-.topic-article--reading {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "intro" "explanation" "navigation";
-  max-width: 56rem;
 }

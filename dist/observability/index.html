@@ -8,8 +8,9 @@
   <meta name="description" content="A média parece aceitável, mas parte dos clientes espera vários segundos. Combine métricas, traces e logs para investigar quem foi afetado e por quê.">
   <title>Observabilidade | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=video-continuo">
-  <link rel="stylesheet" href="/assets/topic.css?v=video-continuo">
+  <link rel="stylesheet" href="/assets/site.css?v=comparacoes">
+  <link rel="stylesheet" href="/assets/topic.css?v=comparacoes">
+  <script src="/assets/topic.js?v=comparacoes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -23,23 +24,40 @@
     </div>
   </header>
   <main id="principal">
-    <article class="frame topic-article topic-article--reading">
+    <article class="frame topic-article">
       <div class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>Observabilidade</h1>
         <p class="topic-question">O que a média de latência esconde?</p>
         <p class="topic-lead">A média parece aceitável, mas parte dos clientes espera vários segundos. Combine métricas, traces e logs para investigar quem foi afetado e por quê.</p>
       </div>
-
+      <figure class="topic-figure" id="demonstracao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+               poster="/assets/topics/observability.png?v=comparacoes" aria-label="Comparação de Observabilidade" aria-describedby="cena-legenda">
+          <source src="/assets/topics/observability.mp4?v=comparacoes" type="video/mp4">
+          <img src="/assets/topics/observability.png?v=comparacoes" alt="Quadro da comparação de Observabilidade">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/observability.gif?v=comparacoes" download="observability.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/observability.mp4?v=comparacoes" download="observability.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
+      </figure>
       <div class="topic-explanation">
+        <section aria-labelledby="comparacao">
+          <h2 id="comparacao">O que observar no vídeo</h2>
+          <p>A amostra ilustrativa tem 98 respostas de 180 ms e duas de 3 s. A média fica em 236 ms, enquanto o p99 pelo método do posto mais próximo está em 3 s. Os dois painéis usam a mesma escala para mostrar quanta informação é perdida ao resumir a latência pela média.</p>
+        </section>
         <section aria-labelledby="aplicar">
           <h2 id="aplicar">Como aplicar</h2>
           <p>Comece pelas métricas de taxa, erros e duração. Use histogramas para observar percentis. Consulte traces do recorte afetado e alinhe os logs estruturados com identificadores do trace.</p>
+          <p>Métricas ajudam a identificar a janela e a rota afetadas. Use exemplares ou IDs de trace para encontrar requisições representativas e consulte logs estruturados para recuperar o evento que causou o atraso. Em histogramas agregados, preserve a distribuição antes de calcular novamente percentis.</p>
         </section>
         <section aria-labelledby="limites">
           <h2 id="limites">O que considerar</h2>
           <p>Percentis resumem uma população dentro de uma janela. Evite tirar a média de percentis de instâncias diferentes e reserve rótulos de métricas para dimensões de cardinalidade controlada.</p>
-          <p class="topic-source"><a href="https://opentelemetry.io/docs/concepts/observability-primer/">OpenTelemetry</a></p>
+          <p class="topic-source"><strong>Artigo:</strong> <a href="https://opentelemetry.io/docs/concepts/observability-primer/">OpenTelemetry</a></p>
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">
