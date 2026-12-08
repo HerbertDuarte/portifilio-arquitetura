@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="author" content="Herbert Duarte">
+  <meta name="description" content="A API processa o pagamento, mas o cliente recebe um timeout. Repetir a operação com a mesma chave permite recuperar o resultado da primeira tentativa sem aplicar outra cobrança.">
+  <title>Idempotência | Herbert Duarte</title>
+  <link rel="icon" href="/assets/marca.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
+  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
+  <script src="/assets/topic.js?v=catalogo" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="/" aria-label="Herbert Duarte, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Herbert Duarte</span>
+      </a>
+      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a></nav>
+    </div>
+  </header>
+  <main id="principal">
+    <article class="frame topic-article">
+      <div class="topic-intro">
+        <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
+        <h1>Idempotência</h1>
+        <p class="topic-question">Uma segunda tentativa pode cobrar duas vezes?</p>
+        <p class="topic-lead">A API processa o pagamento, mas o cliente recebe um timeout. Repetir a operação com a mesma chave permite recuperar o resultado da primeira tentativa sem aplicar outra cobrança.</p>
+      </div>
+      <figure class="topic-figure" id="animacao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
+               poster="/assets/idempotency.png?v=catalogo" aria-label="Animação de Idempotência" aria-describedby="cena-legenda">
+          <source src="/assets/idempotency.mp4?v=catalogo" type="video/mp4">
+          <img src="/assets/idempotency.png?v=catalogo" alt="Quadro inicial da animação de Idempotência">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/idempotency.gif?v=catalogo" download="idempotency.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/idempotency.mp4?v=catalogo" download="idempotency.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">
+          Uma segunda tentativa pode cobrar duas vezes? As etapas estão descritas na página.
+        </figcaption>
+      </figure>
+      <div class="topic-explanation">
+        <section aria-labelledby="aplicar">
+          <h2 id="aplicar">Como aplicar</h2>
+          <p>Gere uma chave por intenção de pagamento e reutilize o valor nos retries. A API delimita o escopo da chave, verifica o payload e persiste o resultado associado. Para consumir eventos, um registro de mensagens processadas pode cumprir papel semelhante.</p>
+        </section>
+        <section aria-labelledby="limites">
+          <h2 id="limites">O que considerar</h2>
+          <p>Trate requisições concorrentes com a mesma chave, defina por quanto tempo o resultado será retido e coordene o registro da chave com o efeito da operação. Quando a cobrança acontece em um provedor externo, use a idempotência oferecida por ele e planeje a reconciliação.</p>
+          <p class="topic-source"><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Amazon Builders’ Library</a></p>
+        </section>
+        <section aria-labelledby="sequencia">
+          <h2 id="sequencia">A cena por etapas</h2>
+          <ol class="topic-steps">
+          <li>
+            <h3>Primeira tentativa</h3>
+            <p>O cliente envia a solicitação de pagamento. Um dos fluxos inclui pag-7f3a.</p>
+            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Cobrança registrada</h3>
+            <p>A cobrança #01 é registrada nos dois cenários.</p>
+            <button type="button" data-seek="2.45" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Resposta perdida</h3>
+            <p>A confirmação não chega ao cliente, que ainda não sabe se o pagamento passou.</p>
+            <button type="button" data-seek="4.9" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Retry</h3>
+            <p>O cliente envia o mesmo pagamento. No fluxo com chave, envia pag-7f3a novamente.</p>
+            <button type="button" data-seek="7.35" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Resultado</h3>
+            <p>Sem deduplicação surge a cobrança #02. Com a chave, a API recupera a cobrança #01.</p>
+            <button type="button" data-seek="10.15" aria-label="Ver etapa 5 na animação" hidden>Ver etapa</button>
+          </li>
+          </ol>
+        </section>
+      </div>
+      <nav class="topic-navigation" aria-label="Continuar explorando">
+        <a href="/#catalogo">Voltar ao catálogo</a>
+        <a href="/retry-backoff/">Próximo tema · Retry, timeout e backoff</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer frame">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Herbert Duarte</a>
+    <a href="/#catalogo">Catálogo de estudos</a>
+  </footer>
+</body>
+</html>

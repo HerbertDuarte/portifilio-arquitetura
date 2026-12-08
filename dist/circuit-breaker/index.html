@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="author" content="Herbert Duarte">
+  <meta name="description" content="Uma API de pagamentos começa a falhar. O circuito interrompe chamadas condenadas e autoriza um teste controlado quando há chance de recuperação.">
+  <title>Circuit Breaker | Herbert Duarte</title>
+  <link rel="icon" href="/assets/marca.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
+  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
+  <script src="/assets/topic.js?v=catalogo" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="/" aria-label="Herbert Duarte, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Herbert Duarte</span>
+      </a>
+      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a></nav>
+    </div>
+  </header>
+  <main id="principal">
+    <article class="frame topic-article">
+      <div class="topic-intro">
+        <p class="kicker"><span aria-hidden="true"></span> Resiliência</p>
+        <h1>Circuit Breaker</h1>
+        <p class="topic-question">Como conter a falha de uma dependência?</p>
+        <p class="topic-lead">Uma API de pagamentos começa a falhar. O circuito interrompe chamadas condenadas e autoriza um teste controlado quando há chance de recuperação.</p>
+      </div>
+      <figure class="topic-figure" id="animacao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
+               poster="/assets/topics/circuit-breaker.png?v=catalogo" aria-label="Animação de Circuit Breaker" aria-describedby="cena-legenda">
+          <source src="/assets/topics/circuit-breaker.mp4?v=catalogo" type="video/mp4">
+          <img src="/assets/topics/circuit-breaker.png?v=catalogo" alt="Quadro inicial da animação de Circuit Breaker">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/circuit-breaker.gif?v=catalogo" download="circuit-breaker.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/circuit-breaker.mp4?v=catalogo" download="circuit-breaker.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">
+          Como conter a falha de uma dependência? As etapas estão descritas na página.
+        </figcaption>
+      </figure>
+      <div class="topic-explanation">
+        <section aria-labelledby="aplicar">
+          <h2 id="aplicar">Como aplicar</h2>
+          <p>Em estado fechado, meça falhas e chamadas lentas numa janela. Ao cruzar o limite, abra o circuito e falhe rapidamente ou use fallback. Em meio aberto, deixe passar poucas chamadas de teste.</p>
+        </section>
+        <section aria-labelledby="limites">
+          <h2 id="limites">O que considerar</h2>
+          <p>O circuito protege capacidade e reduz espera em cascata. Ajuste janelas e limites por dependência, monitore aberturas e só escolha fallback quando a semântica do fluxo permitir.</p>
+          <p class="topic-source"><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Azure Architecture Center</a></p>
+        </section>
+        <section aria-labelledby="sequencia">
+          <h2 id="sequencia">A cena por etapas</h2>
+          <ol class="topic-steps">
+          <li>
+            <h3>Fechado</h3>
+            <p>O circuito repassa chamadas e contabiliza falhas.</p>
+            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Aberto</h3>
+            <p>A taxa de falhas supera o limite. Novas chamadas são recusadas pelo circuito.</p>
+            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Meio aberto</h3>
+            <p>Após a espera, uma chamada de teste verifica se o serviço respondeu.</p>
+            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Fechado novamente</h3>
+            <p>O teste passa e o tráfego normal volta a fluir.</p>
+            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
+          </li>
+          </ol>
+        </section>
+      </div>
+      <nav class="topic-navigation" aria-label="Continuar explorando">
+        <a href="/#catalogo">Voltar ao catálogo</a>
+        <a href="/saga-pattern/">Próximo tema · Saga Pattern</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer frame">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Herbert Duarte</a>
+    <a href="/#catalogo">Catálogo de estudos</a>
+  </footer>
+</body>
+</html>

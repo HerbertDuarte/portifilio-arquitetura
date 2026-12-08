@@ -86,16 +86,16 @@ def draw_scenario(backdrop, draw, step, title, key, top, progress, with_key):
         backdrop.text((x, top + 86), actor, font=LABEL, fill=WHITE, anchor="mm")
 
     charge_label = "cobrança" if step["charges"] == 1 else "cobranças"
-    draw.text((650, top + 35), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=signal_color(step), anchor="rm")
+    count_color = COLORS["duplicate"] if step["tone"] == "duplicate" else COLORS["result"] if step["tone"] == "result" else WHITE
+    backdrop.text((650, top + 35), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=count_color, anchor="rm")
     arrow(draw, step, key, top + 120, progress)
-    draw.text((70, top + 173), step["label"], font=LABEL, fill=WHITE, anchor="lm")
+    draw.text((650, top + 192), step.get("label", ""), font=LABEL, fill=WHITE, anchor="rm")
 
-    note = step.get("keyNote", "").format(key=key)
-    if note:
-        tint, background = ("#83e5ca", "#1a393b") if with_key else (MUTED, "#20304d")
-        width = draw.textlength(note, font=LABEL)
-        draw.rounded_rectangle((70, top + 187, 90 + width, top + 213), radius=6, fill=background)
-        draw.text((80, top + 199), note, font=LABEL, fill=tint, anchor="lm")
+    note = f"Idempotency-Key: {key if with_key else 'ausente'}"
+    tint, fill = ("#83e5ca", "#1a393b") if with_key else (MUTED, "#20304d")
+    width = draw.textlength(note, font=LABEL)
+    backdrop.rounded_rectangle((70, top + 179, 90 + width, top + 205), radius=6, fill=fill)
+    backdrop.text((80, top + 192), note, font=LABEL, fill=tint, anchor="lm")
 
 
 def render(step, key, progress, opacity):
@@ -135,20 +135,25 @@ def timed_frames(scene, motion_samples, fade_samples, *, tick=1, loop=False):
             yield render(step, scene["key"], ease(start / motion_duration), ease(min(fade_in, fade_out))), end - start
 
 
-def save_video(frames):
+def save_video(frames, path):
     pipeline = [
         "gst-launch-1.0", "-q", "fdsrc", "!", "rawvideoparse", "format=rgb",
         f"width={WIDTH}", f"height={HEIGHT}", f"framerate={FPS}/1", "!",
         "videoconvert", "!", "video/x-raw,format=I420", "!", "x264enc",
         "speed-preset=fast", "key-int-max=24", "bitrate=700", "option-string=nal-hrd=cbr",
         "!", "video/x-h264,stream-format=avc,alignment=au", "!", "mp4mux", "faststart=true", "!",
-        "filesink", f"location={ASSETS / 'idempotency.mp4'}",
+        "filesink", f"location={path}",
     ]
     with subprocess.Popen(pipeline, stdin=subprocess.PIPE) as encoder:
+        elapsed = 0
+        frames_written = 0
         for frame, duration in frames:
+            elapsed += duration
+            frame_limit = round(elapsed * FPS / 1000)
             pixels = frame.tobytes()
-            for _ in range(max(1, round(duration * FPS / 1000))):
+            for _ in range(frames_written, frame_limit):
                 encoder.stdin.write(pixels)
+            frames_written = frame_limit
         encoder.stdin.close()
         if encoder.wait() != 0:
             raise RuntimeError("GStreamer could not encode the MP4.")
@@ -163,7 +168,8 @@ def main():
     palettes[0].save(ASSETS / "idempotency.gif", save_all=True, append_images=palettes[1:], duration=durations, loop=0, optimize=True)
     video_samples = round(scene["motionDuration"] * FPS / 1000)
     video_fade_samples = round(scene["fadeDuration"] * FPS / 1000)
-    save_video(timed_frames(scene, video_samples, video_fade_samples))
+    save_video(timed_frames(scene, video_samples, video_fade_samples), ASSETS / "idempotency.mp4")
+    render(scene["steps"][0], scene["key"], .6, 1).save(ASSETS / "idempotency.png")
     icon = Image.new("RGBA", (48, 48))
     draw_mark(ImageDraw.Draw(icon), 0, 0, 48)
     icon.save(ASSETS / "marca.png")

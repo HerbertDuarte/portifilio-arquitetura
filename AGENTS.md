@@ -5,7 +5,7 @@
 - Construir um portfólio pessoal em português que ensine arquitetura de software com explicações curtas, exemplos concretos e diagramas animados.
 - Exibir **Herbert Duarte** no cabeçalho, no título da página inicial e nas exportações autorais. Preservar o crédito original das referências anexadas.
 - Usar o [catálogo priorizado](CATALOGO.md) como fonte das rotas, dos conceitos abordados e da ordem de implementação.
-- A primeira implementação é a home, em HTML, CSS e JavaScript estáticos no diretório `dist/`. O catálogo apresenta as páginas temáticas previstas e abre a demonstração de idempotência da home.
+- A home e as páginas temáticas são HTML, CSS e JavaScript estáticos no diretório `dist/`. As rotas e seus diagramas vêm de `tools/topics.py`. A home mantém a comparação interativa de idempotência.
 
 ## Estrutura das páginas
 
@@ -13,6 +13,7 @@
 - Organizar a home com cabeçalho e autoria, apresentação editorial com a demonstração ao lado, e catálogo filtrável pelos três assuntos do roadmap. Permitir a leitura do catálogo mesmo sem JavaScript.
 - Reproduzir automaticamente a demonstração da home em loop, com pausa e avanço manual. Iniciar a cena estática quando o visitante tiver configurado redução de movimento.
 - Criar uma página por rota do catálogo, acessível diretamente. Manter títulos, navegação e explicações em português. Desenvolver os conceitos complementares dentro da página correspondente.
+- Usar links reais e a transição nativa entre documentos onde houver suporte. Respeitar a preferência por redução de movimento.
 - Em cada página, partir de uma situação concreta, mostrar o fluxo ilustrado e explicar o que muda, quando a abordagem ajuda e quais são seus limites. Manter o índice a um clique.
 
 ## Direção visual
@@ -44,3 +45,5 @@
 **Roteiro de idempotência.** Mostrar os cenários com e sem chave simultaneamente na home, no GIF e no MP4. Exibir o cabeçalho `Idempotency-Key: pag-7f3a` na primeira tentativa e no retry. No fluxo com chave, mover o valor `pag-7f3a` junto à ponta da seta do cliente até a API nas duas tentativas. Depois que a resposta se perde, comparar a reutilização da cobrança original com a segunda cobrança feita pelo fluxo sem deduplicação. [Amazon Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 Para regenerar as mídias da home, executar `python3 tools/export_payment.py` na pasta do projeto. O script usa Pillow e GStreamer com o codificador x264.
+
+Depois de editar os roteiros, executar `python3 tools/build_topics.py` para atualizar a home e as páginas. Acrescentar `--media` para gerar as animações e os quadros estáticos dos outros temas.

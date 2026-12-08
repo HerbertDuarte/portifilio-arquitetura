@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="author" content="Herbert Duarte">
+  <meta name="description" content="Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.">
+  <title>SLO e Error Budget | Herbert Duarte</title>
+  <link rel="icon" href="/assets/marca.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
+  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
+  <script src="/assets/topic.js?v=catalogo" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="/" aria-label="Herbert Duarte, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Herbert Duarte</span>
+      </a>
+      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a></nav>
+    </div>
+  </header>
+  <main id="principal">
+    <article class="frame topic-article">
+      <div class="topic-intro">
+        <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
+        <h1>SLO e Error Budget</h1>
+        <p class="topic-question">A falha está consumindo o orçamento rápido demais?</p>
+        <p class="topic-lead">Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.</p>
+      </div>
+      <figure class="topic-figure" id="animacao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
+               poster="/assets/topics/slo-error-budget.png?v=catalogo" aria-label="Animação de SLO e Error Budget" aria-describedby="cena-legenda">
+          <source src="/assets/topics/slo-error-budget.mp4?v=catalogo" type="video/mp4">
+          <img src="/assets/topics/slo-error-budget.png?v=catalogo" alt="Quadro inicial da animação de SLO e Error Budget">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/slo-error-budget.gif?v=catalogo" download="slo-error-budget.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/slo-error-budget.mp4?v=catalogo" download="slo-error-budget.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">
+          A falha está consumindo o orçamento rápido demais? As etapas estão descritas na página.
+        </figcaption>
+      </figure>
+      <div class="topic-explanation">
+        <section aria-labelledby="aplicar">
+          <h2 id="aplicar">Como aplicar</h2>
+          <p>Defina um indicador medido na perspectiva do usuário e uma janela. Com erro observado de 1% para orçamento de 0,1%, o burn rate é de 10× enquanto a taxa se mantiver.</p>
+        </section>
+        <section aria-labelledby="limites">
+          <h2 id="limites">O que considerar</h2>
+          <p>O ritmo de consumo complementa o orçamento restante. Combine janelas curtas e longas para pager e acompanhamento, e cuide dos serviços com pouco volume, nos quais poucos eventos mudam bastante a taxa.</p>
+          <p class="topic-source"><a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook</a></p>
+        </section>
+        <section aria-labelledby="sequencia">
+          <h2 id="sequencia">A cena por etapas</h2>
+          <ol class="topic-steps">
+          <li>
+            <h3>Meta definida</h3>
+            <p>SLO de 99,9% de sucesso permite 0,1% de falhas na janela.</p>
+            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Incidente</h3>
+            <p>A taxa observada sobe para 1% de falhas.</p>
+            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Burn rate de 10×</h3>
+            <p>A razão entre 1% e 0,1% revela o ritmo de consumo.</p>
+            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Resposta</h3>
+            <p>O alerta considera o tempo de persistência e aciona a política de resposta.</p>
+            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
+          </li>
+          </ol>
+        </section>
+      </div>
+      <nav class="topic-navigation" aria-label="Continuar explorando">
+        <a href="/#catalogo">Voltar ao catálogo</a>
+        <a href="/cqrs-event-sourcing/">Próximo tema · CQRS e Event Sourcing</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer frame">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Herbert Duarte</a>
+    <a href="/#catalogo">Catálogo de estudos</a>
+  </footer>
+</body>
+</html>

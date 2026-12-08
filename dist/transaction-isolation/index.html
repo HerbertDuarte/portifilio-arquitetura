@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="author" content="Herbert Duarte">
+  <meta name="description" content="As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.">
+  <title>Isolamento de transações | Herbert Duarte</title>
+  <link rel="icon" href="/assets/marca.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=catalogo">
+  <link rel="stylesheet" href="/assets/topic.css?v=catalogo">
+  <script src="/assets/topic.js?v=catalogo" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="/" aria-label="Herbert Duarte, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Herbert Duarte</span>
+      </a>
+      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a></nav>
+    </div>
+  </header>
+  <main id="principal">
+    <article class="frame topic-article">
+      <div class="topic-intro">
+        <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
+        <h1>Isolamento de transações</h1>
+        <p class="topic-question">Dois clientes reservam a última unidade.</p>
+        <p class="topic-lead">As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.</p>
+      </div>
+      <figure class="topic-figure" id="animacao">
+        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata" tabindex="-1"
+               poster="/assets/topics/transaction-isolation.png?v=catalogo" aria-label="Animação de Isolamento de transações" aria-describedby="cena-legenda">
+          <source src="/assets/topics/transaction-isolation.mp4?v=catalogo" type="video/mp4">
+          <img src="/assets/topics/transaction-isolation.png?v=catalogo" alt="Quadro inicial da animação de Isolamento de transações">
+        </video>
+        <div class="topic-downloads">
+          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+          <a class="button button-primary" href="/assets/topics/transaction-isolation.gif?v=catalogo" download="transaction-isolation.gif">Baixar GIF</a>
+          <a class="button button-secondary" href="/assets/topics/transaction-isolation.mp4?v=catalogo" download="transaction-isolation.mp4">Baixar MP4</a>
+        </div>
+        <figcaption id="cena-legenda" class="sr-only">
+          Dois clientes reservam a última unidade. As etapas estão descritas na página.
+        </figcaption>
+      </figure>
+      <div class="topic-explanation">
+        <section aria-labelledby="aplicar">
+          <h2 id="aplicar">Como aplicar</h2>
+          <p>Faça a checagem e a escrita numa única operação, como UPDATE com estoque &gt; 0, e verifique quantas linhas ela afetou. Para invariantes que atravessam várias linhas, avalie locks, serialização e constraints.</p>
+        </section>
+        <section aria-labelledby="limites">
+          <h2 id="limites">O que considerar</h2>
+          <p>Os níveis de isolamento e suas anomalias dependem do banco. Transações serializáveis podem abortar e exigir retry. Locks pessimistas reduzem concorrência e podem introduzir espera ou deadlock.</p>
+          <p class="topic-source"><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL</a></p>
+        </section>
+        <section aria-labelledby="sequencia">
+          <h2 id="sequencia">A cena por etapas</h2>
+          <ol class="topic-steps">
+          <li>
+            <h3>Leitura concorrente</h3>
+            <p>As duas transações observam a última unidade disponível.</p>
+            <button type="button" data-seek="0" aria-label="Ver etapa 1 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Primeira atualização</h3>
+            <p>A confirma o decremento condicionado à existência de estoque.</p>
+            <button type="button" data-seek="2.5" aria-label="Ver etapa 2 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Condição reavaliada</h3>
+            <p>A atualização de B encontra estoque zero e afeta zero linhas.</p>
+            <button type="button" data-seek="5" aria-label="Ver etapa 3 na animação" hidden>Ver etapa</button>
+          </li>
+          <li>
+            <h3>Sem venda duplicada</h3>
+            <p>B recebe indisponibilidade. Só uma reserva foi criada.</p>
+            <button type="button" data-seek="7.5" aria-label="Ver etapa 4 na animação" hidden>Ver etapa</button>
+          </li>
+          </ol>
+        </section>
+      </div>
+      <nav class="topic-navigation" aria-label="Continuar explorando">
+        <a href="/#catalogo">Voltar ao catálogo</a>
+        <a href="/rate-limiting/">Próximo tema · Rate Limiting</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer frame">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Herbert Duarte</a>
+    <a href="/#catalogo">Catálogo de estudos</a>
+  </footer>
+</body>
+</html>

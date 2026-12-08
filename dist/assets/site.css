@@ -35,6 +35,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--sans); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: portfolio-header; }
+  ::view-transition-group(portfolio-header) { animation-duration: .28s; }
+  ::view-transition-old(root) { animation: page-out .2s ease both; }
+  ::view-transition-new(root) { animation: page-in .28s ease-out both; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+}
 button { font: inherit; }
 a { color: inherit; }
 [hidden] { display: none !important; }
@@ -102,7 +112,9 @@ a { color: inherit; }
 .scenario-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
 .scenario-header h3 { margin: 0; font-size: 1rem; }
 .count { display: flex; align-items: baseline; gap: .32rem; margin: 0; color: var(--panel-muted); font-size: .875rem; }
-.count strong { font: 700 1.25rem/1 var(--mono); color: var(--signal); }
+.count strong { font: 700 1.25rem/1 var(--mono); color: var(--panel-text); }
+.diagram[data-tone="duplicate"] .count strong { color: var(--coral); }
+.diagram[data-tone="result"] .count strong { color: var(--mint); }
 
 .diagram {
   --signal: var(--periwinkle);
@@ -151,7 +163,7 @@ a { color: inherit; }
   initial-value: 1;
 }
 
-.count, .event, .event-info, .demo-caption { opacity: var(--step-opacity, 1); }
+.event, [data-event-label], .demo-caption { opacity: var(--step-opacity, 1); }
 .signal-track { display: grid; grid-template-columns: 1fr 2fr 2fr 1fr; height: 2.3rem; }
 .event { position: relative; color: var(--signal); }
 .event-left { grid-column: 2; }

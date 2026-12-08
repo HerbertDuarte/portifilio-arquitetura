@@ -7,7 +7,6 @@ const scenarios = Array.from(demo.querySelectorAll('[data-scenario]'), (panel) =
   eventLabel: panel.querySelector('[data-event-label]'),
   count: panel.querySelector('[data-count]'),
   countUnit: panel.querySelector('[data-count-unit]'),
-  keyNote: panel.querySelector('[data-key-note]'),
   keyToken: panel.querySelector('[data-key-token]'),
 }));
 const previous = demo.querySelector('[data-previous]');
@@ -19,6 +18,7 @@ const lastStep = steps.length - 1;
 let stepIndex = lastStep;
 let timer;
 let stepFade;
+demo.querySelector('[data-scenario="with"] [data-key-note]').textContent = `Idempotency-Key: ${key}`;
 
 function renderStep() {
   const step = steps[stepIndex];
@@ -29,13 +29,10 @@ function renderStep() {
 
   for (const scenario of scenarios) {
     const state = scenario.withoutKey ? { ...step, ...step.without } : step;
-    const note = state.keyNote?.replace('{key}', key) ?? '';
     scenario.panel.dataset.tone = state.tone;
     scenario.count.textContent = String(state.charges).padStart(2, '0');
     scenario.countUnit.textContent = state.charges === 1 ? 'cobrança' : 'cobranças';
-    scenario.eventLabel.textContent = state.label;
-    scenario.keyNote.textContent = note;
-    scenario.keyNote.hidden = note === '';
+    scenario.eventLabel.textContent = state.label ?? '';
     if (scenario.keyToken) {
       scenario.keyToken.textContent = key;
       scenario.keyToken.hidden = !state.carriesKey;
@@ -114,13 +111,6 @@ play.addEventListener('click', () => {
 });
 previous.addEventListener('click', () => moveStep(-1));
 next.addEventListener('click', () => moveStep(1));
-
-document.querySelector('[data-start-demo]').addEventListener('click', () => {
-  stopPlayback();
-  stepIndex = 0;
-  if (reducedMotion.matches) renderStep();
-  else startPlayback();
-});
 
 demo.querySelector('[data-controls]').hidden = false;
 if (reducedMotion.matches) renderStep();

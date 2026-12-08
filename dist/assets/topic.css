@@ -1,0 +1,63 @@
+.topic-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .8fr);
+  grid-template-areas: "intro media" "explanation media" "navigation navigation";
+  gap: 1.75rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 5rem) 2rem;
+}
+.topic-intro { grid-area: intro; max-width: 45rem; }
+.topic-intro h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.01;
+  letter-spacing: -.065em;
+}
+.topic-question {
+  margin: 1.2rem 0 .75rem;
+  color: var(--blue);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.topic-lead { max-width: 38rem; margin: 0; color: var(--muted); font-size: clamp(1.04rem, 1.7vw, 1.27rem); }
+.topic-figure { grid-area: media; width: min(100%, 27rem); margin: 0; justify-self: end; }
+.topic-figure video, .topic-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  box-shadow: 0 .55rem 1.8rem #18284e12;
+}
+.topic-downloads { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.topic-downloads button { color: var(--ink); cursor: pointer; }
+.topic-explanation { grid-area: explanation; max-width: 43rem; }
+.topic-explanation section { padding-block: 1.15rem; border-top: 1px solid var(--line); }
+.topic-explanation h2 { margin: 0 0 .4rem; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -.035em; }
+.topic-explanation p { margin: 0; color: var(--muted); }
+.topic-source { padding-top: .65rem; }
+.topic-source a, .topic-navigation a { color: var(--blue-hover); text-underline-offset: .17em; }
+.topic-steps { margin: .35rem 0 0; padding-left: 1.45rem; }
+.topic-steps li { padding: .55rem .1rem; }
+.topic-steps h3 { margin: 0; font-size: 1.06rem; }
+.topic-steps button {
+  padding: .3rem .55rem;
+  margin-top: .4rem;
+  color: var(--blue-hover);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  cursor: pointer;
+}
+.topic-steps button:hover { background: var(--white); border-color: var(--blue); }
+.topic-navigation { grid-area: navigation; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.5rem; border-top: 1px solid var(--line); padding-block: 1.15rem; font-weight: 700; }
+@media (max-width: 47rem) {
+  .topic-article { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "explanation" "navigation"; }
+  .topic-figure { justify-self: start; }
+  .topic-downloads { gap: .45rem; }
+}

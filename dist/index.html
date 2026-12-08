@@ -8,9 +8,9 @@
   <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com diagramas interativos de sistemas distribuídos.">
   <title>Arquitetura em movimento | Herbert Duarte</title>
   <link rel="icon" href="assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=transicao-suave">
-  <script src="assets/pagamento.js?v=transicao-suave" defer></script>
-  <script src="assets/site.js?v=transicao-suave" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=catalogo">
+  <script src="assets/pagamento.js?v=catalogo" defer></script>
+  <script src="assets/site.js?v=catalogo" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -34,8 +34,7 @@
         <h1 id="titulo">Arquitetura de <br class="hero-break">software, <strong>em movimento.</strong></h1>
         <p class="hero-description">Veja como sistemas distribuídos se comportam quando uma resposta se perde, uma dependência falha ou uma requisição fica lenta.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#demonstracao" data-start-demo>Simular pagamento</a>
-          <a class="button button-secondary" href="#catalogo">Explorar catálogo</a>
+          <a class="button button-primary" href="#catalogo">Explorar catálogo</a>
         </div>
       </div>
 
@@ -60,8 +59,8 @@
               <div class="event event-right" data-event><span class="event-tip"></span></div>
             </div>
             <div class="event-info">
-              <span data-event-label>Cria a cobrança #02</span>
-              <code class="key-note" data-key-note hidden></code>
+              <code class="key-note" data-key-note>Idempotency-Key: ausente</code>
+              <span data-event-label>Nova cobrança #02</span>
             </div>
           </div>
           <div class="diagram" data-scenario="with" data-tone="result">
@@ -80,8 +79,8 @@
               </div>
             </div>
             <div class="event-info">
-              <span data-event-label>Devolve a cobrança #01</span>
-              <code class="key-note" data-key-note>Chave encontrada: pag-7f3a</code>
+              <code class="key-note" data-key-note>Idempotency-Key: pag-7f3a</code>
+              <span data-event-label>Reutiliza a cobrança #01</span>
             </div>
           </div>
         </div>
@@ -93,8 +92,8 @@
 
         <div class="demo-controls">
           <div class="demo-downloads">
-            <a href="assets/idempotency.gif?v=transicao-suave" download="idempotency.gif">Baixar GIF</a>
-            <a href="assets/idempotency.mp4?v=transicao-suave" download="idempotency.mp4">Baixar MP4</a>
+            <a href="assets/idempotency.gif?v=catalogo" download="idempotency.gif">Baixar GIF</a>
+            <a href="assets/idempotency.mp4?v=catalogo" download="idempotency.mp4">Baixar MP4</a>
           </div>
           <div class="transport" aria-label="Controles da animação" data-controls hidden>
             <button class="control-button step-back" type="button" aria-label="Etapa anterior" title="Etapa anterior" data-previous><i aria-hidden="true"></i></button>
@@ -124,75 +123,91 @@
         </div>
 
         <div class="topic-list">
-          <a class="topic topic-link" data-topic="consistency" href="#demonstracao">
+          <a class="topic topic-link" data-topic="consistency" href="/idempotency/">
             <span class="topic-index" aria-hidden="true">01</span>
             <span class="topic-text"><strong>Idempotência</strong><span>Uma segunda tentativa pode cobrar duas vezes?</span></span>
-            <span class="topic-meta"><span class="topic-label available"><i></i>Demonstração</span><i class="topic-icon"></i></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
           </a>
-          <details class="topic" data-topic="resilience">
-            <summary><span class="topic-index" aria-hidden="true">02</span><span class="topic-text"><strong>Retry, timeout e backoff</strong><span>O que acontece quando todos os clientes tentam de novo juntos?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
-            <p>Falhas transitórias, prazos e backoff com jitter. O diagrama vai comparar as rajadas de tráfego com e sem jitter.</p>
-          </details>
-          <details class="topic" data-topic="resilience">
-            <summary><span class="topic-index" aria-hidden="true">03</span><span class="topic-text"><strong>Circuit Breaker</strong><span>Como isolar a falha de uma dependência instável?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
-            <p>Veja quando o circuito passa de fechado a aberto, como testa a recuperação e quando libera o tráfego novamente.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">04</span><span class="topic-text"><strong>Saga Pattern</strong><span>O pagamento falhou. Quem libera o estoque reservado?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Coordenação entre serviços com bancos próprios e compensação de etapas que já foram concluídas.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">05</span><span class="topic-text"><strong>Transactional Outbox</strong><span>O pedido foi gravado. O que acontece se o processo cair antes de publicar o evento?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>O pedido e o evento são gravados na mesma transação. Um processo separado lê a outbox e publica o evento.</p>
-          </details>
-          <details class="topic" data-topic="observability">
-            <summary><span class="topic-index" aria-hidden="true">06</span><span class="topic-text"><strong>Tracing distribuído</strong><span>Em qual serviço a compra ficou lenta?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
-            <p>Trace ID, spans e propagação de contexto ajudam a seguir uma requisição entre serviços, bancos e filas.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">07</span><span class="topic-text"><strong>Isolamento de transações</strong><span>Dois clientes tentam reservar a última unidade.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Compare níveis de isolamento e locks para evitar atualizações perdidas em operações concorrentes.</p>
-          </details>
-          <details class="topic" data-topic="resilience">
-            <summary><span class="topic-index" aria-hidden="true">08</span><span class="topic-text"><strong>Rate Limiting</strong><span>Como a API reage quando a rajada esgota os tokens?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
-            <p>Token bucket, leaky bucket e a resposta 429 quando um cliente excede sua cota.</p>
-          </details>
-          <details class="topic" data-topic="resilience">
-            <summary><span class="topic-index" aria-hidden="true">09</span><span class="topic-text"><strong>Backpressure e sobrecarga</strong><span>A fila cresce mais rápido do que os workers dão conta.</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
-            <p>Mostra como limitar a entrada de trabalho, isolar recursos e descartar carga quando necessário.</p>
-          </details>
-          <details class="topic" data-topic="observability">
-            <summary><span class="topic-index" aria-hidden="true">10</span><span class="topic-text"><strong>Observabilidade</strong><span>A latência média esconde quem está esperando mais.</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
-            <p>Investigue um incidente correlacionando logs, métricas e traces, com atenção aos percentis de latência.</p>
-          </details>
-          <details class="topic" data-topic="observability">
-            <summary><span class="topic-index" aria-hidden="true">11</span><span class="topic-text"><strong>OpenTelemetry</strong><span>Como a telemetria vai da aplicação até o destino?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
-            <p>Acompanhe a instrumentação, o protocolo OTLP e o processamento de sinais no Collector.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">12</span><span class="topic-text"><strong>Modelos de consistência</strong><span>Um dado foi atualizado, mas outra réplica ainda mostra o valor antigo.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Consistência forte e eventual, replicação, quórum e o custo de cada garantia de leitura.</p>
-          </details>
-          <details class="topic" data-topic="observability">
-            <summary><span class="topic-index" aria-hidden="true">13</span><span class="topic-text"><strong>SLO e Error Budget</strong><span>Com que velocidade o incidente consome o orçamento de erro?</span></span><span class="topic-meta"><span class="topic-label">Observabilidade</span><i class="topic-icon"></i></span></summary>
-            <p>Use indicadores de serviço, metas de confiabilidade e alertas por burn rate para orientar respostas.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">14</span><span class="topic-text"><strong>CQRS e Event Sourcing</strong><span>Como reconstruir uma projeção a partir do histórico?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Separação entre leitura e escrita, persistência por eventos e reconstrução de projeções.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">15</span><span class="topic-text"><strong>Locks distribuídos</strong><span>O worker voltou a escrever depois que seu lock expirou.</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Expiração de leases, limites de locks distribuídos e fencing tokens para rejeitar escritas antigas.</p>
-          </details>
-          <details class="topic" data-topic="resilience">
-            <summary><span class="topic-index" aria-hidden="true">16</span><span class="topic-text"><strong>Testes de resiliência</strong><span>O sistema se recupera quando uma dependência fica lenta?</span></span><span class="topic-meta"><span class="topic-label">Resiliência</span><i class="topic-icon"></i></span></summary>
-            <p>Combine injeção de falhas, carga e medições de recuperação em experimentos reproduzíveis.</p>
-          </details>
-          <details class="topic" data-topic="consistency">
-            <summary><span class="topic-index" aria-hidden="true">17</span><span class="topic-text"><strong>Ledger de partidas dobradas</strong><span>Como estornar um pagamento preservando o histórico?</span></span><span class="topic-meta"><span class="topic-label">Consistência</span><i class="topic-icon"></i></span></summary>
-            <p>Modele pagamentos e estornos com lançamentos balanceados e rastreáveis.</p>
-          </details>
+          <a class="topic topic-link" data-topic="resilience" href="/retry-backoff/">
+            <span class="topic-index" aria-hidden="true">02</span>
+            <span class="topic-text"><strong>Retry, timeout e backoff</strong><span>O que acontece quando todo mundo tenta de novo?</span></span>
+            <span class="topic-meta"><span class="topic-label">Resiliência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="resilience" href="/circuit-breaker/">
+            <span class="topic-index" aria-hidden="true">03</span>
+            <span class="topic-text"><strong>Circuit Breaker</strong><span>Como conter a falha de uma dependência?</span></span>
+            <span class="topic-meta"><span class="topic-label">Resiliência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/saga-pattern/">
+            <span class="topic-index" aria-hidden="true">04</span>
+            <span class="topic-text"><strong>Saga Pattern</strong><span>Quem libera o estoque quando o pagamento falha?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/transactional-outbox/">
+            <span class="topic-index" aria-hidden="true">05</span>
+            <span class="topic-text"><strong>Transactional Outbox</strong><span>O pedido foi salvo. E se o envio falhar?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="observability" href="/distributed-tracing/">
+            <span class="topic-index" aria-hidden="true">06</span>
+            <span class="topic-text"><strong>Tracing distribuído</strong><span>Em qual serviço a compra ficou lenta?</span></span>
+            <span class="topic-meta"><span class="topic-label">Observabilidade</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/transaction-isolation/">
+            <span class="topic-index" aria-hidden="true">07</span>
+            <span class="topic-text"><strong>Isolamento de transações</strong><span>Dois clientes reservam a última unidade.</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="resilience" href="/rate-limiting/">
+            <span class="topic-index" aria-hidden="true">08</span>
+            <span class="topic-text"><strong>Rate Limiting</strong><span>O que acontece quando os tokens acabam?</span></span>
+            <span class="topic-meta"><span class="topic-label">Resiliência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="resilience" href="/backpressure/">
+            <span class="topic-index" aria-hidden="true">09</span>
+            <span class="topic-text"><strong>Backpressure e sobrecarga</strong><span>A fila encheu. Quem precisa desacelerar?</span></span>
+            <span class="topic-meta"><span class="topic-label">Resiliência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="observability" href="/observability/">
+            <span class="topic-index" aria-hidden="true">10</span>
+            <span class="topic-text"><strong>Observabilidade</strong><span>O que a média de latência esconde?</span></span>
+            <span class="topic-meta"><span class="topic-label">Observabilidade</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="observability" href="/opentelemetry/">
+            <span class="topic-index" aria-hidden="true">11</span>
+            <span class="topic-text"><strong>OpenTelemetry</strong><span>Como a telemetria chega ao destino?</span></span>
+            <span class="topic-meta"><span class="topic-label">Observabilidade</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/consistency-models/">
+            <span class="topic-index" aria-hidden="true">12</span>
+            <span class="topic-text"><strong>Modelos de consistência</strong><span>Por que outra réplica ainda mostra o valor antigo?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="observability" href="/slo-error-budget/">
+            <span class="topic-index" aria-hidden="true">13</span>
+            <span class="topic-text"><strong>SLO e Error Budget</strong><span>A falha está consumindo o orçamento rápido demais?</span></span>
+            <span class="topic-meta"><span class="topic-label">Observabilidade</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/cqrs-event-sourcing/">
+            <span class="topic-index" aria-hidden="true">14</span>
+            <span class="topic-text"><strong>CQRS e Event Sourcing</strong><span>Como reconstruir a leitura a partir do histórico?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/distributed-locks/">
+            <span class="topic-index" aria-hidden="true">15</span>
+            <span class="topic-text"><strong>Locks distribuídos</strong><span>E se o worker voltar depois de perder o lock?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="resilience" href="/resilience-testing/">
+            <span class="topic-index" aria-hidden="true">16</span>
+            <span class="topic-text"><strong>Testes de resiliência</strong><span>O serviço se recupera depois de uma falha?</span></span>
+            <span class="topic-meta"><span class="topic-label">Resiliência</span></span>
+          </a>
+          <a class="topic topic-link" data-topic="consistency" href="/double-entry-ledger/">
+            <span class="topic-index" aria-hidden="true">17</span>
+            <span class="topic-text"><strong>Ledger de partidas dobradas</strong><span>Como estornar um pagamento sem apagar o histórico?</span></span>
+            <span class="topic-meta"><span class="topic-label">Consistência</span></span>
+          </a>
         </div>
       </div>
     </section>
