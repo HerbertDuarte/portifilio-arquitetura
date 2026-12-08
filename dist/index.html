@@ -8,9 +8,9 @@
   <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com diagramas interativos de sistemas distribuídos.">
   <title>Arquitetura em movimento | Herbert Duarte</title>
   <link rel="icon" href="assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/pagamento.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=comparativo">
+  <script src="assets/pagamento.js?v=comparativo" defer></script>
+  <script src="assets/site.js?v=comparativo" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -41,63 +41,62 @@
 
       <figure class="demo" id="demonstracao" aria-labelledby="demo-title">
         <div class="demo-header">
-          <div>
-            <p class="demo-kicker">Idempotência</p>
-            <h2 id="demo-title">O pagamento foi duas vezes?</h2>
-          </div>
-          <p class="count">
-            <span data-count>01</span>
-            <span data-count-unit>cobrança</span>
-          </p>
+          <p class="demo-kicker">Idempotência</p>
+          <h2 id="demo-title">O pagamento foi duas vezes?</h2>
         </div>
 
-        <div class="diagram" data-visual aria-hidden="true">
-          <div class="actors">
-            <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
-            <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
-            <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
+        <div class="scenarios">
+          <div class="diagram" data-scenario="without" data-tone="duplicate">
+            <div class="scenario-header">
+              <h3>Sem chave</h3>
+              <p class="count"><strong data-count>02</strong> <span data-count-unit>cobranças</span></p>
+            </div>
+            <div class="actors" aria-hidden="true">
+              <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
+              <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
+              <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
+            </div>
+            <div class="signal-track" aria-hidden="true"><div class="event event-right" data-event></div></div>
+            <div class="event-info">
+              <span data-event-label>Cria a cobrança #02</span>
+              <code class="key-note" data-key-note hidden></code>
+            </div>
           </div>
-          <div class="timeline">
-            <div class="lifelines"><i></i><i></i><i></i></div>
-            <div class="event event-left" data-event="0" data-visibility="past" data-tone="request">
-              <span class="event-label">POST /pagamentos</span>
+          <div class="diagram" data-scenario="with" data-tone="result">
+            <div class="scenario-header">
+              <h3>Com chave</h3>
+              <p class="count"><strong data-count>01</strong> <span data-count-unit>cobrança</span></p>
             </div>
-            <div class="event event-right" data-event="1" data-visibility="past" data-tone="request">
-              <span class="event-label">Registra cobrança</span>
+            <div class="actors" aria-hidden="true">
+              <div class="actor"><i class="actor-icon actor-client"></i><span>Cliente</span></div>
+              <div class="actor"><i class="actor-icon actor-api"></i><span>API</span></div>
+              <div class="actor"><i class="actor-icon actor-charge"></i><span>Cobrança</span></div>
             </div>
-            <div class="event event-left event-return" data-event="2" data-visibility="past" data-tone="error">
-              <span class="event-label">Resposta perdida</span>
-            </div>
-            <div class="event event-left" data-event="3" data-visibility="past" data-tone="request">
-              <span class="event-label">Retry · mesma chave</span>
-            </div>
-            <div class="event event-left event-return" data-event="4" data-visibility="active" data-tone="result">
-              <span class="event-label">Reutiliza resultado</span>
+            <div class="signal-track" aria-hidden="true"><div class="event event-left event-return" data-event></div></div>
+            <div class="event-info">
+              <span data-event-label>Devolve a cobrança #01</span>
+              <code class="key-note" data-key-note>Chave encontrada: pag-7f3a</code>
             </div>
           </div>
         </div>
 
-        <figcaption class="demo-caption" aria-live="polite" aria-atomic="true" data-caption>
+        <div class="demo-caption" aria-live="polite" aria-atomic="true" data-caption>
           <span class="step-number" data-step-number>05 / 05</span>
-          <span data-step-copy>Com a mesma chave, a API devolve o resultado anterior. Uma cobrança.</span>
-        </figcaption>
+          <span data-step-copy>A mesma chave recupera a cobrança #01. Sem deduplicação, o retry cria a cobrança #02.</span>
+        </div>
 
-        <div class="demo-controls" data-controls hidden>
-          <fieldset class="comparison">
-            <legend class="sr-only">Chave de idempotência</legend>
-            <label><input type="radio" name="scenario" value="with" checked><span>Com chave</span></label>
-            <label><input type="radio" name="scenario" value="without"><span>Sem chave</span></label>
-          </fieldset>
-          <div class="transport" aria-label="Controles da animação">
+        <div class="demo-controls">
+          <div class="demo-downloads">
+            <a href="assets/idempotency.gif?v=comparativo" download="idempotency.gif">Baixar GIF</a>
+            <a href="assets/idempotency.mp4?v=comparativo" download="idempotency.mp4">Baixar MP4</a>
+          </div>
+          <div class="transport" aria-label="Controles da animação" data-controls hidden>
             <button class="control-button step-back" type="button" aria-label="Etapa anterior" title="Etapa anterior" data-previous><i aria-hidden="true"></i></button>
             <button class="control-button play-button" type="button" aria-label="Reproduzir" title="Reproduzir" data-play><i aria-hidden="true"></i></button>
             <button class="control-button step-forward" type="button" aria-label="Próxima etapa" title="Próxima etapa" data-next><i aria-hidden="true"></i></button>
           </div>
         </div>
-        <div class="demo-downloads">
-          <a href="assets/idempotency.gif" download>Baixar GIF</a>
-          <a href="assets/idempotency.mp4" download>Baixar MP4</a>
-        </div>
+        <figcaption class="sr-only">A mesma tentativa de pagamento em dois fluxos sincronizados. No cenário com chave, a requisição inicial e o retry enviam Idempotency-Key: pag-7f3a.</figcaption>
       </figure>
     </section>
 

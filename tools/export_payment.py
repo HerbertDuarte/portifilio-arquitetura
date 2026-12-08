@@ -13,7 +13,7 @@ FPS = 24
 PAPER, INK, BLUE = "#f7f8fc", "#14192b", "#284bed"
 NAVY, GRID, LINE = "#10182f", "#151f39", "#354565"
 WHITE, MUTED = "#f6f8ff", "#b5c4e5"
-COLORS = {"request": "#a8bcff", "error": "#ffb2a3", "result": "#83e5ca"}
+COLORS = {"request": "#a8bcff", "error": "#ffb2a3", "duplicate": "#ffb2a3", "result": "#83e5ca"}
 ACTOR_X = (160, 360, 560)
 
 
@@ -34,17 +34,17 @@ def draw_mark(draw, x, y, size):
         draw.line((start, y + size * row, end, y + size * row), fill=WHITE, width=max(2, size // 13))
 
 
-def description(draw, text, x, y, width):
+def description(draw, text, x, y, width, color):
     line = ""
     for word in text.split():
         candidate = f"{line} {word}".strip()
         if draw.textlength(candidate, font=TEXT) > width:
-            draw.text((x, y), line, font=TEXT, fill=MUTED)
+            draw.text((x, y), line, font=TEXT, fill=color)
             y += 30
             line = word
         else:
             line = candidate
-    draw.text((x, y), line, font=TEXT, fill=MUTED)
+    draw.text((x, y), line, font=TEXT, fill=color)
 
 
 def arrow(draw, step, y, progress):
@@ -56,47 +56,46 @@ def arrow(draw, step, y, progress):
     direction = 1 if end > start else -1
     tone = step["tone"]
     color = COLORS[tone]
-    if tone == "error" and step.get("returning"):
+    if tone == "error":
         for point in range(start, current, 15 * direction):
             tip = min(point + 8, current) if direction == 1 else max(point - 8, current)
             draw.line((point, y, tip, y), fill=color, width=2)
     else:
         draw.line((start, y, current, y), fill=color, width=2)
     draw.line((current - direction * 8, y - 6, current, y, current - direction * 8, y + 6), fill=color, width=2)
-    draw.text(((start + end) / 2, y - 12), step["label"], font=LABEL, fill=color, anchor="ms", stroke_width=2, stroke_fill=GRID)
 
 
-def render(steps, current, progress=1, compare=False):
+def draw_scenario(draw, step, title, key, top, progress, with_key):
+    draw.rounded_rectangle((44, top, 676, top + 216), radius=20, fill=NAVY)
+    draw.text((70, top + 35), title, font=SUBHEADING, fill=WHITE, anchor="lm")
+    charge_label = "cobrança" if step["charges"] == 1 else "cobranças"
+    draw.text((650, top + 35), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=COLORS[step["tone"]], anchor="rm")
+    draw.rounded_rectangle((70, top + 57, 650, top + 136), radius=10, fill=GRID, outline=LINE, width=2)
+    for x, actor in zip(ACTOR_X, ("Cliente", "API", "Cobrança")):
+        draw.line((x, top + 102, x, top + 120), fill=LINE, width=2)
+        draw.rounded_rectangle((x - 62, top + 70, x + 62, top + 104), radius=6, fill="#253354", outline=LINE)
+        draw.text((x, top + 86), actor, font=LABEL, fill=WHITE, anchor="mm")
+    arrow(draw, step, top + 120, progress)
+    draw.text((70, top + 158), step["label"], font=LABEL, fill=WHITE, anchor="lm")
+
+    note = step.get("keyNote", "").format(key=key)
+    if note:
+        tint, background = ("#83e5ca", "#1a393b") if with_key else (MUTED, "#20304d")
+        width = draw.textlength(note, font=LABEL)
+        draw.rounded_rectangle((70, top + 174, 90 + width, top + 202), radius=6, fill=background)
+        draw.text((80, top + 187), note, font=LABEL, fill=tint, anchor="lm")
+
+
+def render(step, key, progress):
     image = Image.new("RGB", (WIDTH, HEIGHT), PAPER)
     draw = ImageDraw.Draw(image)
-    draw.text((48, 57), "Idempotência", font=SUBHEADING, fill=BLUE)
-    draw.multiline_text((44, 105), "O pagamento foi\nduas vezes?", font=HEADING, fill=INK, spacing=-4)
-    draw.rounded_rectangle((44, 280, 676, 767), radius=24, fill=NAVY)
-    step = steps[current]
-
-    if compare:
-        description(draw, step["caption"], 76, 328, 570)
-        for index, (label, count, tone) in enumerate([("Sem deduplicação", "02", "error"), ("Com a mesma chave", "01", "result")]):
-            y = 451 + index * 130
-            draw.rounded_rectangle((76, y, 644, y + 100), radius=14, fill=GRID, outline=LINE, width=2)
-            draw.text((100, y + 50), label, font=SUBHEADING, fill=WHITE, anchor="lm")
-            draw.text((618, y + 39), count, font=SUBHEADING, fill=COLORS[tone], anchor="rm")
-            draw.text((618, y + 69), "cobranças" if index == 0 else "cobrança", font=LABEL, fill=MUTED, anchor="rm")
-    else:
-        charge_label = "cobrança" if step["charges"] == 1 else "cobranças"
-        draw.text((76, 326), "Sem chave de idempotência", font=LABEL, fill=MUTED, anchor="lm")
-        draw.text((644, 326), f"{step['charges']:02} {charge_label}", font=SUBHEADING, fill=COLORS[step["tone"]], anchor="rm")
-        draw.rounded_rectangle((76, 368, 644, 640), radius=14, fill=GRID, outline=LINE, width=2)
-        for x, actor in zip(ACTOR_X, ("Cliente", "API", "Cobrança")):
-            draw.line((x, 413, x, 625), fill=LINE, width=2)
-            draw.rounded_rectangle((x - 62, 384, x + 62, 418), radius=6, fill="#253354", outline=LINE)
-            draw.text((x, 400), actor, font=LABEL, fill=WHITE, anchor="mm")
-        for index, visible_step in enumerate(steps[: current + 1]):
-            arrow(draw, visible_step, 465 + index * 36, progress if index == current else 1)
-        description(draw, step["caption"], 76, 666, 565)
-
-    draw_mark(draw, 50, 811, 33)
-    draw.text((95, 827), "Herbert Duarte  ·  Arquitetura em movimento", font=TEXT, fill=INK, anchor="lm")
+    draw.text((48, 40), "Idempotência", font=SUBHEADING, fill=BLUE)
+    draw.multiline_text((44, 82), "O pagamento foi\nduas vezes?", font=HEADING, fill=INK, spacing=-4)
+    draw_scenario(draw, {**step, **step.get("without", {})}, "Sem chave", key, 245, progress, with_key=False)
+    draw_scenario(draw, step, "Com chave", key, 481, progress, with_key=True)
+    description(draw, step["caption"], 48, 724, 624, INK)
+    draw_mark(draw, 50, 825, 33)
+    draw.text((95, 841), "Herbert Duarte  ·  Arquitetura em movimento", font=TEXT, fill=INK, anchor="lm")
     return image
 
 
@@ -121,16 +120,13 @@ def save_video(frames, durations):
 
 def main():
     source = (ASSETS / "pagamento.js").read_text()
-    steps = json.loads(source.split("=", 1)[1].strip().removesuffix(";"))
-    without_key = [dict(step, **step.get("without", {})) for step in steps]
+    scene = json.loads(source.split("=", 1)[1].strip().removesuffix(";"))
     frames = []
     durations = []
-    for index, step in enumerate(without_key):
+    for step in scene["steps"]:
         for progress, duration in [(0.36, 120), (0.69, 120), (1, step["duration"] - 240)]:
-            frames.append(render(without_key, index, progress))
+            frames.append(render(step, scene["key"], progress))
             durations.append(duration)
-    frames.append(render(steps, len(steps) - 1, compare=True))
-    durations.append(2300)
     palettes = [frame.quantize(colors=80) for frame in frames]
     palettes[0].save(ASSETS / "idempotency.gif", save_all=True, append_images=palettes[1:], duration=durations, loop=0, optimize=True)
     save_video(frames, durations)
