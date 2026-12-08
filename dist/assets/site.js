@@ -1,5 +1,5 @@
 const demo = document.querySelector('.demo');
-const { key, motionDuration, steps } = window.paymentScene;
+const { key, motionDuration, fadeDuration, steps } = window.paymentScene;
 const scenarios = Array.from(demo.querySelectorAll('[data-scenario]'), (panel) => ({
   panel,
   withoutKey: panel.dataset.scenario === 'without',
@@ -18,6 +18,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const lastStep = steps.length - 1;
 let stepIndex = lastStep;
 let timer;
+let stepFade;
 
 function renderStep() {
   const step = steps[stepIndex];
@@ -52,9 +53,6 @@ function renderStep() {
     }
   }
 
-  if (animate) {
-    caption.animate([{ opacity: .72 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
-  }
   previous.disabled = stepIndex === 0;
   next.disabled = stepIndex === lastStep;
 }
@@ -62,23 +60,37 @@ function renderStep() {
 function stopPlayback() {
   window.clearTimeout(timer);
   timer = undefined;
+  stepFade?.cancel();
+  stepFade = undefined;
   demo.removeAttribute('data-playing');
   for (const { event } of scenarios) {
     event.getAnimations().forEach((animation) => animation.cancel());
   }
-  caption.getAnimations().forEach((animation) => animation.cancel());
   play.setAttribute('aria-label', 'Reproduzir');
   play.title = 'Reproduzir';
   caption.setAttribute('aria-live', 'polite');
 }
 
-function playCurrentStep() {
+function playCurrentStep(fadeIn = false) {
   renderStep();
-  const delay = steps[stepIndex].duration;
+  const duration = steps[stepIndex].duration;
+  if (!reducedMotion.matches) {
+    const fadeOffset = fadeDuration / duration;
+    stepFade?.cancel();
+    stepFade = demo.animate(
+      [
+        { '--step-opacity': fadeIn ? 0 : 1, offset: 0, easing: 'ease-in-out' },
+        { '--step-opacity': 1, offset: fadeOffset },
+        { '--step-opacity': 1, offset: 1 - fadeOffset, easing: 'ease-in-out' },
+        { '--step-opacity': 0, offset: 1 },
+      ],
+      { duration, fill: 'both' },
+    );
+  }
   timer = window.setTimeout(() => {
     stepIndex = (stepIndex + 1) % steps.length;
-    playCurrentStep();
-  }, delay);
+    playCurrentStep(true);
+  }, duration);
 }
 
 function startPlayback() {

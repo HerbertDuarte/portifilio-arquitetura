@@ -1,6 +1,7 @@
 window.paymentScene = {
   "key": "pag-7f3a",
   "motionDuration": 810,
+  "fadeDuration": 320,
   "steps": [
     {
       "label": "POST /pagamentos",

@@ -145,6 +145,13 @@ a { color: inherit; }
   initial-value: 100%;
 }
 
+@property --step-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.count, .event, .event-info, .demo-caption { opacity: var(--step-opacity, 1); }
 .signal-track { display: grid; grid-template-columns: 1fr 2fr 2fr 1fr; height: 2.3rem; }
 .event { position: relative; color: var(--signal); }
 .event-left { grid-column: 2; }
@@ -257,7 +264,7 @@ a { color: inherit; }
   .hero-description { margin-block: 1rem 1.3rem; }
   .button { padding: .64rem .73rem; font-size: .91rem; }
   .demo-header, .demo-caption, .demo-controls { padding-inline: .85rem; }
-  .demo-caption { min-height: 4.25rem; }
+  .demo-caption { min-height: calc(4.2em + 1.25rem); }
   .scenarios { margin-inline: .8rem; }
   .diagram { padding-inline: .55rem; }
   .actor { min-width: 0; padding-inline: .34rem; gap: .2rem; }
@@ -274,6 +281,10 @@ a { color: inherit; }
 
 @container (max-width: 28rem) {
   .event-info { flex-direction: column; align-items: start; justify-content: start; min-height: 3.2rem; }
+}
+
+@media (max-width: 23rem) {
+  .demo-caption { min-height: calc(5.6em + 1.25rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
