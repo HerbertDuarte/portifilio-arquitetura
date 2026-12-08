@@ -1,0 +1,200 @@
+[
+ {
+  "title": "Idempotência",
+  "question": "Uma segunda tentativa pode cobrar duas vezes?",
+  "intro": "A API processa o pagamento, mas o cliente recebe um timeout. Repetir a operação com a mesma chave permite recuperar o resultado da primeira tentativa sem aplicar outra cobrança.",
+  "group": "Consistência",
+  "url": "/idempotency/",
+  "videos": [
+   "Uma ou duas cobranças",
+   "Chaves concorrentes"
+  ]
+ },
+ {
+  "title": "Retry, timeout e backoff",
+  "question": "O que acontece quando todo mundo tenta de novo?",
+  "intro": "Três clientes recebem uma falha transitória ao mesmo tempo. Veja como atrasos diferentes espalham os retries, dando à API espaço para se recuperar.",
+  "group": "Resiliência",
+  "url": "/retry-backoff/",
+  "videos": [
+   "Timeout e prazo total",
+   "Quando repetir",
+   "Backoff com limite",
+   "Jitter e sincronização",
+   "Amplificação entre camadas"
+  ]
+ },
+ {
+  "title": "Circuit Breaker",
+  "question": "Como conter a falha de uma dependência?",
+  "intro": "Uma API de pagamentos começa a falhar. O circuito interrompe chamadas condenadas e autoriza um teste controlado quando há chance de recuperação.",
+  "group": "Resiliência",
+  "url": "/circuit-breaker/",
+  "videos": [
+   "Estados do circuito",
+   "Reabertura controlada"
+  ]
+ },
+ {
+  "title": "Saga Pattern",
+  "question": "Quem libera o estoque quando o pagamento falha?",
+  "intro": "Pedidos, estoque e pagamentos usam bancos próprios. Uma saga organiza as transações locais e executa ações compensatórias quando uma etapa posterior falha.",
+  "group": "Consistência",
+  "url": "/saga-pattern/",
+  "videos": [
+   "Por que existe uma Saga",
+   "Saga orquestrada",
+   "Saga coreografada",
+   "Quando a compensação falha"
+  ]
+ },
+ {
+  "title": "Transactional Outbox",
+  "question": "O pedido foi salvo. E se o envio falhar?",
+  "intro": "O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.",
+  "group": "Consistência",
+  "url": "/transactional-outbox/",
+  "videos": [
+   "Dual write",
+   "Entrega repetida",
+   "Ordem por entidade"
+  ]
+ },
+ {
+  "title": "Tracing distribuído",
+  "question": "Em qual serviço a compra ficou lenta?",
+  "intro": "A compra levou 1,4 segundo. O trace liga os spans de cada serviço à operação original e revela onde a maior parte do tempo foi gasta.",
+  "group": "Observabilidade",
+  "url": "/distributed-tracing/",
+  "videos": [
+   "Diagnóstico síncrono",
+   "Espera na fila"
+  ]
+ },
+ {
+  "title": "Isolamento de transações",
+  "question": "Dois clientes reservam a última unidade.",
+  "intro": "As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.",
+  "group": "Consistência",
+  "url": "/transaction-isolation/",
+  "videos": [
+   "A última unidade",
+   "Regra em várias linhas",
+   "Lock e versão"
+  ]
+ },
+ {
+  "title": "Rate Limiting",
+  "question": "O que acontece quando os tokens acabam?",
+  "intro": "Um cliente envia uma rajada para uma API. No token bucket, cada pedido consome um token e o balde é reabastecido com o passar do tempo.",
+  "group": "Resiliência",
+  "url": "/rate-limiting/",
+  "videos": [
+   "Balde com reposição"
+  ]
+ },
+ {
+  "title": "Backpressure e sobrecarga",
+  "question": "A fila encheu. Quem precisa desacelerar?",
+  "intro": "O produtor envia mais trabalho do que os workers conseguem consumir. Uma fila limitada torna a saturação visível e permite sinalizar para o produtor reduzir o ritmo.",
+  "group": "Resiliência",
+  "url": "/backpressure/",
+  "videos": [
+   "Fila enchendo",
+   "Prazo e descarte"
+  ]
+ },
+ {
+  "title": "Observabilidade",
+  "question": "O que a média de latência esconde?",
+  "intro": "A média parece aceitável, mas parte dos clientes espera vários segundos. Combine métricas, traces e logs para investigar quem foi afetado e por quê.",
+  "group": "Observabilidade",
+  "url": "/observability/",
+  "videos": [
+   "Média e cauda",
+   "Da métrica à causa"
+  ]
+ },
+ {
+  "title": "OpenTelemetry",
+  "question": "Como a telemetria chega ao destino?",
+  "intro": "Um serviço gera sinais com OpenTelemetry. O Collector recebe a telemetria, aplica processamento e exporta cada sinal para o destino escolhido.",
+  "group": "Observabilidade",
+  "url": "/opentelemetry/",
+  "videos": [
+   "Origem do sinal",
+   "Collector com OTLP",
+   "Amostragem"
+  ]
+ },
+ {
+  "title": "Modelos de consistência",
+  "question": "Por que outra réplica ainda mostra o valor antigo?",
+  "intro": "Uma gravação chega ao líder e é replicada depois. Uma leitura feita cedo demais numa réplica pode ver o valor anterior.",
+  "group": "Consistência",
+  "url": "/consistency-models/",
+  "videos": [
+   "Leitura após escrita",
+   "Partição de rede",
+   "Saldo e recomendação"
+  ]
+ },
+ {
+  "title": "SLO e Error Budget",
+  "question": "A falha está consumindo o orçamento rápido demais?",
+  "intro": "Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.",
+  "group": "Observabilidade",
+  "url": "/slo-error-budget/",
+  "videos": [
+   "Meta e orçamento",
+   "Velocidade de consumo",
+   "Janelas de alerta"
+  ]
+ },
+ {
+  "title": "CQRS e Event Sourcing",
+  "question": "Como reconstruir a leitura a partir do histórico?",
+  "intro": "No exemplo, os eventos formam a fonte de verdade. Uma projeção mantém um modelo simples para leitura e pode ser reconstruída repetindo o histórico.",
+  "group": "Consistência",
+  "url": "/cqrs-event-sourcing/",
+  "videos": [
+   "Modelos de escrita e leitura",
+   "Estado a partir de eventos",
+   "Replay de projeção"
+  ]
+ },
+ {
+  "title": "Locks distribuídos",
+  "question": "E se o worker voltar depois de perder o lock?",
+  "intro": "Um worker pausa e seu lease expira. Outro worker assume. O recurso rejeita a escrita do primeiro quando ela chega com um fencing token antigo.",
+  "group": "Consistência",
+  "url": "/distributed-locks/",
+  "videos": [
+   "Token atrasado",
+   "Validação junto da escrita"
+  ]
+ },
+ {
+  "title": "Testes de resiliência",
+  "question": "O serviço se recupera depois de uma falha?",
+  "intro": "Um teste controlado coloca latência extra na dependência. O objetivo é medir se a aplicação contém o impacto e volta ao estado normal depois.",
+  "group": "Resiliência",
+  "url": "/resilience-testing/",
+  "videos": [
+   "Recuperação após a falha",
+   "Lentidão e falha de zona"
+  ]
+ },
+ {
+  "title": "Ledger de partidas dobradas",
+  "question": "Como estornar um pagamento sem apagar o histórico?",
+  "intro": "Uma plataforma mantém saldos de clientes e lojistas. Ao transferir R$ 100 entre essas duas contas de passivo, registra um débito e um crédito de mesmo valor.",
+  "group": "Consistência",
+  "url": "/double-entry-ledger/",
+  "videos": [
+   "Partida balanceada",
+   "Estorno com histórico",
+   "Reconciliação"
+  ]
+ }
+]

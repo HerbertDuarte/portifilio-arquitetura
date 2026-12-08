@@ -1,5 +1,6 @@
 from html import escape
 from pathlib import Path
+import json
 import re
 
 from topics import TOPICS
@@ -253,6 +254,7 @@ def build_page(topic, previous_topic, next_topic):
   <link rel="stylesheet" href="{asset('site.css')}">
   <link rel="stylesheet" href="{asset('topic.css')}">
   <script src="{asset('topic.js')}" defer></script>
+  <script src="{asset('search.js')}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -262,7 +264,7 @@ def build_page(topic, previous_topic, next_topic):
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Herbert Duarte</span>
       </a>
-      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a></nav>
+      <nav aria-label="Navegação principal"><a class="header-action" href="/#catalogo">Catálogo de estudos</a><button type="button" class="search-trigger" data-search-open aria-keyshortcuts="Control+K Meta+K">Buscar <kbd>Ctrl K</kbd></button></nav>
     </div>
   </header>
   <main id="principal">
@@ -296,8 +298,25 @@ def build_page(topic, previous_topic, next_topic):
     (directory / "index.html").write_text(document, encoding="utf-8")
 
 
+def build_search_index():
+    entries = [
+        {
+            "title": topic.title,
+            "question": topic.question,
+            "intro": topic.intro,
+            "group": GROUPS[topic.group],
+            "url": topic_url(topic),
+            "videos": [video.title for video in VIDEOS[topic.slug]],
+        }
+        for topic in TOPICS
+    ]
+    (DIST / "assets" / "search-index.json").write_text(
+        json.dumps(entries, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     build_home()
+    build_search_index()
     for index, topic in enumerate(TOPICS):
         previous = TOPICS[index - 1] if index > 0 else None
         following = TOPICS[index + 1] if index + 1 < len(TOPICS) else None
