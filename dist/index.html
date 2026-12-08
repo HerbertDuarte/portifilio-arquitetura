@@ -8,8 +8,8 @@
   <meta name="description" content="Portfólio de Herbert Duarte. Explore arquitetura de software com explicações e diagramas de sistemas distribuídos.">
   <title>Arquitetura em movimento | Herbert Duarte</title>
   <link rel="icon" href="assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=comparacoes">
-  <script src="assets/site.js?v=comparacoes" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=catalogo-em-rota">
+  <script src="assets/site.js?v=catalogo-em-rota" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -37,11 +37,24 @@
         </div>
       </div>
 
-      <a class="hero-feature" href="/idempotency/#demonstracao">
-        <img src="/assets/idempotency.png?v=comparacoes" width="720" height="900"
-             alt="Uma cobrança com chave de idempotência e duas cobranças sem chave">
-        <span class="hero-feature-label">Ver comparação de idempotência</span>
-      </a>
+      <!-- carousel:start -->
+      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Temas do catálogo" data-carousel>
+        <div class="carousel-controls" data-carousel-controls hidden>
+          <button type="button" data-carousel-toggle>Pausar</button>
+          <button type="button" data-carousel-previous aria-label="Tema anterior no carrossel">Anterior</button>
+          <button type="button" data-carousel-next aria-label="Próximo tema no carrossel">Próximo</button>
+          <span class="carousel-position" data-carousel-position aria-hidden="true">01 / 17</span>
+        </div>
+        <div role="group" aria-roledescription="slide" aria-label="Idempotência, 1 de 17" data-carousel-slide>
+          <a class="carousel-link" href="/idempotency/#demonstracao" data-carousel-link>
+            <span class="carousel-art" data-carousel-art>
+              <img src="/assets/idempotency.png?v=catalogo-em-rota" alt="" width="720" height="900" decoding="async">
+            </span>
+            <strong class="carousel-label" data-carousel-title>Idempotência</strong>
+          </a>
+        </div>
+      </div>
+      <!-- carousel:end -->
     </section>
 
     <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
@@ -64,136 +77,136 @@
         <div class="topic-grid">
           <a class="topic-card" data-topic="consistency" href="/idempotency/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/idempotency.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/idempotency.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/idempotency.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/idempotency.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Idempotência</strong><span>Uma segunda tentativa pode cobrar duas vezes?</span></span>
           </a>
           <a class="topic-card" data-topic="resilience" href="/retry-backoff/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/retry-backoff.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/retry-backoff.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/retry-backoff.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/retry-backoff.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Resiliência</span>
             <span class="topic-text"><strong>Retry, timeout e backoff</strong><span>O que acontece quando todo mundo tenta de novo?</span></span>
           </a>
           <a class="topic-card" data-topic="resilience" href="/circuit-breaker/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/circuit-breaker.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/circuit-breaker.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/circuit-breaker.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/circuit-breaker.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Resiliência</span>
             <span class="topic-text"><strong>Circuit Breaker</strong><span>Como conter a falha de uma dependência?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/saga-pattern/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/saga-pattern.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/saga-pattern.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/saga-pattern.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/saga-pattern.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Saga Pattern</strong><span>Quem libera o estoque quando o pagamento falha?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/transactional-outbox/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/transactional-outbox.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/transactional-outbox.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/transactional-outbox.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/transactional-outbox.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Transactional Outbox</strong><span>O pedido foi salvo. E se o envio falhar?</span></span>
           </a>
           <a class="topic-card" data-topic="observability" href="/distributed-tracing/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/distributed-tracing.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/distributed-tracing.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/distributed-tracing.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/distributed-tracing.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Observabilidade</span>
             <span class="topic-text"><strong>Tracing distribuído</strong><span>Em qual serviço a compra ficou lenta?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/transaction-isolation/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/transaction-isolation.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/transaction-isolation.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/transaction-isolation.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/transaction-isolation.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Isolamento de transações</strong><span>Dois clientes reservam a última unidade.</span></span>
           </a>
           <a class="topic-card" data-topic="resilience" href="/rate-limiting/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/rate-limiting.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/rate-limiting.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/rate-limiting.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/rate-limiting.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Resiliência</span>
             <span class="topic-text"><strong>Rate Limiting</strong><span>O que acontece quando os tokens acabam?</span></span>
           </a>
           <a class="topic-card" data-topic="resilience" href="/backpressure/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/backpressure.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/backpressure.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/backpressure.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/backpressure.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Resiliência</span>
             <span class="topic-text"><strong>Backpressure e sobrecarga</strong><span>A fila encheu. Quem precisa desacelerar?</span></span>
           </a>
           <a class="topic-card" data-topic="observability" href="/observability/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/observability.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/observability.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/observability.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/observability.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Observabilidade</span>
             <span class="topic-text"><strong>Observabilidade</strong><span>O que a média de latência esconde?</span></span>
           </a>
           <a class="topic-card" data-topic="observability" href="/opentelemetry/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/opentelemetry.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/opentelemetry.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/opentelemetry.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/opentelemetry.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Observabilidade</span>
             <span class="topic-text"><strong>OpenTelemetry</strong><span>Como a telemetria chega ao destino?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/consistency-models/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/consistency-models.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/consistency-models.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/consistency-models.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/consistency-models.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Modelos de consistência</strong><span>Por que outra réplica ainda mostra o valor antigo?</span></span>
           </a>
           <a class="topic-card" data-topic="observability" href="/slo-error-budget/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/slo-error-budget.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/slo-error-budget.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/slo-error-budget.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/slo-error-budget.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Observabilidade</span>
             <span class="topic-text"><strong>SLO e Error Budget</strong><span>A falha está consumindo o orçamento rápido demais?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/cqrs-event-sourcing/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/cqrs-event-sourcing.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/cqrs-event-sourcing.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/cqrs-event-sourcing.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/cqrs-event-sourcing.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>CQRS e Event Sourcing</strong><span>Como reconstruir a leitura a partir do histórico?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/distributed-locks/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/distributed-locks.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/distributed-locks.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/distributed-locks.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/distributed-locks.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Locks distribuídos</strong><span>E se o worker voltar depois de perder o lock?</span></span>
           </a>
           <a class="topic-card" data-topic="resilience" href="/resilience-testing/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/resilience-testing.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/resilience-testing.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/resilience-testing.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/resilience-testing.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Resiliência</span>
             <span class="topic-text"><strong>Testes de resiliência</strong><span>O serviço se recupera depois de uma falha?</span></span>
           </a>
           <a class="topic-card" data-topic="consistency" href="/double-entry-ledger/">
             <span class="topic-preview" aria-hidden="true">
-              <img src="/assets/topics/double-entry-ledger.png?v=comparacoes" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="/assets/topics/double-entry-ledger.mp4?v=comparacoes" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="/assets/topics/double-entry-ledger.png?v=catalogo-em-rota" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="/assets/topics/double-entry-ledger.mp4?v=catalogo-em-rota" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">Consistência</span>
             <span class="topic-text"><strong>Ledger de partidas dobradas</strong><span>Como estornar um pagamento sem apagar o histórico?</span></span>

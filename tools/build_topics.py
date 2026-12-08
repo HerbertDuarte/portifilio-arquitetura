@@ -8,7 +8,7 @@ from topic_notes import NOTES
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 GROUPS = {"consistency": "Consistência", "resilience": "Resiliência", "observability": "Observabilidade"}
-VERSION = "comparacoes"
+VERSION = "catalogo-em-rota"
 
 
 def asset(name):
@@ -41,6 +41,26 @@ def topic_player(topic):
       </figure>'''
 
 
+def home_carousel():
+    topic = TOPICS[0]
+    return f'''      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Temas do catálogo" data-carousel>
+        <div class="carousel-controls" data-carousel-controls hidden>
+          <button type="button" data-carousel-toggle>Pausar</button>
+          <button type="button" data-carousel-previous aria-label="Tema anterior no carrossel">Anterior</button>
+          <button type="button" data-carousel-next aria-label="Próximo tema no carrossel">Próximo</button>
+          <span class="carousel-position" data-carousel-position aria-hidden="true">01 / {len(TOPICS)}</span>
+        </div>
+        <div role="group" aria-roledescription="slide" aria-label="{escape(topic.title)}, 1 de {len(TOPICS)}" data-carousel-slide>
+          <a class="carousel-link" href="{topic_url(topic)}#demonstracao" data-carousel-link>
+            <span class="carousel-art" data-carousel-art>
+              <img src="{media(topic, 'png')}" alt="" width="720" height="900" decoding="async">
+            </span>
+            <strong class="carousel-label" data-carousel-title>{escape(topic.title)}</strong>
+          </a>
+        </div>
+      </div>'''
+
+
 def build_home():
     index = DIST / "index.html"
     source = index.read_text(encoding="utf-8")
@@ -58,10 +78,22 @@ def build_home():
     updated, count = re.subn(r'^        <div class="topic-(?:list|grid)">.*?^        </div>', catalog, source, flags=re.S | re.M)
     if count != 1:
         raise ValueError("Expected one topic list in the home page.")
-    index.write_text(updated, encoding="utf-8")
+    carousel, count = re.subn(r'^      <!-- carousel:start -->.*?^      <!-- carousel:end -->',
+                               f'      <!-- carousel:start -->\n{home_carousel()}\n      <!-- carousel:end -->',
+                               updated, flags=re.S | re.M)
+    if count != 1:
+        raise ValueError("Expected one carousel in the home page.")
+    index.write_text(carousel, encoding="utf-8")
 
 
-def build_page(topic, next_topic):
+def navigation_link(topic, direction):
+    if topic is None:
+        return '<a class="button button-secondary" href="/#catalogo">Voltar ao catálogo</a>'
+    label = "Tema anterior" if direction == "prev" else "Próximo tema"
+    return f'<a class="button button-secondary" href="{topic_url(topic)}" rel="{direction}">{label} · {escape(topic.title)}</a>'
+
+
+def build_page(topic, previous_topic, next_topic):
     directory = DIST / topic.slug
     directory.mkdir(exist_ok=True)
     source_label, source_url = topic.source
@@ -117,8 +149,8 @@ def build_page(topic, next_topic):
         </section>
       </div>
       <nav class="topic-navigation" aria-label="Continuar explorando">
-        <a href="/#catalogo">Voltar ao catálogo</a>
-        <a href="{topic_url(next_topic)}">Próximo tema · {escape(next_topic.title)}</a>
+        {navigation_link(previous_topic, "prev")}
+        {navigation_link(next_topic, "next")}
       </nav>
     </article>
   </main>
@@ -135,7 +167,9 @@ def build_page(topic, next_topic):
 def main():
     build_home()
     for index, topic in enumerate(TOPICS):
-        build_page(topic, TOPICS[(index + 1) % len(TOPICS)])
+        previous = TOPICS[index - 1] if index > 0 else None
+        following = TOPICS[index + 1] if index + 1 < len(TOPICS) else None
+        build_page(topic, previous, following)
 
 
 if __name__ == "__main__":

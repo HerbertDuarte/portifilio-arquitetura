@@ -10,11 +10,11 @@
 ## Estrutura das páginas
 
 - Em `/`, apresentar o portfólio, o autor e o índice de temas.
-- Organizar a home com cabeçalho e autoria, destaque estático e catálogo filtrável pelos três assuntos do roadmap. Cada card exibe um quadro do vídeo e abre a rota do tema. Nos dispositivos com mouse e movimento habilitado, a prévia pode tocar sob o cursor sem iniciar um carrossel.
+- Organizar a home com cabeçalho e autoria, carrossel dos 17 temas e catálogo filtrável pelos três assuntos do roadmap. Cada quadro do carrossel e cada card abre a rota do tema. Oferecer pausa e navegação manual no carrossel e respeitar a redução de movimento. As prévias dos cards podem tocar sob o cursor.
 - Reproduzir o vídeo em loop quando ele entra na área visível. Oferecer reprodução e pausa. Mostrar o quadro estático como estado inicial com a preferência de movimento reduzido.
 - Criar uma página por rota do catálogo, acessível diretamente. Manter títulos, navegação e explicações em português. Desenvolver os conceitos complementares dentro da página correspondente.
 - Usar links reais e a transição nativa entre documentos onde houver suporte. Respeitar a preferência por redução de movimento.
-- Em cada página, partir de uma situação concreta, mostrar o fluxo ilustrado e explicar o que muda, quando a abordagem ajuda e quais são seus limites. Manter o índice a um clique.
+- Em cada página, partir de uma situação concreta, mostrar o fluxo ilustrado e explicar o que muda, quando a abordagem ajuda e quais são seus limites. Usar links de tema anterior e próximo na ordem linear do catálogo. Manter o índice a um clique.
 
 ## Direção visual
 

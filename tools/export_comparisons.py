@@ -17,8 +17,13 @@ W, H = 720, 900
 TONES = {"flow": "#a9baff", "ok": "#83e5ca", "warn": "#ffae98", "trace": "#d8b7ff"}
 X = (146, 360, 574)
 PANEL_TOPS = (249, 511)
+COLUMN_LEFTS = (44, 374)
+COLUMN_WIDTH = 302
+COLUMN_AXIS = 117
+COLUMN_LEVELS = (382, 502, 622)
 TITLE, SUBTITLE = font("bold", 55), font("regular", 24)
 PANEL_TITLE, NODE_FONT = font("bold", 29), font("bold", 22)
+COLUMN_TITLE = font("bold", 26)
 NODE_FONT_SMALL = font("bold", 18)
 LABEL, VALUE, AXIS = font("regular", 23), font("bold", 38), font("regular", 18)
 PACKET = font("bold", 19)
@@ -35,8 +40,14 @@ def wrap(draw, text, face, width):
     return "\n".join(lines)
 
 
-def wire_point(origin, destination, top, offset, fraction):
+def wire_point(origin, destination, top, offset, fraction, *, panel_left=None):
     direction = 1 if destination > origin else -1
+    if panel_left is not None:
+        start = COLUMN_LEVELS[origin] + direction * 24
+        end = COLUMN_LEVELS[destination] - direction * 24
+        curve = 86 * math.sin(math.pi * fraction) if abs(destination - origin) > 1 else 0
+        return panel_left + COLUMN_AXIS + offset + curve, start + (end - start) * fraction
+
     start, end = X[origin] + direction * 69, X[destination] - direction * 69
     x = start + (end - start) * fraction
     curve = 28 * math.sin(math.pi * fraction) if abs(destination - origin) > 1 else 0
@@ -67,6 +78,25 @@ def draw_chart_backdrop(draw, panel, top):
         draw.line((233, y, 643, y), fill="#283959", width=2)
 
 
+def draw_column_backdrop(draw, panel, left, color):
+    draw.rounded_rectangle((left, 249, left + COLUMN_WIDTH, 750), radius=18, fill=NAVY)
+    draw.multiline_text((left + 20, 270), wrap(draw, panel.title, COLUMN_TITLE, COLUMN_WIDTH - 40),
+                        fill=WHITE, font=COLUMN_TITLE, spacing=1)
+    draw.line((left + 20, 334, left + COLUMN_WIDTH - 20, 334), fill=blend(color, NAVY, .41), width=2)
+    draw.line((left + 20, 666, left + COLUMN_WIDTH - 20, 666), fill=TRACK)
+    draw.text((left + 20, 688), panel.metric, fill=MUTED, font=AXIS, anchor="lm")
+
+    routes = {(min(m.origin, m.destination), max(m.origin, m.destination)) for m in panel.motions}
+    for origin, destination in sorted(routes):
+        points = [wire_point(origin, destination, 249, 0, step / 24, panel_left=left) for step in range(25)]
+        draw.line(points, fill=TRACK, width=2)
+    x = left + COLUMN_AXIS
+    for y, node in zip(COLUMN_LEVELS, panel.nodes, strict=True):
+        draw.rounded_rectangle((x - 68, y - 22, x + 68, y + 22), radius=9, fill="#1c2a46", outline=TRACK)
+        face = NODE_FONT_SMALL if draw.textlength(node, font=NODE_FONT) > 125 else NODE_FONT
+        draw.text((x, y), node, fill=WHITE, font=face, anchor="mm")
+
+
 @lru_cache(maxsize=None)
 def background(slug):
     scene = SCENES[slug]
@@ -77,11 +107,15 @@ def background(slug):
     subtitle = wrap(draw, scene.subtitle, SUBTITLE, 627)
     draw.multiline_text((48, 197 if "\n" in title else 143), subtitle, fill=INK, font=SUBTITLE, spacing=1)
     for index, (panel, top) in enumerate(zip(scene.panels, PANEL_TOPS, strict=True)):
+        accent = TONES["ok" if index else "flow"]
+        if scene.side_by_side:
+            draw_column_backdrop(draw, panel, COLUMN_LEFTS[index], accent)
+            continue
         draw.rounded_rectangle((44, top, 676, top + 239), radius=18, fill=NAVY)
         draw.text((69, top + 34), panel.title, fill=WHITE, font=PANEL_TITLE, anchor="lm")
         draw.line((69, top + 194, 651, top + 194), fill=TRACK)
         draw.text((69, top + 217), panel.metric, fill=MUTED, font=LABEL, anchor="lm")
-        draw.line((69, top + 61, 651, top + 61), fill=blend(TONES["ok" if index else "flow"], NAVY, .39), width=2)
+        draw.line((69, top + 61, 651, top + 61), fill=blend(accent, NAVY, .39), width=2)
         if isinstance(panel, Flow):
             draw_flow_backdrop(draw, panel, top)
         else:
@@ -94,14 +128,15 @@ def background(slug):
     return image
 
 
-def paint_packet(draw, motion, time, top):
+def paint_packet(draw, motion, time, top, *, panel_left=None):
     t = (time - motion.start) / (motion.end - motion.start)
     if not 0 < t < 1:
         return
     progress = ease(t) * motion.reach
     opacity = min(ease(t / .14), ease((1 - t) / .15))
     tint = TONES[motion.tone]
-    tail = [wire_point(motion.origin, motion.destination, top, motion.offset, max(0, progress - lag)) for lag in (.25, .16, .08, 0)]
+    tail = [wire_point(motion.origin, motion.destination, top, motion.offset, max(0, progress - lag), panel_left=panel_left)
+            for lag in (.25, .16, .08, 0)]
     for index, (start, end) in enumerate(zip(tail[:-1], tail[1:], strict=True)):
         draw.line((*start, *end), fill=blend(tint, NAVY, (.23 + .18 * index) * opacity), width=3)
     x, y = tail[-1]
@@ -114,9 +149,15 @@ def paint_packet(draw, motion, time, top):
         draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=blend(tint, NAVY, opacity))
     if motion.label:
         width = draw.textlength(motion.label, font=PACKET) / 2 + 8
-        label_y = y - 25 if motion.offset <= 0 else y + 23
-        draw.rounded_rectangle((x - width, label_y - 13, x + width, label_y + 13), radius=6, fill=blend("#253656", NAVY, opacity))
-        draw.text((x, label_y), motion.label, fill=blend(tint, NAVY, opacity), font=PACKET, anchor="mm")
+        if panel_left is None:
+            label_x, label_y = x, y - 25 if motion.offset <= 0 else y + 23
+        else:
+            label_x, label_y = x + width + 13, y
+            if label_x + width > panel_left + COLUMN_WIDTH - 9:
+                label_x = max(panel_left + width + 9, x - width - 13)
+        draw.rounded_rectangle((label_x - width, label_y - 13, label_x + width, label_y + 13),
+                               radius=6, fill=blend("#253656", NAVY, opacity))
+        draw.text((label_x, label_y), motion.label, fill=blend(tint, NAVY, opacity), font=PACKET, anchor="mm")
 
 
 def flow_value(panel, time):
@@ -147,15 +188,18 @@ def paint_chart(draw, panel, top, time):
 def render(slug, time):
     image = background(slug).copy()
     draw = ImageDraw.Draw(image)
-    for index, (panel, top) in enumerate(zip(SCENES[slug].panels, PANEL_TOPS, strict=True)):
+    scene = SCENES[slug]
+    for index, (panel, top) in enumerate(zip(scene.panels, PANEL_TOPS, strict=True)):
+        left = COLUMN_LEFTS[index] if scene.side_by_side else None
         if isinstance(panel, Flow):
             for packet in panel.motions:
-                paint_packet(draw, packet, time, top)
+                paint_packet(draw, packet, time, top, panel_left=left)
             value, opacity = flow_value(panel, time)
         else:
             value, opacity = paint_chart(draw, panel, top, time)
         color = TONES["ok" if index else "flow"]
-        draw.text((651, top + 217), value, font=VALUE, fill=blend(color, NAVY, opacity), anchor="rm")
+        anchor = (left + COLUMN_WIDTH - 20, 723) if left is not None else (651, top + 217)
+        draw.text(anchor, value, font=VALUE, fill=blend(color, NAVY, opacity), anchor="rm")
     return image
 
 

@@ -44,6 +44,7 @@
 .topic-source { padding-top: .65rem; }
 .topic-source a, .topic-navigation a { color: var(--blue-hover); text-underline-offset: .17em; }
 .topic-navigation { grid-area: navigation; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.5rem; border-top: 1px solid var(--line); padding-block: 1.15rem; font-weight: 700; }
+.topic-navigation .button { text-decoration: none; }
 @media (max-width: 47rem) {
   .topic-article { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "media" "explanation" "navigation"; }
   .topic-figure { justify-self: start; }
