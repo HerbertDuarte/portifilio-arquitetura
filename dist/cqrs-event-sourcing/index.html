@@ -8,9 +8,9 @@
   <meta name="description" content="No exemplo, os eventos formam a fonte de verdade. Uma projeção mantém um modelo simples para leitura e pode ser reconstruída repetindo o histórico.">
   <title>CQRS e Event Sourcing | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,163 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>CQRS e Event Sourcing</h1>
         <p class="topic-question">Como reconstruir a leitura a partir do histórico?</p>
         <p class="topic-lead">No exemplo, os eventos formam a fonte de verdade. Uma projeção mantém um modelo simples para leitura e pode ser reconstruída repetindo o histórico.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/cqrs-event-sourcing.png?v=catalogo-em-rota" aria-label="Comparação de CQRS e Event Sourcing" aria-describedby="cena-legenda">
-          <source src="/assets/topics/cqrs-event-sourcing.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/cqrs-event-sourcing.png?v=catalogo-em-rota" alt="Quadro da comparação de CQRS e Event Sourcing">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/cqrs-event-sourcing.gif?v=catalogo-em-rota" download="cqrs-event-sourcing.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/cqrs-event-sourcing.mp4?v=catalogo-em-rota" download="cqrs-event-sourcing.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#cqrs-modelos-distintos">Modelos de escrita e leitura</a></li><li><a href="#cqrs-estado-eventos">Estado a partir de eventos</a></li><li><a href="#cqrs-replay-projecao">Replay de projeção</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="cqrs-modelos-distintos" aria-labelledby="cqrs-modelos-distintos-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="cqrs-modelos-distintos-titulo">Modelos de escrita e leitura</h2>
+          <p class="video-question">Por que separar o modelo que escreve do que lê?</p>
+          <p id="cqrs-modelos-distintos-descricao">No mesmo modelo, a consulta pesada do painel atrasa a escrita. Com modelos separados, o painel vem de uma projeção e a escrita segue rápida.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Latência da escrita: 2.700 ms com o mesmo modelo; 40 ms separado (valores ilustrativos).</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>A visão de leitura é apagada nos dois cenários. No exemplo sem histórico, o índice perdido não dá informação para recuperar o pedido. No outro, a projeção reaplica PedidoCriado e PagamentoAprovado e volta à versão Pago.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/cqrs-modelos-distintos.png?v=series-por-video" aria-label="Vídeo 1: Modelos de escrita e leitura" aria-describedby="cqrs-modelos-distintos-descricao">
+            <source src="/assets/topics/cqrs-modelos-distintos.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/cqrs-modelos-distintos.png?v=series-por-video" alt="Quadro do vídeo: Modelos de escrita e leitura">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/cqrs-modelos-distintos.gif?v=series-por-video" download="cqrs-modelos-distintos.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/cqrs-modelos-distintos.mp4?v=series-por-video" download="cqrs-modelos-distintos.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="cqrs-estado-eventos" aria-labelledby="cqrs-estado-eventos-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="cqrs-estado-eventos-titulo">Estado a partir de eventos</h2>
+          <p class="video-question">O estado atual basta, ou o histórico é a fonte?</p>
+          <p id="cqrs-estado-eventos-descricao">Dois caminhos chegam a Pago. Um sobrescreve o estado; o outro deriva o estado de PedidoCriado e PagamentoAprovado.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Mesmo resultado; só o histórico explica como o pedido chegou ali.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/cqrs-estado-eventos.png?v=series-por-video" aria-label="Vídeo 2: Estado a partir de eventos" aria-describedby="cqrs-estado-eventos-descricao">
+            <source src="/assets/topics/cqrs-estado-eventos.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/cqrs-estado-eventos.png?v=series-por-video" alt="Quadro do vídeo: Estado a partir de eventos">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/cqrs-estado-eventos.gif?v=series-por-video" download="cqrs-estado-eventos.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/cqrs-estado-eventos.mp4?v=series-por-video" download="cqrs-estado-eventos.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="cqrs-replay-projecao" aria-labelledby="cqrs-replay-projecao-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 3</p>
+          <h2 id="cqrs-replay-projecao-titulo">Replay de projeção</h2>
+          <p class="video-question">A leitura pode ser reconstruída?</p>
+          <p id="cqrs-replay-projecao-descricao">Sem histórico, a projeção perdida não se recupera. Com eventos preservados, o replay reconstrói o pedido até o estado Pago.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Pago recuperado a partir dos eventos.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/cqrs-replay-projecao.png?v=series-por-video" aria-label="Vídeo 3: Replay de projeção" aria-describedby="cqrs-replay-projecao-descricao">
+            <source src="/assets/topics/cqrs-replay-projecao.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/cqrs-replay-projecao.png?v=series-por-video" alt="Quadro do vídeo: Replay de projeção">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/cqrs-replay-projecao.gif?v=series-por-video" download="cqrs-replay-projecao.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/cqrs-replay-projecao.mp4?v=series-por-video" download="cqrs-replay-projecao.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>Um e-commerce tem uma tela de administração que lista pedidos com filtros, totais agregados e status de pagamento. A consulta junta cinco tabelas e leva 4 segundos com um milhão de pedidos. Ao mesmo tempo, o fluxo de criação e pagamento de pedidos precisa de transações rápidas e regras de validação. Os dois usos disputam o mesmo modelo de dados, e nenhum dos dois é atendido bem.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>CQRS separa os modelos de escrita e leitura. Event Sourcing guarda mudanças como eventos. A animação combina ambos ao reprojetar um pedido depois que o índice de leitura é perdido.</p>
-          <p>Planeje a reconstrução criando uma nova projeção a partir de um checkpoint e trocando a leitura quando ela alcançar o fluxo principal. Controle versões de eventos e mantenha operações de replay isoladas de efeitos externos como enviar e-mail ou cobrar novamente.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-cqrs-resolve">
+          <h3 id="o-problema-que-cqrs-resolve">O problema que CQRS resolve</h3>
+          <p>Um modelo de dados desenhado para escrever com regras de negócio raramente serve bem para ler em telas com filtros e agregações. Na tabela normalizada, cada leitura faz junções caras. Desnormalizar para ler complica as escritas, porque cada mudança precisa atualizar várias linhas em sincronia.</p>
+<p><strong>CQRS</strong> (Command Query Responsibility Segregation) separa o modelo de escrita do de leitura. O modelo de escrita valida comandos e grava fatos. O de leitura é uma projeção, desenhada para as consultas da tela, alimentada pelas mudanças do modelo de escrita.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>A projeção pode ficar atrasada. Versione eventos e trate consumidores idempotentes. Avalie se a separação e a possibilidade de reconstrução justificam a operação de mais componentes.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Azure Architecture Center</a></p>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>public PedidoDetalhe listar(FiltroPedido filtro) {
+    return jdbc.query(&quot;&quot;&quot;
+        SELECT p.id, c.nome, SUM(i.preco * i.qtd), pg.status
+        FROM pedidos p JOIN clientes c ON c.id = p.cliente_id
+        JOIN itens i ON i.pedido_id = p.id
+        JOIN pagamentos pg ON pg.pedido_id = p.id
+        WHERE p.status = ? GROUP BY p.id, c.nome, pg.status&quot;&quot;&quot;, filtro.status());
+    // a mesma tabela que recebe escritas transacionais é agregada a cada tela
+}</code></pre>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="com-o-conceito">
+          <h3 id="com-o-conceito">Com o conceito</h3>
+          <pre><code>// Lado da escrita: valida e grava o fato
+public void pagar(PedidoId id, Pagamento pagamento) {
+    Pedido pedido = pedidos.carregar(id);
+    pedido.pagar(pagamento);                 // regra de negócio
+    pedidos.salvar(pedido);                  // grava o evento PagamentoAprovado
+}
+
+// Lado da leitura: a projeção já tem a resposta pronta
+public List&lt;LinhaPainel&gt; listar(FiltroPedido filtro) {
+    return painelRepository.buscar(filtro);  // tabela desnormalizada, sem junções
+}</code></pre>
+<p>A projeção <code>painel_pedidos</code> é atualizada a partir dos eventos. A tela lê uma tabela pronta, e a escrita não paga o custo da consulta.</p>
+        </section>
+        <section class="article-section" aria-labelledby="event-sourcing-o-estado-vem-dos-eventos">
+          <h3 id="event-sourcing-o-estado-vem-dos-eventos">Event Sourcing: o estado vem dos eventos</h3>
+          <p>Event Sourcing guarda cada mudança como um evento imutável. O estado atual do pedido é o resultado de aplicar todos os seus eventos em ordem:</p>
+<pre><code>PedidoCriado(42, cliente=7, itens=[...])
+PagamentoAprovado(42, valor=120.00)
+PedidoEnviado(42, transportadora=&quot;X&quot;)</code></pre>
+<p>Nenhuma linha é sobrescrita. O histórico responde a perguntas que um estado atual não responde: quando o pagamento foi aprovado, quantas vezes o pedido mudou de status, quem fez cada alteração.</p>
+<p>Em um sistema com tabela de estado comum, a mesma pergunta exige um log de auditoria separado, que pode divergir do estado. Com event sourcing, o histórico é a fonte da verdade e o estado é derivado dele.</p>
+        </section>
+        <section class="article-section" aria-labelledby="as-duas-decisoes-sao-independentes">
+          <h3 id="as-duas-decisoes-sao-independentes">As duas decisões são independentes</h3>
+          <p>CQRS e event sourcing resolvem problemas diferentes e não dependem um do outro:</p>
+<ul><li>CQRS funciona com um banco relacional comum: a projeção é uma tabela atualizada por triggers ou por um processo de sincronização.</li></ul>
+<ul><li>Event sourcing funciona sem CQRS: o estado é calculado a partir dos eventos a cada leitura, o que é lento para muitos eventos e costuma exigir snapshots.</li></ul>
+<p>Combinadas, elas se reforçam: o histórico de eventos alimenta as projeções de leitura, e as projeções podem ser reconstruídas do zero quando a estrutura de consulta muda.</p>
+        </section>
+        <section class="article-section" aria-labelledby="versoes-e-ordem">
+          <h3 id="versoes-e-ordem">Versões e ordem</h3>
+          <p>Cada agregado (o pedido 42, por exemplo) tem uma sequência de versões. A ordem é garantida dentro do agregado, não entre agregados diferentes. A gravação usa controle otimista: o append informa a versão esperada e falha se outra escrita chegou antes.</p>
+<pre><code>// falha se a versão atual do pedido-42 não for 3
+eventos.append(&quot;pedido-42&quot;, 3, List.of(new PagamentoAprovado(42, 120.00)));</code></pre>
+<p>Quando dois comandos tentam gravar o mesmo agregado ao mesmo tempo, o segundo recebe um conflito de versão. A aplicação relê o agregado, revalida a regra e tenta de novo, o mesmo padrão do controle otimista de concorrência.</p>
+<p>Eventos também evoluem. Um evento <code>PagamentoAprovado</code> da versão 1 pode não ter o campo <code>meio</code>, que a versão 2 acrescenta. Versione o tipo do evento e converta os antigos na leitura, com um conversor ou upcaster. Reescrever o histórico para o formato novo é uma operação de alto risco, e raramente é necessária.</p>
+        </section>
+        <section class="article-section" aria-labelledby="projecoes-e-replay">
+          <h3 id="projecoes-e-replay">Projeções e replay</h3>
+          <p>Uma projeção é uma leitura derivada dos eventos. Para cada projeção, o sistema guarda um <strong>checkpoint</strong>: até qual posição do histórico já foi processado. Isso permite retomar depois de uma falha sem reprocessar tudo.</p>
+<p>Para reconstruir uma projeção:</p>
+<p>1. Crie a projeção nova em uma tabela separada. 2. Reaplique os eventos desde o início ou a partir de um checkpoint. 3. Acompanhe o atraso em relação ao último evento. 4. Troque a leitura para a projeção nova quando ela estiver atualizada.</p>
+<p>O replay não deve repetir efeitos externos. Reprocessar <code>PagamentoAprovado</code> ao reconstruir a projeção não pode disparar outra cobrança nem outro e-mail. Os handlers de efeitos externos precisam ser desligados no modo de replay, e os de projeção rodam normalmente.</p>
+        </section>
+        <section class="article-section" aria-labelledby="consistencia-e-leitura-atrasada">
+          <h3 id="consistencia-e-leitura-atrasada">Consistência e leitura atrasada</h3>
+          <p>A projeção é eventualmente consistente. Um cliente que acabou de pagar pode ver o pedido ainda como pendente por alguns instantes. A solução é a mesma da página de Modelos de consistência: leitura após escrita, ou a tela mostra o estado do comando até a projeção alcançar o evento.</p>
+        </section>
+        <section class="article-section" aria-labelledby="custos">
+          <h3 id="custos">Custos</h3>
+          <ul><li>Mais componentes para operar: o modelo de escrita, o histórico, as projeções e o processo de sincronização.</li></ul>
+<ul><li>Leituras eventualmente atrasadas, que precisam ser explicadas na interface.</li></ul>
+<ul><li>Esquemas de evento a versionar com disciplina, para que o histórico antigo continue legível por anos.</li></ul>
+<ul><li>Reconstruções custam tempo e recursos proporcionais ao tamanho do histórico.</li></ul>
+<p>Avalie se os benefícios justificam esses custos. Auditoria completa, reconstrução de projeções e escala de leitura independente são bons motivos. Um CRUD simples não precisa de nada disso.</p>
+        </section>
+        <section class="article-section" aria-labelledby="conciliacao">
+          <h3 id="conciliacao">Conciliação</h3>
+          <p>Compare periodicamente a projeção com o histórico de eventos. Uma projeção que diverge do histórico indica um bug no processamento ou um checkpoint mal avançado. Uma consulta de conferência, que recalcula os totais a partir dos eventos e compara com a tabela, detecta o problema antes de o cliente reclamar.</p>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs">Microsoft Learn, padrão CQRS</a></p><p class="topic-source"><strong>Artigo:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Microsoft Learn, padrão Event Sourcing</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/slo-error-budget/" rel="prev">Tema anterior · SLO e Error Budget</a>
         <a class="button button-secondary" href="/distributed-locks/" rel="next">Próximo tema · Locks distribuídos</a>

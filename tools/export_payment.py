@@ -197,7 +197,7 @@ def save_video():
         f"width={WIDTH}", f"height={HEIGHT}", f"framerate={FPS}/1", "!", "videoconvert",
         "!", "video/x-raw,format=I420", "!", "x264enc", "speed-preset=fast", "key-int-max=30",
         "bitrate=760", "option-string=nal-hrd=cbr", "!", "video/x-h264,stream-format=avc,alignment=au",
-        "!", "mp4mux", "faststart=true", "!", "filesink", f"location={ASSETS / 'idempotency.mp4'}",
+        "!", "mp4mux", "faststart=true", "!", "filesink", f"location={ASSETS / 'topics' / 'idempotencia-duas-cobrancas.mp4'}",
     ]
     with subprocess.Popen(pipeline, stdin=subprocess.PIPE) as encoder:
         for frame in range(FPS * DURATION):
@@ -208,14 +208,14 @@ def save_video():
 
 
 def main():
-    render(7.7).save(ASSETS / "idempotency.png", optimize=True)
+    render(7.7).save(ASSETS / "topics" / "idempotencia-duas-cobrancas.png", optimize=True)
     frames = []
     durations = []
     for frame in range(GIF_FPS * DURATION):
         image = render(frame / GIF_FPS).resize(GIF_SIZE, Image.Resampling.LANCZOS)
         frames.append(image.quantize(colors=128))
         durations.append(10 * (round((frame + 1) * 100 / GIF_FPS) - round(frame * 100 / GIF_FPS)))
-    frames[0].save(ASSETS / "idempotency.gif", save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    frames[0].save(ASSETS / "topics" / "idempotencia-duas-cobrancas.gif", save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
     save_video()
 
 

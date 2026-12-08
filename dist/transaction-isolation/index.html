@@ -8,9 +8,9 @@
   <meta name="description" content="As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.">
   <title>Isolamento de transações | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,158 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Isolamento de transações</h1>
         <p class="topic-question">Dois clientes reservam a última unidade.</p>
         <p class="topic-lead">As duas transações leem estoque igual a um. Uma atualização condicional ajuda o banco a preservar a condição de que só existe uma unidade para vender.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/transaction-isolation.png?v=catalogo-em-rota" aria-label="Comparação de Isolamento de transações" aria-describedby="cena-legenda">
-          <source src="/assets/topics/transaction-isolation.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/transaction-isolation.png?v=catalogo-em-rota" alt="Quadro da comparação de Isolamento de transações">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/transaction-isolation.gif?v=catalogo-em-rota" download="transaction-isolation.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/transaction-isolation.mp4?v=catalogo-em-rota" download="transaction-isolation.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#isolamento-ultima-unidade">A última unidade</a></li><li><a href="#isolamento-regra-multilinha">Regra em várias linhas</a></li><li><a href="#isolamento-locks-versoes">Lock e versão</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="isolamento-ultima-unidade" aria-labelledby="isolamento-ultima-unidade-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="isolamento-ultima-unidade-titulo">A última unidade</h2>
+          <p class="video-question">Quem vence a disputa pela última unidade?</p>
+          <p id="isolamento-ultima-unidade-descricao">Duas leituras confirmam a mesma unidade. Com uma atualização condicional, o segundo cliente afeta zero linhas e perde a disputa.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Reservas confirmadas: 2 com leitura separada; 1 com condição.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>Os clientes A e B tentam reservar a última unidade. Na checagem separada, duas leituras antigas levam a duas confirmações. No fluxo condicionado, a segunda atualização chega depois que o estoque foi consumido e afeta zero linhas.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/isolamento-ultima-unidade.png?v=series-por-video" aria-label="Vídeo 1: A última unidade" aria-describedby="isolamento-ultima-unidade-descricao">
+            <source src="/assets/topics/isolamento-ultima-unidade.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/isolamento-ultima-unidade.png?v=series-por-video" alt="Quadro do vídeo: A última unidade">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/isolamento-ultima-unidade.gif?v=series-por-video" download="isolamento-ultima-unidade.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/isolamento-ultima-unidade.mp4?v=series-por-video" download="isolamento-ultima-unidade.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="isolamento-regra-multilinha" aria-labelledby="isolamento-regra-multilinha-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="isolamento-regra-multilinha-titulo">Regra em várias linhas</h2>
+          <p class="video-question">Como duas linhas corretas juntas quebram um invariante?</p>
+          <p id="isolamento-regra-multilinha-descricao">Dois plantonistas leem dois de plantão e saem. No snapshot separado, nenhum vê a saída do outro. No serializável, um deles aborta e repete a leitura.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Plantão: 0 sem serialização; 1 com repetição.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/isolamento-regra-multilinha.png?v=series-por-video" aria-label="Vídeo 2: Regra em várias linhas" aria-describedby="isolamento-regra-multilinha-descricao">
+            <source src="/assets/topics/isolamento-regra-multilinha.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/isolamento-regra-multilinha.png?v=series-por-video" alt="Quadro do vídeo: Regra em várias linhas">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/isolamento-regra-multilinha.gif?v=series-por-video" download="isolamento-regra-multilinha.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/isolamento-regra-multilinha.mp4?v=series-por-video" download="isolamento-regra-multilinha.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="isolamento-locks-versoes" aria-labelledby="isolamento-locks-versoes-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 3</p>
+          <h2 id="isolamento-locks-versoes-titulo">Lock e versão</h2>
+          <p class="video-question">Esperar o lock ou detectar o conflito ao escrever?</p>
+          <p id="isolamento-locks-versoes-descricao">Com lock pessimista, a segunda transação espera a primeira confirmar. Com versão, ela escreve, falha uma vez, relê e tenta de novo.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Com lock, espera enquanto A mantém a linha; com versão, uma repetição.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/isolamento-locks-versoes.png?v=series-por-video" aria-label="Vídeo 3: Lock e versão" aria-describedby="isolamento-locks-versoes-descricao">
+            <source src="/assets/topics/isolamento-locks-versoes.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/isolamento-locks-versoes.png?v=series-por-video" alt="Quadro do vídeo: Lock e versão">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/isolamento-locks-versoes.gif?v=series-por-video" download="isolamento-locks-versoes.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/isolamento-locks-versoes.mp4?v=series-por-video" download="isolamento-locks-versoes.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>Um estoque tem uma única unidade de um produto. Dois clientes clicam em &quot;comprar&quot; no mesmo instante. Ambas as requisições leem <code>unidades = 1</code>, ambas verificam que há estoque, e ambas gravam <code>unidades = 0</code> e criam uma reserva. Duas pessoas receberam a mesma unidade.</p>
+<p>O erro não está no código de cada requisição, que parece correto isoladamente. Está na intercalação das duas: a leitura de uma acontece antes da escrita da outra.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Faça a checagem e a escrita numa única operação, como UPDATE com estoque &gt; 0, e verifique quantas linhas ela afetou. Para invariantes que atravessam várias linhas, avalie locks, serialização e constraints.</p>
-          <p>Para um único item, uma operação como UPDATE estoque SET unidades = unidades - 1 WHERE id = ? AND unidades &gt; 0 combina a guarda e a escrita. Se a confirmação envolver outras tabelas, mantenha as mudanças na mesma transação e verifique se o isolamento permite o invariante escolhido. Simule concorrência real no teste.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-o-isolamento-resolve">
+          <h3 id="o-problema-que-o-isolamento-resolve">O problema que o isolamento resolve</h3>
+          <p>Quando transações rodam ao mesmo tempo, o banco precisa decidir o que cada uma enxerga do trabalho das outras. Essa decisão define as anomalias possíveis. As propriedades ACID descrevem a garantia:</p>
+<ul><li><strong>Atomicidade.</strong> A transação inteira acontece ou nenhuma parte acontece.</li></ul>
+<ul><li><strong>Consistência.</strong> A transação leva o banco de um estado válido a outro estado válido, respeitando as constraints.</li></ul>
+<ul><li><strong>Isolamento.</strong> Transações concorrentes se comportam como se rodassem uma após a outra, até o grau definido pelo nível de isolamento.</li></ul>
+<ul><li><strong>Durabilidade.</strong> Um commit confirmado sobrevive a uma queda.</li></ul>
+<p>Esta página trata do isolamento. Os outros três são necessários, mas não resolvem a disputa pela última unidade sozinhos.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>Os níveis de isolamento e suas anomalias dependem do banco. Transações serializáveis podem abortar e exigir retry. Locks pessimistas reduzem concorrência e podem introduzir espera ou deadlock.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL</a></p>
+        <section class="article-section" aria-labelledby="race-condition-e-check-then-act">
+          <h3 id="race-condition-e-check-then-act">Race condition e check-then-act</h3>
+          <p>O padrão do caso é um <strong>check-then-act</strong>: ler um valor, decidir com base nele e escrever depois. Entre a leitura e a escrita, outra transação pode mudar o valor. Isso é uma <strong>race condition</strong> no nível do banco.</p>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>int unidades = estoque.lerUnidades(produtoId);   // lê 1
+if (unidades &gt; 0) {
+    estoque.atualizarUnidades(produtoId, unidades - 1);  // grava 0 mesmo se outra transação já gravou
+    reservas.criar(pedidoId, produtoId);
+}</code></pre>
+<p>Se as duas requisições leem antes de qualquer escrita, as duas passam pela verificação.</p>
+        </section>
+        <section class="article-section" aria-labelledby="com-o-conceito">
+          <h3 id="com-o-conceito">Com o conceito</h3>
+          <pre><code>int linhas = jdbc.update(
+    &quot;UPDATE estoque SET unidades = unidades - 1 WHERE produto_id = ? AND unidades &gt; 0&quot;,
+    produtoId);
+if (linhas == 0) throw new SemEstoque();   // perdeu a disputa
+reservas.criar(pedidoId, produtoId);</code></pre>
+<p>A condição <code>unidades &gt; 0</code> faz parte da escrita. O banco executa a verificação e a atualização juntas, sob um lock de linha. A segunda transação espera a primeira terminar, reavalia a condição sobre o valor já atualizado, e afeta zero linhas. A aplicação sabe que perdeu pelo número de linhas afetadas, não por uma leitura anterior.</p>
+        </section>
+        <section class="article-section" aria-labelledby="anomalias">
+          <h3 id="anomalias">Anomalias</h3>
+          <p>Anomalias são fenômenos que um nível de isolamento pode permitir. Cada uma tem um exemplo concreto:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Anomalia</th><th scope="col">O que acontece</th><th scope="col">Exemplo</th></tr></thead><tbody><tr><td>Dirty read</td><td>Lê dado de transação não confirmada</td><td>Ver um estoque reduzido que depois sofre rollback</td></tr><tr><td>Non-repeatable read</td><td>A mesma linha muda entre duas leituras da mesma transação</td><td>Preço lido duas vezes com valores diferentes</td></tr><tr><td>Phantom read</td><td>Novas linhas aparecem em uma consulta repetida</td><td>Contagem de plantonistas muda no meio da transação</td></tr><tr><td>Lost update</td><td>Uma escrita sobrescreve outra feita a partir de leitura antiga</td><td>Dois clientes somam saldo a partir do mesmo valor</td></tr><tr><td>Write skew</td><td>Duas transações escrevem linhas diferentes sob um invariante comum</td><td>Dois plantonistas saem e o plantão fica vazio</td></tr></tbody></table></div>
+        </section>
+        <section class="article-section" aria-labelledby="niveis-de-isolamento">
+          <h3 id="niveis-de-isolamento">Níveis de isolamento</h3>
+          <p>O padrão SQL define quatro níveis, do mais fraco ao mais forte:</p>
+<ul><li><strong>Read uncommitted.</strong> Permite dirty read. Não é usado em sistemas de negócio.</li></ul>
+<ul><li><strong>Read committed.</strong> Só lê dados confirmados. Permite non-repeatable read e phantom read.</li></ul>
+<ul><li><strong>Repeatable read.</strong> Cada transação enxerga um snapshot estável do início. Permite write skew.</li></ul>
+<ul><li><strong>Serializable.</strong> O resultado é equivalente a alguma execução serial das transações.</li></ul>
+<p>No PostgreSQL, o comportamento é específico:</p>
+<ul><li><strong>Read uncommitted</strong> se comporta como read committed; dirty read não ocorre.</li></ul>
+<ul><li><strong>Read committed</strong> é o padrão. Cada comando enxerga os dados confirmados até seu início.</li></ul>
+<ul><li><strong>Repeatable read</strong> usa um snapshot da transação. Não há phantom read, mas write skew é possível. Quando duas transações atualizam a mesma linha, a segunda falha com erro de serialização.</li></ul>
+<ul><li><strong>Serializable</strong> detecta dependências perigosas e aborta uma das transações com SQLSTATE <code>40001</code>. A aplicação deve repetir a transação inteira.</li></ul>
+        </section>
+        <section class="article-section" aria-labelledby="locks-pessimistas-e-otimistas">
+          <h3 id="locks-pessimistas-e-otimistas">Locks pessimistas e otimistas</h3>
+          <p><strong>Pessimista.</strong> A transação trava a linha antes de ler e modificar:</p>
+<pre><code>BEGIN;
+SELECT unidades FROM estoque WHERE produto_id = 7 FOR UPDATE;  -- trava a linha
+UPDATE estoque SET unidades = unidades - 1 WHERE produto_id = 7;
+COMMIT;</code></pre>
+<p>A segunda transação espera o <code>COMMIT</code> da primeira. É simples e seguro, mas reduz a concorrência e pode causar <strong>deadlock</strong>, quando duas transações esperam uma pela outra. Para evitar isso, trave os recursos sempre na mesma ordem.</p>
+<p><strong>Otimista.</strong> Nenhum lock é mantido. Uma coluna de versão detecta conflitos no momento da escrita:</p>
+<pre><code>UPDATE pedidos SET status = &#x27;PAGO&#x27;, versao = versao + 1
+WHERE id = 42 AND versao = 3;   -- zero linhas = alguém escreveu antes</code></pre>
+<p>Se zero linhas forem afetadas, a aplicação relê o registro e tenta de novo. Funciona bem quando conflitos são raros. Com muitos conflitos, as repetições consomem mais recurso que o lock pessimista consumiria.</p>
+        </section>
+        <section class="article-section" aria-labelledby="constraints-e-serializable">
+          <h3 id="constraints-e-serializable">Constraints e serializable</h3>
+          <p>Constraints como <code>CHECK (unidades &gt;= 0)</code> são a última linha de defesa. Elas não substituem o isolamento, mas impedem estados impossíveis mesmo quando o código tem um erro.</p>
+<p>Para invariantes que atravessam várias linhas, como o plantão do exemplo, <code>SERIALIZABLE</code> é a ferramenta natural, com retry da transação inteira quando o banco aborta. Se o retry for impraticável, use um lock explícito em uma linha que represente o invariante, como uma linha de controle do plantão.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites">
+          <h3 id="limites">Limites</h3>
+          <ul><li>O isolamento tem custo de concorrência e, em alguns níveis, de abortos. Escolha o nível pelo invariante, não pelo padrão do framework.</li></ul>
+<ul><li>Uma transação longa mantém locks e snapshots por mais tempo, prejudicando outras. Mantenha transações curtas e não chame serviços externos dentro delas.</li></ul>
+<ul><li>O comportamento varia entre bancos. Os exemplos usam PostgreSQL; em outros bancos, confirme as anomalias permitidas no manual.</li></ul>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL, isolamento de transações</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/distributed-tracing/" rel="prev">Tema anterior · Tracing distribuído</a>
         <a class="button button-secondary" href="/rate-limiting/" rel="next">Próximo tema · Rate Limiting</a>

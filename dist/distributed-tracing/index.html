@@ -8,9 +8,9 @@
   <meta name="description" content="A compra levou 1,4 segundo. O trace liga os spans de cada serviço à operação original e revela onde a maior parte do tempo foi gasta.">
   <title>Tracing distribuído | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,135 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>Tracing distribuído</h1>
         <p class="topic-question">Em qual serviço a compra ficou lenta?</p>
         <p class="topic-lead">A compra levou 1,4 segundo. O trace liga os spans de cada serviço à operação original e revela onde a maior parte do tempo foi gasta.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/distributed-tracing.png?v=catalogo-em-rota" aria-label="Comparação de Tracing distribuído" aria-describedby="cena-legenda">
-          <source src="/assets/topics/distributed-tracing.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/distributed-tracing.png?v=catalogo-em-rota" alt="Quadro da comparação de Tracing distribuído">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/distributed-tracing.gif?v=catalogo-em-rota" download="distributed-tracing.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/distributed-tracing.mp4?v=catalogo-em-rota" download="distributed-tracing.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#tracing-diagnostico-sincrono">Diagnóstico síncrono</a></li><li><a href="#tracing-fila">Espera na fila</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="tracing-diagnostico-sincrono" aria-labelledby="tracing-diagnostico-sincrono-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="tracing-diagnostico-sincrono-titulo">Diagnóstico síncrono</h2>
+          <p class="video-question">Onde o tempo da compra foi gasto?</p>
+          <p id="tracing-diagnostico-sincrono-descricao">O gateway mede 1,4 s. Com os spans no mesmo eixo, a consulta ao banco ocupa 1,2 s dentro da requisição.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Banco: 1,2 s de 1,4 s.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>A duração externa é 1,4 s nos dois painéis. A primeira visualização mede só o Gateway. No trace completo, os spans compartilham o mesmo eixo de tempo, e a consulta ao banco ocupa 1,2 s dentro da requisição.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/tracing-diagnostico-sincrono.png?v=series-por-video" aria-label="Vídeo 1: Diagnóstico síncrono" aria-describedby="tracing-diagnostico-sincrono-descricao">
+            <source src="/assets/topics/tracing-diagnostico-sincrono.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/tracing-diagnostico-sincrono.png?v=series-por-video" alt="Quadro do vídeo: Diagnóstico síncrono">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/tracing-diagnostico-sincrono.gif?v=series-por-video" download="tracing-diagnostico-sincrono.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/tracing-diagnostico-sincrono.mp4?v=series-por-video" download="tracing-diagnostico-sincrono.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="tracing-fila" aria-labelledby="tracing-fila-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="tracing-fila-titulo">Espera na fila</h2>
+          <p class="video-question">Por que o consumidor parece rápido?</p>
+          <p id="tracing-fila-descricao">O consumidor leva 110 ms, mas a mensagem esperou 640 ms na fila. Com o contexto propagado, o trace mostra essa espera.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Trace de 800 ms; 110 ms sem contexto.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/tracing-fila.png?v=series-por-video" aria-label="Vídeo 2: Espera na fila" aria-describedby="tracing-fila-descricao">
+            <source src="/assets/topics/tracing-fila.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/tracing-fila.png?v=series-por-video" alt="Quadro do vídeo: Espera na fila">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/tracing-fila.gif?v=series-por-video" download="tracing-fila.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/tracing-fila.mp4?v=series-por-video" download="tracing-fila.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>Uma compra demora 1,4 segundo para ser concluída. O gateway registra o tempo total, mas não diz onde ele foi gasto. A investigação passa por quatro serviços, dois bancos e uma fila. Cada equipe examina seus logs e conclui que a culpa está em outro lugar. Sem uma forma de seguir a mesma compra por todos os serviços, a investigação dura horas.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Propague o contexto entre serviços, por exemplo com traceparent em HTTP. Use um Trace ID para correlacionar a operação e um Span ID para cada trecho. Em processamento assíncrono, modele a relação causal ao transportar o contexto ou usar links entre spans.</p>
-          <p>O tempo de um span pai inclui períodos usados por seus filhos. Em chamadas paralelas, some apenas a união dos intervalos se estiver estimando tempo de espera. Para descobrir o caminho crítico, procure as dependências que realmente bloqueiam o retorno e correlacione o trace lento com o volume e a latência da mesma janela.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-o-tracing-distribuido-resolve">
+          <h3 id="o-problema-que-o-tracing-distribuido-resolve">O problema que o tracing distribuído resolve</h3>
+          <p>Em um sistema com vários serviços, uma operação de negócio atravessa muitos processos. Cada processo tem seus logs e métricas, sem uma ligação entre eles. Para responder &quot;onde a compra 4bf9 gastou tempo&quot;, seria necessário juntar manualmente os registros de cada serviço, pelo horário e por palpite.</p>
+<p>Tracing distribuído resolve isso com um identificador comum: cada operação recebe um Trace ID, e cada trecho dela, um Span ID. Os trechos se organizam em uma árvore que mostra o caminho completo, com a duração de cada um.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>Uma amostra diz o que aconteceu naquela operação. Para saber a frequência do problema, compare com métricas e verifique o efeito do sampling na cobertura.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry</a></p>
+        <section class="article-section" aria-labelledby="conceitos-basicos">
+          <h3 id="conceitos-basicos">Conceitos básicos</h3>
+          <ul><li><strong>Trace.</strong> A operação completa, como uma compra. Tem um Trace ID único.</li></ul>
+<ul><li><strong>Span.</strong> Um trecho da operação, com início, fim, nome e atributos. Tem um Span ID.</li></ul>
+<ul><li><strong>Relação pai e filho.</strong> Um span pode ter filhos. A chamada ao banco é filha do pedido, que é filho do gateway.</li></ul>
+<ul><li><strong>Correlation ID.</strong> Um identificador de correlação mais simples, muitas vezes só uma string enviada em cabeçalhos. O trace é a versão estruturada desse conceito, com spans e durações.</li></ul>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>[gateway]  2024-05-10 10:01:03.120  recebeu compra 42   duração 1400 ms
+[pedidos]  2024-05-10 10:01:03.180  criando pedido       duração ?
+[banco]    2024-05-10 10:01:03.200  consulta lenta       duração ?</code></pre>
+<p>Os registros não têm identificador comum. Para ligar as linhas, é preciso confiar no horário, que nem sempre coincide entre máquinas.</p>
+        </section>
+        <section class="article-section" aria-labelledby="com-o-conceito">
+          <h3 id="com-o-conceito">Com o conceito</h3>
+          <pre><code>trace 4bf92f3577b34da6a3ce929d0e0e4736
+├─ gateway  POST /compras                1400 ms
+│  └─ pedidos  criarPedido               1380 ms
+│     ├─ estoque  reservar                300 ms   (paralelo)
+│     └─ banco  SELECT pedidos          1200 ms</code></pre>
+<p>A árvore mostra que o banco ocupa 1.200 ms dos 1.400 ms, e que o estoque roda em paralelo sem bloquear o resultado.</p>
+        </section>
+        <section class="article-section" aria-labelledby="propagacao-de-contexto">
+          <h3 id="propagacao-de-contexto">Propagação de contexto</h3>
+          <p>A propagação é o mecanismo que transporta o Trace ID e o Span ID pai entre processos. Sem ela, cada serviço começa um trace novo e a árvore se quebra.</p>
+<p>Em HTTP, o padrão é o cabeçalho <code>traceparent</code>, definido pelo W3C Trace Context:</p>
+<pre><code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</code></pre>
+<p>O formato tem quatro partes: versão (<code>00</code>), Trace ID de 16 bytes em hexadecimal, ID do span pai de 8 bytes e flags (<code>01</code> indica que o trace foi amostrado). Cada serviço lê o cabeçalho, cria um span filho e envia o cabeçalho atualizado para a próxima chamada.</p>
+<p>O cabeçalho <code>tracestate</code> carrega informações específicas de cada fornecedor. O <strong>Baggage</strong> carrega pares chave-valor que atravessam toda a cadeia, como <code>tenant=acme</code>. Use Baggage com parcimônia, porque ele é enviado a todos os serviços, inclusive aos externos, e não deve conter dados sensíveis.</p>
+<p>Com o OpenTelemetry, a propagação em chamadas HTTP feitas por bibliotecas instrumentadas acontece sozinha. Em chamadas manuais, é preciso injetar o contexto no cabeçalho:</p>
+<pre><code>TextMapSetter&lt;HttpRequest.Builder&gt; setter = (carrier, chave, valor) -&gt; carrier.header(chave, valor);
+GlobalOpenTelemetry.getPropagators().getTextMapPropagator()
+    .inject(Context.current(), requisicao, setter);</code></pre>
+        </section>
+        <section class="article-section" aria-labelledby="mensageria-assincrona">
+          <h3 id="mensageria-assincrona">Mensageria assíncrona</h3>
+          <p>Em filas, o produtor não espera a resposta do consumidor, então o trace precisa atravessar a mensagem. O produtor cria um span e coloca o contexto nos cabeçalhos da mensagem. O consumidor lê o contexto e cria um span.</p>
+<p>Há duas formas de relacionar os spans:</p>
+<ul><li><strong>Filho.</strong> O consumidor cria um span filho do produtor. Adequado quando o processamento começa logo após a publicação e faz parte da mesma operação.</li></ul>
+<ul><li><strong>Link.</strong> O span do consumidor aponta para o contexto do produtor sem ser filho dele. Adequado quando a mensagem pertence a vários traces, como um lote de pedidos, ou quando o processamento começa muito depois da publicação.</li></ul>
+<p>A espera na fila aparece como o intervalo entre o fim do produtor e o início do consumidor. Sem o contexto propagado, esse intervalo some e o consumidor parece rápido.</p>
+        </section>
+        <section class="article-section" aria-labelledby="somar-spans-pode-enganar">
+          <h3 id="somar-spans-pode-enganar">Somar spans pode enganar</h3>
+          <p>Em chamadas paralelas, somar a duração dos spans supera o tempo real da operação. No exemplo da árvore, a soma é de 1.400 + 1.380 + 300 + 1.200 = 4.280 ms, mas a operação leva 1.400 ms, porque o estoque corre em paralelo com o banco.</p>
+<p>Para encontrar o que atrasa a resposta, procure o <strong>caminho crítico</strong>: a sequência de spans cujo fim determina o fim do pai. No exemplo, o caminho crítico passa pelo banco, não pelo estoque.</p>
+        </section>
+        <section class="article-section" aria-labelledby="lacunas-de-instrumentacao">
+          <h3 id="lacunas-de-instrumentacao">Lacunas de instrumentação</h3>
+          <p>Um intervalo dentro de um span pai sem nenhum span filho indica uma lacuna de instrumentação: algo acontece ali, mas nenhum span registra. Trate-a como dívida de observabilidade antes de concluir que o tempo está em outro lugar. Muitas vezes é uma chamada manual sem instrumentação, ou uma biblioteca sem suporte.</p>
+        </section>
+        <section class="article-section" aria-labelledby="amostragem">
+          <h3 id="amostragem">Amostragem</h3>
+          <p>Um trace amostrado mostra o que aconteceu naquela operação, não a frequência do problema. Se 1% das compras são amostradas, um problema que afeta 5% das compras aparece em poucos traces. Para saber a frequência, combine traces com métricas.</p>
+<p>O sampling decide quais traces são guardados. Head sampling decide no início, tail sampling decide depois que os spans chegam, como descrito na página de OpenTelemetry. A escolha precisa considerar as perguntas que a equipe quer responder.</p>
+        </section>
+        <section class="article-section" aria-labelledby="como-aplicar">
+          <h3 id="como-aplicar">Como aplicar</h3>
+          <p>Adote o cabeçalho <code>traceparent</code> como padrão em todos os serviços, inclusive os externos que aceitam. Instrumente as bibliotecas de HTTP, banco e mensageria antes de escrever spans manuais. Garanta que o Trace ID aparece nos logs, para ligar os dois sinais. Revise as lacunas de instrumentação quando um trace parecer incompleto.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites">
+          <h3 id="limites">Limites</h3>
+          <ul><li>Tracing aumenta o volume de dados e a latência, por pouco que seja. Use amostragem em produção.</li></ul>
+<ul><li>Spans de mensageria podem ser difíceis de correlacionar quando o consumidor reprocessa mensagens antigas. Links resolvem parte do problema.</li></ul>
+<ul><li>Um trace mostra o caminho de uma operação. Para tendências e alarmes, use métricas.</li></ul>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry, propagação de contexto</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/transactional-outbox/" rel="prev">Tema anterior · Transactional Outbox</a>
         <a class="button button-secondary" href="/transaction-isolation/" rel="next">Próximo tema · Isolamento de transações</a>

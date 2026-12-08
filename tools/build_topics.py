@@ -3,12 +3,90 @@ from pathlib import Path
 import re
 
 from topics import TOPICS
-from topic_notes import NOTES
+from topic_videos import VIDEOS
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 GROUPS = {"consistency": "Consistência", "resilience": "Resiliência", "observability": "Observabilidade"}
-VERSION = "catalogo-em-rota"
+VERSION = "series-por-video"
+
+ARTICLES_DIR = Path(__file__).resolve().parent / "articles"
+INLINE_CODE = re.compile(r"`([^`]+)`")
+INLINE_BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
+def inline(text):
+    text = INLINE_BOLD.sub(lambda m: f"<strong>{m.group(1)}</strong>", escape(text))
+    return INLINE_CODE.sub(lambda m: f"<code>{m.group(1)}</code>", text)
+
+
+def parse_table(rows):
+    cells = [[c.strip() for c in row.strip().strip("|").split("|")] for row in rows]
+    header, body = cells[0], [r for r in cells[2:]]
+    return ("table", header, body)
+
+
+def load_article(slug):
+    """Read articles/<slug>.md: '## ' starts a section, '### ' a subsection, 'Artigo: rótulo | url' a reference."""
+    sections, sources = [], []
+    heading, blocks = None, []
+    paragraph, items, table, code, in_code = [], [], [], [], False
+
+    def flush():
+        nonlocal paragraph, items, table
+        if paragraph:
+            blocks.append(("p", " ".join(paragraph)))
+            paragraph = []
+        if items:
+            blocks.append(("list", items))
+            items = []
+        if table:
+            blocks.append(parse_table(table))
+            table = []
+
+    def close_section():
+        nonlocal heading, blocks
+        flush()
+        if heading is not None:
+            sections.append((heading, blocks))
+        blocks = []
+
+    for raw in (ARTICLES_DIR / f"{slug}.md").read_text(encoding="utf-8").splitlines():
+        line = raw.rstrip()
+        if in_code:
+            if line.startswith("```"):
+                blocks.append(("code", "\n".join(code)))
+                code, in_code = [], False
+            else:
+                code.append(raw)
+            continue
+        if line.startswith("```"):
+            flush()
+            in_code = True
+        elif line.startswith("## "):
+            close_section()
+            heading = line[3:].strip()
+        elif line.startswith("### "):
+            flush()
+            blocks.append(("h4", line[4:].strip()))
+        elif line.startswith("Artigo: "):
+            label, url = (part.strip() for part in line[len("Artigo: "):].split("|", 1))
+            sources.append((label, url))
+        elif line.startswith("- "):
+            flush()
+            items.append(line[2:].strip())
+        elif line.startswith("|"):
+            if paragraph or items:
+                flush()
+            table.append(line)
+        elif not line:
+            flush()
+        else:
+            if items or table:
+                flush()
+            paragraph.append(line.strip())
+    close_section()
+    return {"sections": sections, "sources": sources}
 
 
 def asset(name):
@@ -19,30 +97,17 @@ def topic_url(topic):
     return f"/{topic.slug}/"
 
 
-def media(topic, extension):
-    name = topic.slug if topic.slug == "idempotency" else f"topics/{topic.slug}"
-    return asset(f"{name}.{extension}")
+def entry(topic):
+    return VIDEOS[topic.slug][0]
 
 
-def topic_player(topic):
-    title = escape(topic.title)
-    return f'''      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="{media(topic, 'png')}" aria-label="Comparação de {title}" aria-describedby="cena-legenda">
-          <source src="{media(topic, 'mp4')}" type="video/mp4">
-          <img src="{media(topic, 'png')}" alt="Quadro da comparação de {title}">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="{media(topic, 'gif')}" download="{topic.slug}.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="{media(topic, 'mp4')}" download="{topic.slug}.mp4">Baixar MP4</a>
-        </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>'''
+def media(video, extension):
+    return asset(f"topics/{video.slug}.{extension}")
 
 
 def home_carousel():
     topic = TOPICS[0]
+    video = entry(topic)
     return f'''      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Temas do catálogo" data-carousel>
         <div class="carousel-controls" data-carousel-controls hidden>
           <button type="button" data-carousel-toggle>Pausar</button>
@@ -51,9 +116,9 @@ def home_carousel():
           <span class="carousel-position" data-carousel-position aria-hidden="true">01 / {len(TOPICS)}</span>
         </div>
         <div role="group" aria-roledescription="slide" aria-label="{escape(topic.title)}, 1 de {len(TOPICS)}" data-carousel-slide>
-          <a class="carousel-link" href="{topic_url(topic)}#demonstracao" data-carousel-link>
+          <a class="carousel-link" href="{topic_url(topic)}#{video.slug}" data-carousel-link>
             <span class="carousel-art" data-carousel-art>
-              <img src="{media(topic, 'png')}" alt="" width="720" height="900" decoding="async">
+              <img src="{media(video, 'png')}" alt="" width="720" height="900" decoding="async">
             </span>
             <strong class="carousel-label" data-carousel-title>{escape(topic.title)}</strong>
           </a>
@@ -66,10 +131,11 @@ def build_home():
     source = index.read_text(encoding="utf-8")
     links = []
     for topic in TOPICS:
+        video = entry(topic)
         links.append(f'''          <a class="topic-card" data-topic="{topic.group}" href="{topic_url(topic)}">
             <span class="topic-preview" aria-hidden="true">
-              <img src="{media(topic, 'png')}" alt="" width="720" height="900" loading="lazy" decoding="async">
-              <video data-preview-src="{media(topic, 'mp4')}" muted loop playsinline preload="none" tabindex="-1"></video>
+              <img src="{media(video, 'png')}" alt="" width="720" height="900" loading="lazy" decoding="async">
+              <video data-preview-src="{media(video, 'mp4')}" muted loop playsinline preload="none" tabindex="-1"></video>
             </span>
             <span class="topic-meta">{GROUPS[topic.group]}</span>
             <span class="topic-text"><strong>{escape(topic.title)}</strong><span>{escape(topic.question)}</span></span>
@@ -86,6 +152,77 @@ def build_home():
     index.write_text(carousel, encoding="utf-8")
 
 
+def player(topic, video, number):
+    title = escape(video.title)
+    return f'''        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="{media(video, 'png')}" aria-label="Vídeo {number}: {title}" aria-describedby="{video.slug}-descricao">
+            <source src="{media(video, 'mp4')}" type="video/mp4">
+            <img src="{media(video, 'png')}" alt="Quadro do vídeo: {title}">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="{media(video, 'gif')}" download="{video.slug}.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="{media(video, 'mp4')}" download="{video.slug}.mp4">Baixar MP4</a>
+          </div>
+        </figure>'''
+
+
+def video_section(topic, video, number):
+    return f'''      <section class="topic-video" id="{video.slug}" aria-labelledby="{video.slug}-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo {number}</p>
+          <h2 id="{video.slug}-titulo">{escape(video.title)}</h2>
+          <p class="video-question">{escape(video.question)}</p>
+          <p id="{video.slug}-descricao">{escape(video.watch)}</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> {escape(video.result)}</p>
+        </div>
+{player(topic, video, number)}
+      </section>'''
+
+
+def block_html(block):
+    if isinstance(block, str):
+        return f"<p>{inline(block)}</p>"
+    kind = block[0]
+    if kind == "p":
+        return f"<p>{inline(block[1])}</p>"
+    if kind == "h4":
+        return f"<h4>{escape(block[1])}</h4>"
+    if kind == "list":
+        items = "".join(f"<li>{inline(item)}</li>" for item in block[1])
+        return f"<ul>{items}</ul>"
+    if kind == "code":
+        return f"<pre><code>{escape(block[1])}</code></pre>"
+    if kind == "table":
+        head = "".join(f"<th scope=\"col\">{inline(h)}</th>" for h in block[1])
+        rows = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>" for row in block[2])
+        return f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    raise ValueError(kind)
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower().translate(str.maketrans("áàâãéêíóôõúç", "aaaaeeiooouc"))).strip("-")
+
+
+def article_html(topic):
+    article = load_article(topic.slug)
+    parts, used = [], set()
+    for heading, blocks in article["sections"]:
+        section_id = slugify(heading)
+        while section_id in used:
+            section_id += "-2"
+        used.add(section_id)
+        body = "\n".join(block_html(b) for b in blocks)
+        parts.append(f'''        <section class="article-section" aria-labelledby="{section_id}">
+          <h3 id="{section_id}">{escape(heading)}</h3>
+          {body}
+        </section>''')
+    sources = "".join(f'<p class="topic-source"><strong>Artigo:</strong> <a href="{escape(url)}">{escape(label)}</a></p>'
+                      for label, url in article["sources"])
+    return "\n".join(parts), sources
+
+
 def navigation_link(topic, direction):
     if topic is None:
         return '<a class="button button-secondary" href="/#catalogo">Voltar ao catálogo</a>'
@@ -96,8 +233,13 @@ def navigation_link(topic, direction):
 def build_page(topic, previous_topic, next_topic):
     directory = DIST / topic.slug
     directory.mkdir(exist_ok=True)
-    source_label, source_url = topic.source
-    comparison, implementation = NOTES[topic.slug]
+    videos = VIDEOS[topic.slug]
+    sections = "\n".join(video_section(topic, video, number) for number, video in enumerate(videos, 1))
+    index_items = "".join(f'<li><a href="#{v.slug}">{escape(v.title)}</a></li>' for v in videos)
+    index = (f'<nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p>'
+             f'<ol>{index_items}</ol><a href="#artigo">Artigo</a></nav>') if len(videos) > 1 else \
+            '<nav class="topic-index" aria-label="Neste tema"><a href="#artigo">Ler o artigo</a></nav>'
+    body, sources = article_html(topic)
     document = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -125,29 +267,19 @@ def build_page(topic, previous_topic, next_topic):
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> {GROUPS[topic.group]}</p>
         <h1>{escape(topic.title)}</h1>
         <p class="topic-question">{escape(topic.question)}</p>
         <p class="topic-lead">{escape(topic.intro)}</p>
-      </div>
-{topic_player(topic)}
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>{escape(comparison)}</p>
-        </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>{escape(topic.use)}</p>
-          <p>{escape(implementation)}</p>
-        </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>{escape(topic.tradeoff)}</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="{escape(source_url)}">{escape(source_label)}</a></p>
-        </section>
-      </div>
+        {index}
+      </header>
+{sections}
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+{body}
+        <div class="topic-sources">{sources}</div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         {navigation_link(previous_topic, "prev")}
         {navigation_link(next_topic, "next")}

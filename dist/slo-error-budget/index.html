@@ -8,9 +8,9 @@
   <meta name="description" content="Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.">
   <title>SLO e Error Budget | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,176 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Observabilidade</p>
         <h1>SLO e Error Budget</h1>
         <p class="topic-question">A falha está consumindo o orçamento rápido demais?</p>
         <p class="topic-lead">Uma API tem meta de 99,9% de requisições bem-sucedidas. O orçamento de erro é a fração de 0,1% que pode falhar dentro da janela acordada.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/slo-error-budget.png?v=catalogo-em-rota" aria-label="Comparação de SLO e Error Budget" aria-describedby="cena-legenda">
-          <source src="/assets/topics/slo-error-budget.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/slo-error-budget.png?v=catalogo-em-rota" alt="Quadro da comparação de SLO e Error Budget">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/slo-error-budget.gif?v=catalogo-em-rota" download="slo-error-budget.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/slo-error-budget.mp4?v=catalogo-em-rota" download="slo-error-budget.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#slo-meta-orcamento">Meta e orçamento</a></li><li><a href="#slo-velocidade">Velocidade de consumo</a></li><li><a href="#slo-alertas-janelas">Janelas de alerta</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="slo-meta-orcamento" aria-labelledby="slo-meta-orcamento-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="slo-meta-orcamento-titulo">Meta e orçamento</h2>
+          <p class="video-question">Quantas falhas cabem na meta?</p>
+          <p id="slo-meta-orcamento-descricao">Com meta de 99,9% em um milhão de requisições, mil falhas cabem no orçamento. Contar erros 4xx como falha consome o orçamento inteiro.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> 400 de 1.000 contra orçamento esgotado.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>A meta de sucesso de 99,9% é a mesma. Em um painel o erro observado é 0,1%, o ritmo permitido pelo orçamento. No outro, os erros chegam a 1%. Com volume igual nos dois fluxos, a barra avança dez vezes mais rápido no segundo.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/slo-meta-orcamento.png?v=series-por-video" aria-label="Vídeo 1: Meta e orçamento" aria-describedby="slo-meta-orcamento-descricao">
+            <source src="/assets/topics/slo-meta-orcamento.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/slo-meta-orcamento.png?v=series-por-video" alt="Quadro do vídeo: Meta e orçamento">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/slo-meta-orcamento.gif?v=series-por-video" download="slo-meta-orcamento.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/slo-meta-orcamento.mp4?v=series-por-video" download="slo-meta-orcamento.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="slo-velocidade" aria-labelledby="slo-velocidade-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="slo-velocidade-titulo">Velocidade de consumo</h2>
+          <p class="video-question">Com que rapidez o orçamento acaba?</p>
+          <p id="slo-velocidade-descricao">Com erro de 0,1%, o consumo acompanha o orçamento (1×). Com erro de 1%, o consumo é dez vezes mais rápido.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> 1× contra 10×.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/slo-velocidade.png?v=series-por-video" aria-label="Vídeo 2: Velocidade de consumo" aria-describedby="slo-velocidade-descricao">
+            <source src="/assets/topics/slo-velocidade.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/slo-velocidade.png?v=series-por-video" alt="Quadro do vídeo: Velocidade de consumo">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/slo-velocidade.gif?v=series-por-video" download="slo-velocidade.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/slo-velocidade.mp4?v=series-por-video" download="slo-velocidade.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="slo-alertas-janelas" aria-labelledby="slo-alertas-janelas-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 3</p>
+          <h2 id="slo-alertas-janelas-titulo">Janelas de alerta</h2>
+          <p class="video-question">Um pico breve e uma falha persistente pedem a mesma reação?</p>
+          <p id="slo-alertas-janelas-descricao">Um pico breve dispara a janela curta, mas não a longa. Uma falha persistente dispara as duas.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Não dispara contra dispara.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/slo-alertas-janelas.png?v=series-por-video" aria-label="Vídeo 3: Janelas de alerta" aria-describedby="slo-alertas-janelas-descricao">
+            <source src="/assets/topics/slo-alertas-janelas.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/slo-alertas-janelas.png?v=series-por-video" alt="Quadro do vídeo: Janelas de alerta">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/slo-alertas-janelas.gif?v=series-por-video" download="slo-alertas-janelas.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/slo-alertas-janelas.mp4?v=series-por-video" download="slo-alertas-janelas.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>A equipe de plataforma recebe um alarme a cada pico de erro de dois minutos, e a cada alarme alguém acorda para investigar. Metade dos picos some sozinha antes de qualquer ação. A outra metade é uma falha que dura horas e passa quase despercebida, porque cada erro isolado parece pequeno. O alarme não diz se o serviço está cumprindo a promessa que faz aos usuários.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Defina um indicador medido na perspectiva do usuário e uma janela. Com erro observado de 1% para orçamento de 0,1%, o burn rate é de 10× enquanto a taxa se mantiver.</p>
-          <p>Modele a fração de orçamento gasta como o número de falhas na janela de avaliação dividido pelo número de falhas toleradas na janela do SLO. O burn rate ajuda a decidir a urgência. Em períodos de pouca demanda, examine quantas requisições representam aquela taxa antes de acionar equipe.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-slo-e-error-budget-resolvem">
+          <h3 id="o-problema-que-slo-e-error-budget-resolvem">O problema que SLO e error budget resolvem</h3>
+          <p>Confiabilidade absoluta não existe, e buscá-la custa caro. Um serviço com 100% de disponibilidade exigiria desligar qualquer mudança. O SLO define quanta falha é aceitável, e o error budget transforma essa tolerância em um recurso que a equipe pode consumir, planejar e proteger.</p>
+<p>Com a meta definida, a conversa muda. Em vez de &quot;o serviço caiu, por que?&quot;, a pergunta passa a ser &quot;quanto do orçamento do mês já foi gasto, e na velocidade atual, quando ele acaba?&quot;.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>O ritmo de consumo complementa o orçamento restante. Combine janelas curtas e longas para pager e acompanhamento, e cuide dos serviços com pouco volume, nos quais poucos eventos mudam bastante a taxa.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook</a></p>
+        <section class="article-section" aria-labelledby="sli-slo-e-sla">
+          <h3 id="sli-slo-e-sla">SLI, SLO e SLA</h3>
+          <p>Três termos são usados com frequência e não são sinônimos:</p>
+<ul><li><strong>SLI (Service Level Indicator)</strong> é a medida. Uma fração de eventos bons sobre eventos válidos, observada na perspectiva do usuário. Exemplo: requisições com resposta 2xx em menos de 300 ms, dividido por todas as requisições válidas.</li></ul>
+<ul><li><strong>SLO (Service Level Objective)</strong> é a meta sobre o SLI em uma janela. Exemplo: 99,9% das requisições boas em 30 dias.</li></ul>
+<ul><li><strong>SLA (Service Level Agreement)</strong> é um compromisso contratual, com consequências, como créditos ou multas. Normalmente é menos exigente que o SLO, para que a equipe tenha margem para cumpri-lo.</li></ul>
+<p>O SLI deve ser medido onde o usuário sente o problema. Um SLI medido só no servidor não vê falhas de rede entre o cliente e o balanceador.</p>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="sem-o-conceito-e-com-o-conceito">
+          <h3 id="sem-o-conceito-e-com-o-conceito">Sem o conceito e com o conceito</h3>
+          <p>Sem SLO, o alarme dispara com qualquer pico, a qualquer hora:</p>
+<pre><code>if (taxa_erro_5min &gt; 0.01) alarmar();   // um minuto ruim acorda a equipe</code></pre>
+<p>Com SLO, o alarme usa burn rate em duas janelas. Para um SLO de 99,9%, a taxa permitida é 0,001:</p>
+<pre><code>(
+  sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m])) / sum(rate(http_requests_total[5m]))
+  &gt; 14 * 0.001
+)
+and
+(
+  sum(rate(http_requests_total{status=~&quot;5..&quot;}[1h])) / sum(rate(http_requests_total[1h]))
+  &gt; 6 * 0.001
+)</code></pre>
+<p>Um pico de cinco minutos cumpre só a primeira condição e não dispara. Uma falha que dura uma hora cumpre as duas.</p>
+        </section>
+        <section class="article-section" aria-labelledby="como-calcular-o-sli">
+          <h3 id="como-calcular-o-sli">Como calcular o SLI</h3>
+          <p>O SLI é uma razão de eventos. Em Prometheus, um exemplo para requisições do checkout:</p>
+<pre><code>sum(rate(http_requests_total{rota=&quot;/checkout&quot;, status=~&quot;2..&quot;}[30d]))
+/
+sum(rate(http_requests_total{rota=&quot;/checkout&quot;, status!~&quot;4..&quot;}[30d]))</code></pre>
+<p>O numerador conta as requisições boas (2xx). O denominador conta as válidas, excluindo <code>4xx</code>, que são erros do cliente e não da plataforma. Essa escolha é uma decisão: incluir <code>4xx</code> no denominador é possível, mas penaliza o serviço por erros que ele não causou.</p>
+<p>Hipótese do exemplo: o SLI usa as requisições de checkout, excluindo 4xx. Outra escolha poderia medir apenas latência, mas nesse caso a meta precisa dizer qual latência conta como boa.</p>
+        </section>
+        <section class="article-section" aria-labelledby="o-orcamento-de-erro">
+          <h3 id="o-orcamento-de-erro">O orçamento de erro</h3>
+          <p>O orçamento de erro é a fração que pode falhar. Com SLO de 99,9%, o orçamento é de 0,1%.</p>
+<p>Hipótese do exemplo: tráfego constante de um milhão de requisições em 30 dias. O orçamento é de mil falhas no período inteiro. Cada falha consome parte dele, e um incidente grande pode esgotá-lo de uma vez.</p>
+<p>O orçamento é um recurso. A equipe pode gastá-lo em mudanças arriscadas, em experimentos e em manutenção. Quando ele acaba, a política define o que acontece: congelar mudanças e priorizar confiabilidade, até o orçamento se recuperar.</p>
+        </section>
+        <section class="article-section" aria-labelledby="burn-rate">
+          <h3 id="burn-rate">Burn rate</h3>
+          <p>O burn rate mede a velocidade de consumo do orçamento. É a taxa de erro observada dividida pela taxa de erro permitida:</p>
+<p>burn rate = taxa de erro observada / (1 − SLO)</p>
+<p>Com SLO de 99,9%, a taxa permitida é de 0,1%:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Erro observado</th><th scope="col">Burn rate</th><th scope="col">Tempo para esgotar o orçamento de 30 dias</th></tr></thead><tbody><tr><td>0,1%</td><td>1×</td><td>30 dias</td></tr><tr><td>1%</td><td>10×</td><td>3 dias</td></tr><tr><td>5%</td><td>50×</td><td>cerca de 14 horas</td></tr></tbody></table></div>
+<p>Com burn rate de 1×, o orçamento acaba exatamente no fim da janela. Com 10×, acaba em três dias. O burn rate indica urgência melhor que a taxa de erro isolada, porque converte o erro em tempo até a falha da meta.</p>
+        </section>
+        <section class="article-section" aria-labelledby="alertas-por-janelas">
+          <h3 id="alertas-por-janelas">Alertas por janelas</h3>
+          <p>Um alarme que dispara com qualquer erro gera ruído. Um alarme que espera muito tempo chega tarde. O alerta por burn rate combina duas janelas:</p>
+<ul><li>Uma <strong>janela curta</strong> (5 minutos) detecta falhas rápidas, mas reage a picos.</li></ul>
+<ul><li>Uma <strong>janela longa</strong> (1 hora) confirma que a falha é persistente.</li></ul>
+<p>O alerta dispara quando as duas passam do limite. Os limiares do exemplo são ilustrativos: 14× na janela curta e 6× na longa.</p>
+<p>Um pico breve dispara a janela curta, mas não a longa. Uma falha persistente dispara as duas. A diferença entre os dois casos é o que a equipe precisa saber: o primeiro não exige ação imediata, o segundo exige.</p>
+        </section>
+        <section class="article-section" aria-labelledby="volume-minimo">
+          <h3 id="volume-minimo">Volume mínimo</h3>
+          <p>Em serviços com pouco tráfego, poucas falhas mudam a taxa de forma grande. Hipótese: com 20 requisições por hora, uma única falha equivale a 5% da janela, o que dispara um alarme sem que nada grave esteja acontecendo. Exija um número mínimo de requisições antes de avaliar a taxa.</p>
+        </section>
+        <section class="article-section" aria-labelledby="alertas-e-acao">
+          <h3 id="alertas-e-acao">Alertas e ação</h3>
+          <p>Um alerta sem ação definida vira ruído. Para cada alerta, defina:</p>
+<ul><li><strong>Quem é acionado.</strong> A equipe de plantão para alertas de burn rate alto; um ticket para alertas lentos.</li></ul>
+<ul><li><strong>O que fazer.</strong> Verificar a dependência, reverter a última mudança, reduzir a carga.</li></ul>
+<ul><li><strong>O que não fazer.</strong> Congelar o serviço por causa de um pico já encerrado.</li></ul>
+<p>Alertas rápidos pedem ação humana imediata. Alertas lentos pedem investigação no próximo dia útil.</p>
+        </section>
+        <section class="article-section" aria-labelledby="transportar-os-parametros">
+          <h3 id="transportar-os-parametros">Transportar os parâmetros</h3>
+          <p>Ao aplicar o modelo a outro serviço, revise cada parâmetro:</p>
+<ul><li>A meta do SLO, que depende da expectativa dos usuários daquele serviço.</li></ul>
+<ul><li>A janela, que pode ser de 7 ou de 30 dias conforme o ritmo de mudanças.</li></ul>
+<ul><li>O volume mínimo, que depende do tráfego.</li></ul>
+<ul><li>A fonte de erros, por exemplo se <code>4xx</code> contam ou não.</li></ul>
+<ul><li>A ação esperada para cada alerta.</li></ul>
+<p>Copiar os números de outro serviço sem revisá-los produz alarmes que não refletem o comportamento real.</p>
+        </section>
+        <section class="article-section" aria-labelledby="como-aplicar">
+          <h3 id="como-aplicar">Como aplicar</h3>
+          <p>Comece com um único SLO para a jornada mais importante do usuário, medido no ponto mais próximo dele. Calcule o orçamento e o burn rate. Crie dois alertas por burn rate, um rápido e um lento, cada um com ação definida. Revise a meta depois de três meses, com dados reais.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites">
+          <h3 id="limites">Limites</h3>
+          <ul><li>SLO não substitui a análise do incidente. O orçamento mostra quanto foi gasto, não por que.</li></ul>
+<ul><li>Metas muito altas congelam o desenvolvimento; metas muito baixas não protegem o usuário. A meta é uma decisão de produto e de engenharia juntos.</li></ul>
+<ul><li>Métricas de SLO precisam ser confiáveis. Um SLI que falha silenciosamente produz um orçamento falso.</li></ul>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook, alertas por SLO</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/consistency-models/" rel="prev">Tema anterior · Modelos de consistência</a>
         <a class="button button-secondary" href="/cqrs-event-sourcing/" rel="next">Próximo tema · CQRS e Event Sourcing</a>

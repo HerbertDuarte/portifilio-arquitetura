@@ -8,9 +8,9 @@
   <meta name="description" content="Um worker pausa e seu lease expira. Outro worker assume. O recurso rejeita a escrita do primeiro quando ela chega com um fencing token antigo.">
   <title>Locks distribuídos | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,119 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Locks distribuídos</h1>
         <p class="topic-question">E se o worker voltar depois de perder o lock?</p>
         <p class="topic-lead">Um worker pausa e seu lease expira. Outro worker assume. O recurso rejeita a escrita do primeiro quando ela chega com um fencing token antigo.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/distributed-locks.png?v=catalogo-em-rota" aria-label="Comparação de Locks distribuídos" aria-describedby="cena-legenda">
-          <source src="/assets/topics/distributed-locks.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/distributed-locks.png?v=catalogo-em-rota" alt="Quadro da comparação de Locks distribuídos">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/distributed-locks.gif?v=catalogo-em-rota" download="distributed-locks.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/distributed-locks.mp4?v=catalogo-em-rota" download="distributed-locks.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#locks-token-atrasado">Token atrasado</a></li><li><a href="#locks-escrita-condicional">Validação junto da escrita</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="locks-token-atrasado" aria-labelledby="locks-token-atrasado-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="locks-token-atrasado-titulo">Token atrasado</h2>
+          <p class="video-question">E se o worker voltar depois de perder o lock?</p>
+          <p id="locks-token-atrasado-descricao">A pausa de A expira o lease. B escreve com token 42. Quando A volta, o destino recusa 41 porque já viu 42.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Valor final 41 sem fencing; 42 com fencing.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>A usa token 41 e pausa. B assume com token 42 e escreve. Quando A volta, a escrita atrasada substitui o valor no fluxo sem fencing. No outro, o destino já viu 42 e recusa o comando de A, que leva 41.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/locks-token-atrasado.png?v=series-por-video" aria-label="Vídeo 1: Token atrasado" aria-describedby="locks-token-atrasado-descricao">
+            <source src="/assets/topics/locks-token-atrasado.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/locks-token-atrasado.png?v=series-por-video" alt="Quadro do vídeo: Token atrasado">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/locks-token-atrasado.gif?v=series-por-video" download="locks-token-atrasado.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/locks-token-atrasado.mp4?v=series-por-video" download="locks-token-atrasado.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="locks-escrita-condicional" aria-labelledby="locks-escrita-condicional-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="locks-escrita-condicional-titulo">Validação junto da escrita</h2>
+          <p class="video-question">Checar antes de escrever basta?</p>
+          <p id="locks-escrita-condicional-descricao">A checagem feita antes da escrita pode estar desatualizada. Uma condição dentro do próprio comando afeta zero linhas quando o token já foi superado.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> 0 linhas afetadas pela escrita tardia.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/locks-escrita-condicional.png?v=series-por-video" aria-label="Vídeo 2: Validação junto da escrita" aria-describedby="locks-escrita-condicional-descricao">
+            <source src="/assets/topics/locks-escrita-condicional.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/locks-escrita-condicional.png?v=series-por-video" alt="Quadro do vídeo: Validação junto da escrita">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/locks-escrita-condicional.gif?v=series-por-video" download="locks-escrita-condicional.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/locks-escrita-condicional.mp4?v=series-por-video" download="locks-escrita-condicional.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>Um serviço processa faturas com vários workers. Só um deve gerar a fatura do cliente 9 por vez, porque duas gerações simultâneas duplicam a cobrança. O worker A adquire o lock, começa o trabalho e sofre uma pausa longa por coleta de lixo. Enquanto A está parado, o lock expira e o worker B o adquire, gera a fatura e termina. Quando A volta, acredita que ainda tem o lock e grava a fatura dele também.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Associe um token crescente a cada aquisição. O recurso de destino guarda a maior versão observada e rejeita escritas com valores anteriores.</p>
-          <p>A comparação de versões precisa ocorrer atomicamente junto da escrita, por exemplo por uma condição de atualização no armazenamento. Renovações de lease ajudam na operação, mas uma pausa de processo ou atraso de rede pode ultrapassar a expiração. Teste esse atraso com escrita real no destino.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-o-lock-distribuido-resolve">
+          <h3 id="o-problema-que-o-lock-distribuido-resolve">O problema que o lock distribuído resolve</h3>
+          <p>Um lock distribuído garante exclusão mútua entre processos em máquinas diferentes: só um processo por vez age sobre um recurso. Casos comuns são eleição de líder, processamento de um item por um único worker e gravação exclusiva em um arquivo ou registro.</p>
+<p>Dentro de um único processo, um mutex resolve isso. Entre máquinas, o lock precisa de um serviço de coordenação e de um mecanismo de expiração, porque um processo pode morrer segurando o lock.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>O lease sozinho tem janelas em que um processo atrasado ainda pode agir. O fencing só funciona se o destino realmente validar os tokens e se a origem garantir a sequência crescente.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann</a></p>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>if (redis.setIfAbsent(&quot;lock:fatura:9&quot;, &quot;a&quot;, Duration.ofSeconds(30))) {
+    gerarFatura(9);   // se demorar mais de 30 s, outro worker também entra
+    redis.delete(&quot;lock:fatura:9&quot;);
+}</code></pre>
+<p>O lock expira após 30 segundos. Se o trabalho demora mais, o lock some e outro processo entra enquanto o primeiro ainda age. O <code>delete</code> no fim também pode apagar o lock de outro processo.</p>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="lease">
+          <h3 id="lease">Lease</h3>
+          <p>O lock com expiração se chama <strong>lease</strong>: a posse vale até um prazo, e o detentor precisa renová-la para continuar. A renovação ajuda, mas não elimina o problema. O detentor pode ficar parado por mais tempo que o lease, por coleta de lixo, máquina virtual pausada ou rede lenta, e não percebe que perdeu a posse.</p>
+<p>Esse é o ponto central: o detentor não consegue saber, em todos os momentos, se ainda tem o lock. Qualquer solução precisa proteger o recurso de escritas atrasadas, não apenas do lock em si.</p>
+        </section>
+        <section class="article-section" aria-labelledby="fencing-token">
+          <h3 id="fencing-token">Fencing token</h3>
+          <p>Fencing token é um número que cresce a cada aquisição do lock. O detentor envia o token junto com cada escrita, e o recurso de destino guarda o maior token já visto. Uma escrita com token menor é recusada.</p>
+<pre><code>// no recurso de destino, de forma atômica junto da escrita
+void escrever(long token, Fatura fatura) {
+    if (token &lt;= ultimoToken) throw new TokenAntigo(token);
+    ultimoToken = token;
+    gravar(fatura);
+}</code></pre>
+<p>No caso da fatura, A adquiriu o lock com token 41, B adquiriu com token 42 e gravou. Quando A volta e tenta gravar com 41, o destino recusa, porque já viu 42.</p>
+<p>Dois requisitos precisam valer juntos:</p>
+<ul><li><strong>O token é monotônico.</strong> Coordenadores como ZooKeeper (com o <code>zxid</code> das operações) e etcd (com o número de revisão) fornecem números que crescem a cada escrita de posse.</li></ul>
+<ul><li><strong>O destino valida o token.</strong> Um destino que apenas confia no lock aceita a escrita antiga e o fencing não serve de nada.</li></ul>
+        </section>
+        <section class="article-section" aria-labelledby="relogios-e-pausas">
+          <h3 id="relogios-e-pausas">Relógios e pausas</h3>
+          <p>O lease é medido em tempo, e o tempo não é o mesmo em todas as máquinas. Relógios divergem (<strong>clock skew</strong>), e o processo que acha que o lease ainda vale pode estar errado. Além disso, pausas de processo, por coleta de lixo ou por uma máquina virtual suspensa, são imprevisíveis e podem durar mais que qualquer lease razoável.</p>
+<p>O resultado é que um lock baseado só em tempo não oferece exclusão mútua garantida. Ele reduz a chance de concorrência, e a segurança vem do fencing no destino. Esse argumento é o núcleo da análise de Martin Kleppmann sobre implementações como o Redlock, que é um dos pontos de discórdia da literatura.</p>
+        </section>
+        <section class="article-section" aria-labelledby="alternativas">
+          <h3 id="alternativas">Alternativas</h3>
+          <p>Antes de usar um lock distribuído, verifique se o recurso oferece algo melhor:</p>
+<ul><li><strong>Constraint no banco.</strong> Uma chave única, como <code>UNIQUE (cliente_id, periodo)</code> na tabela de faturas, impede a segunda geração sem lock externo.</li></ul>
+<ul><li><strong>Lock consultivo do banco.</strong> Em PostgreSQL, <code>pg_advisory_lock</code> cobre o caso em que o recurso é o próprio banco.</li></ul>
+<ul><li><strong>Idempotência.</strong> Se gerar a fatura duas vezes produz o mesmo resultado, o problema some. Veja a página de Idempotência.</li></ul>
+<ul><li><strong>Fila por chave.</strong> Um consumidor por chave serializa o trabalho sem coordenação extra.</li></ul>
+<p>Escolha pelo recurso, não pelo mecanismo de lock. A pergunta é: o que acontece se duas escritas atrasadas chegarem ao destino?</p>
+        </section>
+        <section class="article-section" aria-labelledby="como-aplicar">
+          <h3 id="como-aplicar">Como aplicar</h3>
+          <p>Use o lock apenas como otimização para evitar trabalho duplicado. Para garantir correção, valide o token no recurso ou use uma constraint. Renove o lease em um intervalo bem menor que a expiração, e trate a perda de renovação como falha: o worker deve parar de agir sobre o recurso, não apenas registrar um aviso.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites">
+          <h3 id="limites">Limites</h3>
+          <ul><li>Não há lock distribuído com exclusão perfeita. O que existe é exclusão com proteção no destino.</li></ul>
+<ul><li>Locks longos aumentam a janela em que um detentor atrasado pode agir. Mantenha as seções críticas curtas.</li></ul>
+<ul><li>Testes precisam simular pausas. Injete uma pausa de processo entre a aquisição e a escrita e verifique se o destino recusa o token antigo.</li></ul>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann, como fazer locking distribuído</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/cqrs-event-sourcing/" rel="prev">Tema anterior · CQRS e Event Sourcing</a>
         <a class="button button-secondary" href="/resilience-testing/" rel="next">Próximo tema · Testes de resiliência</a>

@@ -5,7 +5,8 @@
 - Construir um portfólio pessoal em português que ensine arquitetura de software com explicações curtas, exemplos concretos e diagramas animados.
 - Exibir **Herbert Duarte** no cabeçalho, no título da página inicial e nas exportações autorais. Preservar o crédito original das referências anexadas.
 - Usar o [catálogo priorizado](CATALOGO.md) como fonte das rotas, dos conceitos abordados e da ordem de implementação.
-- A home e as páginas temáticas são HTML, CSS e JavaScript estáticos em `dist/`. As rotas e explicações vêm de `tools/topics.py` e `tools/topic_notes.py`.
+- Usar o [plano de aprofundamento](PLANO-DE-CONTEUDO.md) para orientar a próxima revisão dos artigos e a produção de séries de vídeos dentro de cada tema.
+- A home e as páginas temáticas são HTML, CSS e JavaScript estáticos em `dist/`. As rotas vêm de `tools/topics.py`, os vídeos de cada tema de `tools/topic_videos.py` e os artigos de `tools/articles/<tema>.md`, em Markdown. As cenas dos vídeos ficam em `tools/comparison_scenes.py`, e o nome de cada cena é o nome do arquivo de download.
 
 ## Estrutura das páginas
 
@@ -45,6 +46,8 @@
 
 **Roteiro de idempotência.** Mostrar os dois fluxos lado a lado. O pacote leva `pag-7f3a` até a API na primeira tentativa e no retry do fluxo com chave. Junto à API, o registro mantém a cobrança original. Depois que a resposta se perde, acompanhar a segunda cobrança de um lado e a resposta recuperada do outro. [Amazon Builders’ Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
-Para regenerar idempotência, executar `python3 tools/export_payment.py`. Para os demais temas, executar `python3 tools/export_comparisons.py` ou passar o slug a esse script. Os renderizadores usam Pillow e GStreamer com o codificador x264.
+Para regenerar idempotência, executar `python3 tools/export_payment.py`. Para os demais vídeos, executar `python3 tools/export_comparisons.py` ou passar o nome da cena a esse script, por exemplo `python3 tools/export_comparisons.py saga-orquestracao`. Os renderizadores usam Pillow e GStreamer com o codificador x264.
 
 Depois de editar as explicações, executar `python3 tools/build_topics.py` para atualizar a home e as páginas.
+
+Para testar localmente, instalar Pillow (`pip install pillow`) e os plugins do GStreamer com x264enc (no Ubuntu, `gstreamer1.0-tools`, `gstreamer1.0-plugins-good` e `gstreamer1.0-plugins-ugly`). Com o projeto na raiz, executar `python3 -m http.server 8000 --directory dist` e abrir `http://localhost:8000`. O servidor precisa apontar para `dist/`, porque os caminhos são absolutos (`/assets/...`).

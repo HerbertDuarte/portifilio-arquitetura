@@ -8,9 +8,9 @@
   <meta name="description" content="Pedidos, estoque e pagamentos usam bancos próprios. Uma saga organiza as transações locais e executa ações compensatórias quando uma etapa posterior falha.">
   <title>Saga Pattern | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,172 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Saga Pattern</h1>
         <p class="topic-question">Quem libera o estoque quando o pagamento falha?</p>
         <p class="topic-lead">Pedidos, estoque e pagamentos usam bancos próprios. Uma saga organiza as transações locais e executa ações compensatórias quando uma etapa posterior falha.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/saga-pattern.png?v=catalogo-em-rota" aria-label="Comparação de Saga Pattern" aria-describedby="cena-legenda">
-          <source src="/assets/topics/saga-pattern.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/saga-pattern.png?v=catalogo-em-rota" alt="Quadro da comparação de Saga Pattern">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/saga-pattern.gif?v=catalogo-em-rota" download="saga-pattern.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/saga-pattern.mp4?v=catalogo-em-rota" download="saga-pattern.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#saga-por-que">Por que existe uma Saga</a></li><li><a href="#saga-orquestracao">Saga orquestrada</a></li><li><a href="#saga-coreografia">Saga coreografada</a></li><li><a href="#saga-compensacao">Quando a compensação falha</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="saga-por-que" aria-labelledby="saga-por-que-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="saga-por-que-titulo">Por que existe uma Saga</h2>
+          <p class="video-question">Quem desfaz uma reserva quando o pagamento é recusado?</p>
+          <p id="saga-por-que-descricao">Dois fluxos com o mesmo pagamento recusado. Sem compensação, a unidade continua reservada. Com compensação, o estoque volta e o pedido termina cancelado.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Reservas pendentes: 1 sem compensação; 0 com compensação.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>Nos dois painéis, a unidade é reservada antes da cobrança. Como o pagamento é recusado, o estoque fica preso no fluxo sem compensação. A saga orquestrada envia a liberação ao estoque e devolve o contador de reservas pendentes a zero.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/saga-por-que.png?v=series-por-video" aria-label="Vídeo 1: Por que existe uma Saga" aria-describedby="saga-por-que-descricao">
+            <source src="/assets/topics/saga-por-que.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/saga-por-que.png?v=series-por-video" alt="Quadro do vídeo: Por que existe uma Saga">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/saga-por-que.gif?v=series-por-video" download="saga-por-que.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/saga-por-que.mp4?v=series-por-video" download="saga-por-que.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="saga-orquestracao" aria-labelledby="saga-orquestracao-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="saga-orquestracao-titulo">Saga orquestrada</h2>
+          <p class="video-question">Quem decide o próximo passo e o que acontece depois de um reinício?</p>
+          <p id="saga-orquestracao-descricao">O orquestrador envia cada comando e registra a resposta. No painel de baixo, sem estado persistido, o reinício repete a reserva.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Estado final CANCELADO com estado persistido; reserva repetida sem ele.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/saga-orquestracao.png?v=series-por-video" aria-label="Vídeo 2: Saga orquestrada" aria-describedby="saga-orquestracao-descricao">
+            <source src="/assets/topics/saga-orquestracao.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/saga-orquestracao.png?v=series-por-video" alt="Quadro do vídeo: Saga orquestrada">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/saga-orquestracao.gif?v=series-por-video" download="saga-orquestracao.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/saga-orquestracao.mp4?v=series-por-video" download="saga-orquestracao.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="saga-coreografia" aria-labelledby="saga-coreografia-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 3</p>
+          <h2 id="saga-coreografia-titulo">Saga coreografada</h2>
+          <p class="video-question">Como acompanhar um fluxo que nenhum serviço coordena?</p>
+          <p id="saga-coreografia-descricao">Cada serviço publica eventos e reage aos que recebe. O painel de baixo conta as entregas consumidas por serviço.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> 5 entregas consumidas de 5 publicadas.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/saga-coreografia.png?v=series-por-video" aria-label="Vídeo 3: Saga coreografada" aria-describedby="saga-coreografia-descricao">
+            <source src="/assets/topics/saga-coreografia.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/saga-coreografia.png?v=series-por-video" alt="Quadro do vídeo: Saga coreografada">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/saga-coreografia.gif?v=series-por-video" download="saga-coreografia.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/saga-coreografia.mp4?v=series-por-video" download="saga-coreografia.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="saga-compensacao" aria-labelledby="saga-compensacao-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 4</p>
+          <h2 id="saga-compensacao-titulo">Quando a compensação falha</h2>
+          <p class="video-question">O que acontece se a liberação do estoque expira?</p>
+          <p id="saga-compensacao-descricao">A primeira liberação se perde. Com o mesmo ID, a nova tentativa confirma o cancelamento. Sem essa confirmação, o pedido é marcado como cancelado antes da hora.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> CANCELADO só depois da liberação confirmada.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/saga-compensacao.png?v=series-por-video" aria-label="Vídeo 4: Quando a compensação falha" aria-describedby="saga-compensacao-descricao">
+            <source src="/assets/topics/saga-compensacao.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/saga-compensacao.png?v=series-por-video" alt="Quadro do vídeo: Quando a compensação falha">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/saga-compensacao.gif?v=series-por-video" download="saga-compensacao.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/saga-compensacao.mp4?v=series-por-video" download="saga-compensacao.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>No checkout, Pedidos, Estoque e Pagamentos têm bancos próprios. O pedido 42 precisa reservar uma unidade, cobrar o cliente e confirmar a venda. O estoque reserva a unidade, mas o pagamento é recusado. A reserva continua presa: nenhum passo desfaz o que o estoque já confirmou, e a unidade fica indisponível para outros clientes.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Em orquestração, um coordenador guarda o estado e decide o próximo comando. Em coreografia, serviços reagem aos eventos uns dos outros. O fluxo ilustrado usa um orquestrador para recuperar a reserva.</p>
-          <p>Persista a etapa da saga antes de prosseguir e associe comandos a um identificador de operação. Modele a compensação conforme a regra de negócio. Uma reserva pode ser liberada e uma cobrança já confirmada pode exigir estorno, ambos com histórico e política própria de retry.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-a-saga-resolve">
+          <h3 id="o-problema-que-a-saga-resolve">O problema que a saga resolve</h3>
+          <p>Uma operação de negócio que atravessa serviços não pode ser uma transação de banco comum, porque cada serviço tem seu próprio banco. O problema tem três partes:</p>
+<ul><li><strong>Atomicidade.</strong> Ou todas as etapas acontecem, ou nenhuma. Sem isso, o estado fica pela metade.</li></ul>
+<ul><li><strong>Falhas parciais.</strong> Uma etapa confirma e a seguinte falha. O sistema precisa de uma forma de desfazer ou concluir o que já foi feito.</li></ul>
+<ul><li><strong>Estados intermediários visíveis.</strong> Entre uma etapa e outra, o sistema existe em um estado que não é final, e a equipe precisa saber lidar com isso.</li></ul>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>Compensações são operações de negócio que também podem falhar. Torne-as idempotentes, persista o progresso e trate estados intermediários. Uma compensação pode cancelar uma reserva sem apagar seu histórico.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html">AWS Cloud Design Patterns</a></p>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>@Transactional  // só existe dentro de um único banco
+public void finalizarCheckout(Pedido pedido) {
+    estoque.reservar(pedido.getItens());      // outro serviço, outro banco
+    pagamentos.cobrar(pedido.getTotal());     // se falhar aqui...
+    pedido.confirmar();                       // ...a reserva já ficou presa
+}</code></pre>
+<p>A anotação <code>@Transactional</code> não envolve chamadas HTTP a outros serviços. Se a cobrança falha, o código não tem como desfazer a reserva.</p>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="com-o-conceito">
+          <h3 id="com-o-conceito">Com o conceito</h3>
+          <pre><code>public void finalizarCheckout(Pedido pedido) {
+    pedido.registrar(EstadoPedido.RESERVA_PENDENTE);
+    String reservaId = estoque.reservar(pedido.getItens());       // etapa 1, commit local
+    try {
+        pagamentos.cobrar(pedido.getTotal());                      // etapa 2, commit local
+        pedido.registrar(EstadoPedido.CONFIRMADO);
+    } catch (PagamentoRecusado e) {
+        pedido.registrar(EstadoPedido.CANCELANDO);
+        estoque.liberar(reservaId);                                // compensação
+        pedido.registrar(EstadoPedido.CANCELADO);
+    }
+}</code></pre>
+<p>Cada chamada é um commit local no serviço dono do dado. A compensação <code>liberar</code> é uma nova operação de negócio, que aparece no histórico como um evento próprio.</p>
+        </section>
+        <section class="article-section" aria-labelledby="por-que-nao-usar-2pc">
+          <h3 id="por-que-nao-usar-2pc">Por que não usar 2PC</h3>
+          <p>O two-phase commit (2PC) coordena um commit atômico entre bancos. Primeiro, cada participante prepara a transação e trava os recursos; depois, o coordenador decide commitar ou abortar. Ele garante atomicidade, mas tem custos:</p>
+<ul><li>Os recursos ficam travados durante a fase de preparação, esperando a decisão do coordenador.</li></ul>
+<ul><li>Se o coordenador cai nesse ponto, os participantes ficam bloqueados sem saber o desfecho.</li></ul>
+<ul><li>Nem todos os serviços suportam o protocolo, e muitos sistemas modernos não o expõem.</li></ul>
+<p>A saga troca essa atomicidade por commits locais e compensações. O preço é aceitar estados intermediários e garantir que cada compensação possa ser executada com segurança.</p>
+        </section>
+        <section class="article-section" aria-labelledby="orquestracao-e-coreografia">
+          <h3 id="orquestracao-e-coreografia">Orquestração e coreografia</h3>
+          <p>Há duas formas de coordenar a saga:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Pergunta</th><th scope="col">Orquestração</th><th scope="col">Coreografia</th></tr></thead><tbody><tr><td>Onde está a próxima ação?</td><td>No estado e nas regras do coordenador</td><td>Nas assinaturas de eventos de cada serviço</td></tr><tr><td>Onde investigar um pedido preso?</td><td>No registro da saga e no último comando</td><td>No histórico correlacionado de eventos</td></tr><tr><td>Quem controla prazo e recuperação?</td><td>O coordenador aplica o prazo ao processo</td><td>Cada serviço aplica políticas locais</td></tr><tr><td>Quando faz sentido?</td><td>Processos com ramificações e necessidade de visão global</td><td>Fluxos pequenos, em que os eventos pertencem ao domínio de cada serviço</td></tr></tbody></table></div>
+<p>Na orquestração, um componente persiste o estado da saga e envia o comando seguinte. Se ele reinicia, lê o estado e continua de onde parou. Sem essa persistência, o reinício repete a reserva, como mostra o vídeo de orquestração.</p>
+<p>Na coreografia, não existe coordenador. Pedidos publica <code>PedidoCriado</code>, Estoque reage e publica <code>EstoqueReservado</code>, e assim por diante. O fluxo emerge das reações, o que dá autonomia aos serviços e torna o fluxo completo difícil de ver em um lugar só.</p>
+        </section>
+        <section class="article-section" aria-labelledby="compensacoes">
+          <h3 id="compensacoes">Compensações</h3>
+          <p>Compensação é a ação que desfaz um efeito já confirmado. Ela não apaga o histórico; cria um novo efeito que referencia o original.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Efeito já confirmado</th><th scope="col">Ação compensatória</th><th scope="col">Quem executa</th><th scope="col">Evidência</th></tr></thead><tbody><tr><td>Reserva de estoque</td><td>Liberar as unidades</td><td>Estoque, por comando da saga</td><td>Evento <code>EstoqueLiberado</code> com o ID da compensação</td></tr><tr><td>Cobrança aprovada</td><td>Estorno</td><td>Pagamentos, pela regra do meio de pagamento</td><td>Registro de estorno que referencia a cobrança</td></tr><tr><td>Pedido confirmado</td><td>Cancelamento</td><td>Pedidos</td><td>Estado <code>CANCELADO</code> após a confirmação dos efeitos anteriores</td></tr></tbody></table></div>
+<p>Nem toda ação tem compensação perfeita. Um e-mail enviado não pode ser desenviado; a alternativa é uma mensagem de correção. Por isso, o fluxo deve enviar notificações externas só no final, depois que os efeitos reversíveis foram confirmados.</p>
+        </section>
+        <section class="article-section" aria-labelledby="recusa-e-timeout-nao-sao-o-mesmo-caso">
+          <h3 id="recusa-e-timeout-nao-sao-o-mesmo-caso">Recusa e timeout não são o mesmo caso</h3>
+          <p>Uma recusa de pagamento é um resultado definitivo: compense. Um timeout tem resultado desconhecido: o pagamento pode ter passado. Antes de compensar, consulte o status ou repita a operação com a mesma chave, como na página de Idempotência. Compensar uma cobrança que existe gera um estorno desnecessário e uma experiência ruim para o cliente.</p>
+        </section>
+        <section class="article-section" aria-labelledby="publicacao-e-entrega">
+          <h3 id="publicacao-e-entrega">Publicação e entrega</h3>
+          <p>Os eventos da saga precisam ser publicados de forma durável, o que se resolve com Transactional Outbox: o evento é gravado na mesma transação que muda o estado. Os consumidores precisam aceitar entrega repetida e eventos fora de ordem, o que se resolve com Idempotência e versões por entidade.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites-e-sinais-de-producao">
+          <h3 id="limites-e-sinais-de-producao">Limites e sinais de produção</h3>
+          <p>A saga não garante isolamento: entre uma etapa e a compensação, outro processo pode ler a reserva pendente. Modele estados intermediários de forma explícita (<code>RESERVA_PENDENTE</code>, <code>CANCELANDO</code>) para que consultas e telas tratem esses estados como parte do fluxo.</p>
+<p>Acompanhe pedidos por estado e pela idade do estado atual, compensações em tentativa, reservas abertas além do prazo esperado e consumidores atrasados. Um pedido preso em <code>CANCELANDO</code> por mais tempo que o prazo é um alarme, não um detalhe.</p>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html">Artigo sobre orquestração</a></p><p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html">Artigo sobre coreografia</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/circuit-breaker/" rel="prev">Tema anterior · Circuit Breaker</a>
         <a class="button button-secondary" href="/transactional-outbox/" rel="next">Próximo tema · Transactional Outbox</a>

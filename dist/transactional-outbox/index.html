@@ -8,9 +8,9 @@
   <meta name="description" content="O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.">
   <title>Transactional Outbox | Herbert Duarte</title>
   <link rel="icon" href="/assets/marca.png" type="image/png">
-  <link rel="stylesheet" href="/assets/site.css?v=catalogo-em-rota">
-  <link rel="stylesheet" href="/assets/topic.css?v=catalogo-em-rota">
-  <script src="/assets/topic.js?v=catalogo-em-rota" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=series-por-video">
+  <link rel="stylesheet" href="/assets/topic.css?v=series-por-video">
+  <script src="/assets/topic.js?v=series-por-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para o conteúdo</a>
@@ -25,41 +25,170 @@
   </header>
   <main id="principal">
     <article class="frame topic-article">
-      <div class="topic-intro">
+      <header class="topic-intro">
         <p class="kicker"><span aria-hidden="true"></span> Consistência</p>
         <h1>Transactional Outbox</h1>
         <p class="topic-question">O pedido foi salvo. E se o envio falhar?</p>
         <p class="topic-lead">O serviço precisa gravar um pedido e publicar um evento. A outbox permite recuperar a publicação mesmo quando o processo cai logo depois do commit.</p>
-      </div>
-      <figure class="topic-figure" id="demonstracao">
-        <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
-               poster="/assets/topics/transactional-outbox.png?v=catalogo-em-rota" aria-label="Comparação de Transactional Outbox" aria-describedby="cena-legenda">
-          <source src="/assets/topics/transactional-outbox.mp4?v=catalogo-em-rota" type="video/mp4">
-          <img src="/assets/topics/transactional-outbox.png?v=catalogo-em-rota" alt="Quadro da comparação de Transactional Outbox">
-        </video>
-        <div class="topic-downloads">
-          <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
-          <a class="button button-primary" href="/assets/topics/transactional-outbox.gif?v=catalogo-em-rota" download="transactional-outbox.gif">Baixar GIF</a>
-          <a class="button button-secondary" href="/assets/topics/transactional-outbox.mp4?v=catalogo-em-rota" download="transactional-outbox.mp4">Baixar MP4</a>
+        <nav class="topic-index" aria-label="Neste tema"><p class="index-label">Vídeos</p><ol><li><a href="#outbox-dual-write">Dual write</a></li><li><a href="#outbox-entrega-repetida">Entrega repetida</a></li><li><a href="#outbox-ordem-entidade">Ordem por entidade</a></li></ol><a href="#artigo">Artigo</a></nav>
+      </header>
+      <section class="topic-video" id="outbox-dual-write" aria-labelledby="outbox-dual-write-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 1</p>
+          <h2 id="outbox-dual-write-titulo">Dual write</h2>
+          <p class="video-question">E se o processo cair entre o commit e o envio?</p>
+          <p id="outbox-dual-write-descricao">Sem outbox, o pedido existe e o evento se perde. Com a linha de outbox gravada no mesmo commit, o publicador retoma e envia evt-42.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Eventos publicados: 0 sem outbox; 1 com outbox.</p>
         </div>
-        <figcaption id="cena-legenda" class="sr-only">A seção O que observar explica os dois cenários da comparação.</figcaption>
-      </figure>
-      <div class="topic-explanation">
-        <section aria-labelledby="comparacao">
-          <h2 id="comparacao">O que observar no vídeo</h2>
-          <p>Nos dois painéis, o pedido é gravado. O processo cai antes da primeira publicação. No fluxo com outbox, o commit também deixou o registro do evento no banco. Após a retomada, o publicador encontra o registro pendente e o broker recebe evt-42.</p>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/outbox-dual-write.png?v=series-por-video" aria-label="Vídeo 1: Dual write" aria-describedby="outbox-dual-write-descricao">
+            <source src="/assets/topics/outbox-dual-write.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/outbox-dual-write.png?v=series-por-video" alt="Quadro do vídeo: Dual write">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/outbox-dual-write.gif?v=series-por-video" download="outbox-dual-write.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/outbox-dual-write.mp4?v=series-por-video" download="outbox-dual-write.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="outbox-entrega-repetida" aria-labelledby="outbox-entrega-repetida-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 2</p>
+          <h2 id="outbox-entrega-repetida-titulo">Entrega repetida</h2>
+          <p class="video-question">O mesmo evento pode sair duas vezes?</p>
+          <p id="outbox-entrega-repetida-descricao">O publicador reenvia evt-42 depois de uma falha. Sem deduplicação, o consumidor aplica o efeito duas vezes. Com Inbox, a segunda chegada é reconhecida.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Efeitos aplicados: 2 sem Inbox; 1 com Inbox.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/outbox-entrega-repetida.png?v=series-por-video" aria-label="Vídeo 2: Entrega repetida" aria-describedby="outbox-entrega-repetida-descricao">
+            <source src="/assets/topics/outbox-entrega-repetida.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/outbox-entrega-repetida.png?v=series-por-video" alt="Quadro do vídeo: Entrega repetida">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/outbox-entrega-repetida.gif?v=series-por-video" download="outbox-entrega-repetida.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/outbox-entrega-repetida.mp4?v=series-por-video" download="outbox-entrega-repetida.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-video" id="outbox-ordem-entidade" aria-labelledby="outbox-ordem-entidade-titulo">
+        <div class="topic-video-text">
+          <p class="video-number">Vídeo 3</p>
+          <h2 id="outbox-ordem-entidade-titulo">Ordem por entidade</h2>
+          <p class="video-question">Uma versão antiga pode sobrescrever a nova?</p>
+          <p id="outbox-ordem-entidade-descricao">A versão 1 chega depois da versão 2. Sem versão por entidade, o consumidor volta ao estado Criado. Com versão, a antiga é ignorada.</p>
+          <p class="video-result"><strong>Resultado verificável.</strong> Estado final CANCELADO com versão; Criado sem ela.</p>
+        </div>
+        <figure class="topic-figure">
+          <video data-topic-player width="720" height="900" muted loop playsinline controls preload="metadata"
+                 poster="/assets/topics/outbox-ordem-entidade.png?v=series-por-video" aria-label="Vídeo 3: Ordem por entidade" aria-describedby="outbox-ordem-entidade-descricao">
+            <source src="/assets/topics/outbox-ordem-entidade.mp4?v=series-por-video" type="video/mp4">
+            <img src="/assets/topics/outbox-ordem-entidade.png?v=series-por-video" alt="Quadro do vídeo: Ordem por entidade">
+          </video>
+          <div class="topic-downloads">
+            <button class="button button-secondary" type="button" data-topic-toggle hidden>Reproduzir</button>
+            <a class="button button-primary" href="/assets/topics/outbox-ordem-entidade.gif?v=series-por-video" download="outbox-ordem-entidade.gif">Baixar GIF</a>
+            <a class="button button-secondary" href="/assets/topics/outbox-ordem-entidade.mp4?v=series-por-video" download="outbox-ordem-entidade.mp4">Baixar MP4</a>
+          </div>
+        </figure>
+      </section>
+      <section class="topic-body" id="artigo" aria-labelledby="artigo-titulo">
+        <h2 id="artigo-titulo">Artigo</h2>
+        <section class="article-section" aria-labelledby="o-caso-concreto">
+          <h3 id="o-caso-concreto">O caso concreto</h3>
+          <p>O serviço de pedidos grava o pedido 42 no banco e publica o evento <code>PedidoCriado</code> no broker, para que estoque e notificações reajam. O processo cai logo depois do commit do banco, antes da publicação. Resultado: o pedido existe, mas nenhum outro serviço sabe dele. O estoque não reserva, o cliente não recebe a confirmação, e nada no sistema acusa o problema.</p>
         </section>
-        <section aria-labelledby="aplicar">
-          <h2 id="aplicar">Como aplicar</h2>
-          <p>Na mesma transação do banco, grave a entidade e a linha de outbox. Use um publicador que leia a outbox por polling ou CDC e envie o evento para o broker.</p>
-          <p>Num publicador por polling, escolha um mecanismo de concorrência para impedir dois workers de disputar registros e acompanhe a idade do evento pendente mais antigo. Com CDC, monitore o atraso de replicação. Use o ID do evento para absorver reenvios e preserve ordem por entidade quando o consumidor depender dela.</p>
+        <section class="article-section" aria-labelledby="o-problema-que-a-outbox-resolve">
+          <h3 id="o-problema-que-a-outbox-resolve">O problema que a outbox resolve</h3>
+          <p>Gravar no banco e publicar no broker são duas escritas em sistemas diferentes. Não há transação que as englobe. Isso gera o problema do <strong>dual write</strong>: qualquer ordem falha.</p>
+<ul><li><strong>Gravar e depois publicar.</strong> Se a publicação falha ou o processo cai, o pedido existe sem evento. A perda é silenciosa.</li></ul>
+<ul><li><strong>Publicar e depois gravar.</strong> Se a gravação falha, o evento existe sem pedido. Outros serviços reagem a algo que não aconteceu.</li></ul>
+<p>Tentar tratar cada erro com um <code>try/catch</code> não resolve, porque a queda do processo acontece entre as duas escritas, sem chance de tratamento.</p>
         </section>
-        <section aria-labelledby="limites">
-          <h2 id="limites">O que considerar</h2>
-          <p>Se o publicador cair após enviar e antes de registrar o progresso, ele pode reenviar. Dê um identificador estável ao evento, prepare consumidores idempotentes e monitore atrasos de publicação.</p>
-          <p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Cloud Design Patterns</a></p>
+        <section class="article-section" aria-labelledby="sem-o-conceito">
+          <h3 id="sem-o-conceito">Sem o conceito</h3>
+          <pre><code>@Transactional
+public void criarPedido(Pedido pedido) {
+    pedidosRepository.save(pedido);                  // commit acontece aqui, ao sair do método
+    broker.publicar(&quot;PedidoCriado&quot;, pedido.toJson()); // se o processo cair antes, o evento se perde
+}</code></pre>
+<p>Mesmo com <code>@Transactional</code>, o envio ao broker acontece fora da transação do banco. Uma queda entre as duas linhas perde o evento sem deixar rastro.</p>
         </section>
-      </div>
+        <section class="article-section" aria-labelledby="com-o-conceito">
+          <h3 id="com-o-conceito">Com o conceito</h3>
+          <pre><code>@Transactional
+public void criarPedido(Pedido pedido) {
+    pedidosRepository.save(pedido);
+    outboxRepository.save(new EventoOutbox(
+        UUID.randomUUID(),            // ID estável do evento
+        &quot;pedido:&quot; + pedido.getId(),   // agregado
+        &quot;PedidoCriado&quot;,
+        pedido.toJson(),
+        Instant.now(),
+        null                          // publicado_em nulo = pendente
+    ));
+}   // pedido e evento são gravados no mesmo commit, ou nenhum dos dois</code></pre>
+<p>O evento vira mais uma linha no mesmo banco, e a transação garante que ele existe se e somente se o pedido existe. Um publicador separado lê as linhas pendentes e envia cada uma ao broker.</p>
+        </section>
+        <section class="article-section" aria-labelledby="esquema-minimo">
+          <h3 id="esquema-minimo">Esquema mínimo</h3>
+          <pre><code>CREATE TABLE outbox (
+  id           uuid PRIMARY KEY,   -- ID estável; o consumidor usa para deduplicar
+  agregado     text NOT NULL,      -- ex.: pedido:42; define a chave de partição
+  tipo         text NOT NULL,      -- ex.: PedidoCriado
+  payload      jsonb NOT NULL,
+  criado_em    timestamptz NOT NULL DEFAULT now(),
+  publicado_em timestamptz         -- NULL = pendente
+);</code></pre>
+<p>O <code>id</code> é o que permite deduplicar. Se o publicador enviar o mesmo evento duas vezes, o consumidor reconhece o mesmo <code>id</code> e não repete o efeito.</p>
+        </section>
+        <section class="article-section" aria-labelledby="como-o-publicador-le-a-outbox">
+          <h3 id="como-o-publicador-le-a-outbox">Como o publicador lê a outbox</h3>
+          <p>Há duas formas principais de ler as linhas pendentes:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Aspecto</th><th scope="col">Polling</th><th scope="col">CDC (Change Data Capture)</th></tr></thead><tbody><tr><td>Como funciona</td><td>Consulta periódica das linhas com <code>publicado_em</code> nulo</td><td>Lê o log de transações do banco e emite cada inserção</td></tr><tr><td>Atraso</td><td>Limitado pelo intervalo de consulta</td><td>Próximo do tempo de commit</td></tr><tr><td>Complexidade</td><td>Simples, mas exige controle de concorrência entre workers</td><td>Exige conector e acesso ao log de replicação</td></tr><tr><td>Monitoramento</td><td>Idade do evento pendente mais antigo</td><td>Atraso de replicação do conector</td></tr></tbody></table></div>
+<p>O polling costuma bastar para volumes moderados e é mais fácil de explicar em incidentes. Para vários workers consultando a mesma tabela, use <code>SELECT ... FOR UPDATE SKIP LOCKED</code> para que cada worker pegue linhas diferentes:</p>
+<pre><code>SELECT id, tipo, payload FROM outbox
+WHERE publicado_em IS NULL
+ORDER BY criado_em
+LIMIT 100
+FOR UPDATE SKIP LOCKED;</code></pre>
+        </section>
+        <section class="article-section" aria-labelledby="publicacao-repetida">
+          <h3 id="publicacao-repetida">Publicação repetida</h3>
+          <p>O publicador pode enviar o evento e cair antes de marcar <code>publicado_em</code>. Quando voltar, reenvia. O broker recebe o mesmo <code>id</code> duas vezes, e isso é aceitável desde que o consumidor seja idempotente. Essa é a parte que a outbox não resolve sozinha: ela garante entrega pelo menos uma vez, não exatamente uma vez.</p>
+        </section>
+        <section class="article-section" aria-labelledby="o-consumidor-e-a-inbox">
+          <h3 id="o-consumidor-e-a-inbox">O consumidor e a Inbox</h3>
+          <p>O consumidor grava o <code>id</code> do evento em uma tabela de processados, na mesma transação do efeito de negócio. Uma entrega repetida encontra o <code>id</code> e não repete o efeito. O detalhe está na página de Idempotência, em Transactional Inbox.</p>
+        </section>
+        <section class="article-section" aria-labelledby="ordem-por-entidade">
+          <h3 id="ordem-por-entidade">Ordem por entidade</h3>
+          <p>Eventos de uma mesma entidade podem chegar fora de ordem. Criar e cancelar o mesmo pedido gera dois eventos; se o cancelamento chega primeiro, o consumidor precisa saber que o <code>PedidoCriado</code> é antigo.</p>
+<p>A solução usa uma versão por entidade. Cada evento carrega o número da versão do agregado. O consumidor aplica o evento só se a versão for maior que a última aplicada.</p>
+<pre><code>int ultima = estados.versaoAtual(pedidoId);
+if (evento.versao() &lt;= ultima) return;   // antigo ou repetido: ignorar
+if (evento.versao() &gt; ultima + 1) {
+    aguardarOuBuscarVersaoFaltante(pedidoId, ultima + 1);
+}
+estados.aplicar(evento);</code></pre>
+<p>Uma chave de partição pelo agregado ajuda: o broker mantém a ordem dentro de uma partição, e todos os eventos de um pedido vão para a mesma partição. A ordem entre pedidos diferentes continua não garantida, e isso normalmente é aceitável.</p>
+        </section>
+        <section class="article-section" aria-labelledby="retencao-e-monitoramento">
+          <h3 id="retencao-e-monitoramento">Retenção e monitoramento</h3>
+          <p>Linhas publicadas ocupam espaço. Remova-as depois de um período de retenção. Hipótese do exemplo: o broker mantém os eventos por 7 dias para reprocessamento, e a outbox guarda só o que foi publicado nas últimas 24 horas.</p>
+<p>Acompanhe a idade do evento pendente mais antigo, a taxa de reenvios e o tamanho da tabela. A idade crescente indica que o publicador parou, mesmo com o banco saudável. Esse alarme é mais útil que a contagem de linhas pendentes, porque uma fila grande mas recente pode ser normal em pico.</p>
+        </section>
+        <section class="article-section" aria-labelledby="limites">
+          <h3 id="limites">Limites</h3>
+          <ul><li>A outbox não elimina a necessidade de consumidores idempotentes.</li></ul>
+<ul><li>Ela aumenta a carga do banco: cada evento é uma escrita extra e uma leitura do publicador.</li></ul>
+<ul><li>O atraso entre commit e publicação é aceito pelo sistema. Se o consumidor precisa de resposta imediata, a outbox não é a ferramenta certa para esse trecho.</li></ul>
+        </section>
+        <div class="topic-sources"><p class="topic-source"><strong>Artigo:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Cloud Design Patterns, Transactional Outbox</a></p></div>
+      </section>
       <nav class="topic-navigation" aria-label="Continuar explorando">
         <a class="button button-secondary" href="/saga-pattern/" rel="prev">Tema anterior · Saga Pattern</a>
         <a class="button button-secondary" href="/distributed-tracing/" rel="next">Próximo tema · Tracing distribuído</a>

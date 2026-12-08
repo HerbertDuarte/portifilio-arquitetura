@@ -6,6 +6,8 @@ O portfólio terá 17 páginas derivadas das seguintes abas de `roadmap_backend.
 - Resiliência, Circuit Breaker e Retry
 - Observabilidade e OpenTelemetry
 
+O [plano de aprofundamento](PLANO-DE-CONTEUDO.md) descreve a próxima revisão dos 17 temas e quais conceitos ganharão vídeos próprios dentro da página.
+
 A ordem dá mais peso ao que um dev backend consegue aplicar em produção, explicar em entrevistas e usar em decisões de arquitetura. Entre temas com utilidade semelhante, vêm primeiro os que cabem em um post com um problema reconhecível, uma mudança visível e uma lição prática. O potencial de alcance é uma hipótese editorial. Depois dos primeiros posts, usar impressões para comparar a distribuição, salvamentos para avaliar utilidade e visualizações para comparar publicações em vídeo. [Orientações do LinkedIn para vídeos](https://www.linkedin.com/business/talent/blog/talent-acquisition/how-create-videos-for-linkedin-feed) · [Análise de publicações](https://www.linkedin.com/help/linkedin/answer/a516971)
 
 ## Prioridade de implementação
